@@ -1,0 +1,99 @@
+name: Daily Shorts
+
+on:
+  schedule:
+    # 00:10 UTC = 05:40 IST, just after the Cloudflare free-tier daily reset (00:00 UTC).
+    # Shorts are uploaded first (first slot 07:30 IST); the long video follows.
+    - cron: "10 0 * * *"
+  workflow_dispatch:
+    inputs:
+      no_upload:
+        description: "Render only (skip YouTube upload)"
+        type: boolean
+        default: false
+      date:
+        description: "Day to produce (YYYY-MM-DD). Leave empty for today."
+        type: string
+        default: ""
+
+permissions:
+  contents: write   # to commit data/history.json (also keeps the schedule alive)
+  issues: write     # to open an alert issue when a run fails
+
+concurrency:
+  group: daily-shorts
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_MODEL: ${{ vars.AI_MODEL || 'gemini-3.5-flash-lite' }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+      COLUMNS: "160"
+      TZ: Asia/Kolkata
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install FFmpeg and Telugu fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core
+          fc-list | grep -i "Noto Sans Telugu" | head -1
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Write YouTube credentials
+        env:
+          CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$CLIENT_SECRET_JSON" > secrets/client_secret.json
+          printf '%s' "$TOKEN_JSON" > secrets/youtube_token.json
+
+      - name: Environment check
+        run: python -m woww_autopilot doctor
+
+      - name: Generate and schedule today's Shorts
+        run: |
+          FLAG="${{ inputs.no_upload && '--no-upload' || '' }}"
+          if [ -n "${{ inputs.date }}" ]; then FLAG="$FLAG --date ${{ inputs.date }}"; fi
+          # One automatic retry after 5 minutes; the run resumes where it stopped.
+          python -m woww_autopilot daily $FLAG || (sleep 300 && python -m woww_autopilot daily $FLAG)
+
+      - name: Alert me if the run failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          BODY="The daily Shorts run failed on $(date +%F).
+
+          Log: $RUN_URL
+
+          Most common causes:
+          - **YouTube token expired / revoked** → on the laptop run \`.venv\\Scripts\\python.exe -m woww_autopilot auth\`, then paste the new \`secrets\\youtube_token.json\` into the \`YOUTUBE_TOKEN_JSON\` repository secret and re-run the workflow.
+          - Gemini / Cloudflare key expired or free quota used up → update the secret.
+          - YouTube daily upload quota reached → it resumes automatically tomorrow."
+          gh issue create --title "⚠️ Daily Shorts failed $(date +%F)" --body "$BODY" || true
+
+      - name: Save run state and title history
+        if: always()
+        run: |
+          git config user.name "woww-autopilot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || (git commit -m "chore: daily Shorts state $(date +%F)" && git pull --rebase && git push)

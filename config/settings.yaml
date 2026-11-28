@@ -1,0 +1,105 @@
+channel:
+  name: "WOWW VISUALS"
+  handle: "@woww-visuals"
+  language: "te"           # YouTube video/audio language (te = Telugu, en = English)
+  timezone: "Asia/Kolkata"
+
+# 5 Shorts per day: 2 morning, 1 afternoon, 2 evening/night (channel timezone).
+# 19:00 and 21:30 IST also land in the US/EU morning, which widens global reach.
+schedule:
+  slots:
+    - { time: "07:30", label: "morning-1" }
+    - { time: "09:30", label: "morning-2" }
+    - { time: "13:00", label: "afternoon" }
+    - { time: "19:00", label: "evening" }
+    - { time: "21:30", label: "night" }
+  min_lead_minutes: 20     # a slot closer than this is pushed later
+  late_gap_minutes: 60     # spacing between pushed (late) uploads
+
+# One long (16:9) video per day built from the day's 5 concepts, with a custom thumbnail.
+# Uploaded AFTER the Shorts so a quota problem can never block the Shorts.
+long_video:
+  enabled: true
+  publish_time: "18:00"    # IST evening, before the 19:00/21:30 Shorts
+  image_mode: "fresh"      # fresh = new 16:9 images (falls back to blurred Shorts images) | reuse = no new images
+  image_width: 1280
+  image_height: 720
+  caption_font_size: 58
+  category_id: "24"
+  hashtags: ["#telugu", "#surreal", "#aiart", "#imagination"]
+
+production:
+  daily_target: 5
+  aspect_ratio: "9:16"
+  resolution: "1080x1920"
+  image_width: 720         # Cloudflare FLUX output, upscaled to 1080x1920
+  image_height: 1280
+  scenes_per_short: 7      # more, faster cuts = better retention
+  target_duration_seconds: 18
+  max_duration_seconds: 40
+  sound_effects: true      # whoosh on cuts, boom on the reveal
+  captions: true
+  caption_font_size: 78
+  caption_fonts:           # must contain Telugu glyphs
+    windows: "Nirmala UI"
+    linux: "Noto Sans Telugu"
+  # scheduled      = upload private + auto-publish at each slot time (recommended)
+  # private_review = upload private only; you publish manually
+  # public         = publish immediately on upload
+  publishing_mode: "scheduled"
+  keep_media_days: 7
+
+voice:
+  enabled: true
+  rate: "+12%"             # Shorts: faster, more energetic
+  long_rate: "+4%"         # long video: relaxed storytelling
+  voices:                  # Shorts narrator (one consistent voice = channel identity)
+    - "te-IN-ShrutiNeural" # native Telugu female voice
+  long_voices:             # long-video narrator
+    - "te-IN-ShrutiNeural"
+  # Telugu male: te-IN-MohanNeural
+  # English alternatives: en-US-ChristopherNeural, en-US-AndrewNeural, en-GB-RyanNeural
+
+music:
+  volume: 0.20            # drop royalty-free tracks into assets/music/ to use them instead of the generated pad
+
+youtube:
+  category_id: "24"        # Entertainment
+  add_shorts_tag_to_title: true
+  notify_subscribers: true
+  contains_synthetic_media: true   # AI-generated realistic visuals disclosure
+  description_footer: |
+    AI తో రూపొందించిన ఊహాజనిత దృశ్యాలు — ప్రతిరోజూ కొత్త వీడియోలు!
+    Visuals created with AI image generation for WOWW VISUALS. New impossible visuals every day.
+
+content:
+  # telugu_bilingual = Telugu narration + captions, "Telugu | English" titles
+  # english          = everything in English
+  language_mode: "telugu_bilingual"
+  required_hashtags: ["#shorts", "#telugu", "#telugushorts"]
+  niche: "surreal impossible visual experiences"
+  style: "cinematic, photorealistic, surprising, high contrast"
+  themes:
+    - "impossible architecture and gravity-defying cities"
+    - "colossal creatures in everyday places"
+    - "hidden micro worlds at insect scale"
+    - "cosmic events seen from Earth"
+    - "deep ocean mysteries"
+    - "weather and nature behaving impossibly"
+    - "ancient lost civilizations rediscovered"
+    - "liquid, glass and light physics illusions"
+    - "futuristic transport and machines"
+    - "dreamlike landscapes that shift scale"
+    - "everyday objects at monumental scale"
+    - "frozen and fire worlds colliding"
+  avoid:
+    - "generic motivational content"
+    - "stock-footage compilations"
+    - "repetitive near-identical scenes"
+    - "copyrighted characters and music"
+    - "misleading real-world claims"
+
+paths:
+  output_dir: "outputs"
+  logs_dir: "logs"
+  secrets_dir: "secrets"

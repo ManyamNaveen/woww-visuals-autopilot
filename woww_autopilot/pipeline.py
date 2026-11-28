@@ -1,0 +1,420 @@
+"""Produce finished videos: daily Shorts (9:16) and the daily long video (16:9) with a thumbnail."""
+
+import json
+import os
+import random
+import shutil
+import sys
+from pathlib import Path
+
+from rich import print
+
+from woww_autopilot.ai.cloudflare_image_client import get_cloudflare_image_client
+from woww_autopilot.config import settings
+from woww_autopilot.ffmpeg_tools import probe_duration, run_ffmpeg
+from woww_autopilot.media.captions import build_captions
+from woww_autopilot.media.music import build_music, build_sfx
+from woww_autopilot.media.renderer import (
+    LONG_SPEC, SHORT_SPEC, Scene, compose_blurfill, render_video, scene_starts, total_duration,
+)
+from woww_autopilot.media.voice import synthesize
+from woww_autopilot.prompts.scene_prompts import build_scene_image_prompt, build_thumbnail_image_prompt
+
+MIN_SCENE_SECONDS = 2.2
+SILENT_SCENE_SECONDS = 3.0
+LONG_MIN_SCENE_SECONDS = 4.0
+
+
+def slugify(text: str, limit: int = 48) -> str:
+    slug = "".join(c.lower() if c.isascii() and c.isalnum() else "_" for c in text)
+    while "__" in slug:
+        slug = slug.replace("__", "_")
+    return slug.strip("_")[:limit] or "short"
+
+
+def caption_font() -> str:
+    production = settings()["production"]
+    fonts = production.get("caption_fonts") or {}
+    key = "windows" if sys.platform.startswith("win") else "linux"
+    return os.getenv("CAPTION_FONT") or fonts.get(key) or production.get("caption_font", "Arial")
+
+
+def _clean_text(text: str) -> str:
+    return (text or "").replace("<", "").replace(">", "").strip()
+
+
+def allowed_script(text: str) -> bool:
+    """Only English (ASCII) and Telugu characters — drops stray Tamil/Hindi/etc. from the AI."""
+    return all(ord(c) < 128 or 0x0C00 <= ord(c) <= 0x0C7F or c in "‌‍" for c in text)
+
+
+def _clean_tags(tags: list) -> list[str]:
+    result, total = [], 0
+    for tag in tags or []:
+        tag = _clean_text(str(tag)).lstrip("#")
+        if tag and allowed_script(tag) and total + len(tag) + 2 < 450:
+            result.append(tag)
+            total += len(tag) + 2
+    return result
+
+
+def build_metadata(concept: dict) -> dict:
+    yt = settings().get("youtube", {})
+    title = concept["youtube_title"]
+    if yt.get("add_shorts_tag_to_title", True) and "#shorts" not in title.lower():
+        if len(title) + 8 <= 100:
+            title = f"{title} #shorts"
+
+    footer = yt.get("description_footer", "").strip()
+    description = "\n\n".join(
+        part for part in [
+            concept.get("description", "").strip(),
+            " ".join(concept.get("hashtags", [])),
+            footer,
+        ] if part
+    )[:4900]
+
+    return {
+        "title": title[:100],
+        "description": description,
+        "tags": concept.get("tags", []),
+        "category_id": str(yt.get("category_id", "24")),
+    }
+
+
+def _voice_name(rng: random.Random, key: str = "voices") -> str:
+    voice_cfg = settings().get("voice", {})
+    return rng.choice(voice_cfg.get(key) or voice_cfg.get("voices") or ["en-US-ChristopherNeural"])
+
+
+def _narrate(text: str, path: Path, voice: str, rate: str) -> tuple[Path | None, float]:
+    """Return (audio path, seconds); (None, 0) when voiceover is disabled or fails."""
+    if not text or not settings().get("voice", {}).get("enabled", True):
+        return None, 0.0
+    try:
+        if not path.exists():
+            synthesize(text, path, voice, rate)
+        return path, probe_duration(path)
+    except Exception as error:
+        print(f"  [yellow]Voiceover skipped ({path.name}): {error}[/yellow]")
+        return None, 0.0
+
+
+# =============================================================================== Shorts
+
+def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> dict:
+    """Create the Short for a concept. Re-running resumes from existing files."""
+
+    cfg = settings()
+    production = cfg["production"]
+    voice_cfg = cfg.get("voice", {})
+    rng = random.Random(seed)
+    spec = SHORT_SPEC
+
+    video_dir = video_dir.resolve()
+    images_dir = video_dir / "images"
+    audio_dir = video_dir / "audio"
+    work_dir = video_dir / "work"
+    for d in (images_dir, audio_dir, work_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    (video_dir / "concept.json").write_text(json.dumps(concept, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    final_path = video_dir / "short.mp4"
+    metadata = build_metadata(concept)
+    (video_dir / "metadata.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    if final_path.exists() and final_path.stat().st_size > 100_000:
+        print(f"  [dim]Video already rendered: {final_path.name}[/dim]")
+        return {"video_path": str(final_path), "metadata": metadata}
+
+    # 1. Images
+    image_client = get_cloudflare_image_client()
+    width, height = production.get("image_width", 720), production.get("image_height", 1280)
+    total = len(concept["scenes"])
+    image_paths = []
+    for scene in concept["scenes"]:
+        path = images_dir / f"scene_{scene['scene']:02d}.png"
+        if not path.exists():
+            print(f"  Generating image {scene['scene']}/{total} ...")
+            image_client.generate_image(build_scene_image_prompt(concept, scene), path, width, height)
+        image_paths.append(path)
+
+    # 2. Voiceover (fast, energetic)
+    voice = _voice_name(rng)
+    narrations = [
+        _narrate(scene.get("narration", ""), audio_dir / f"narration_{scene['scene']:02d}.mp3",
+                 voice, voice_cfg.get("rate", "+12%"))
+        for scene in concept["scenes"]
+    ]
+
+    # 3. Fast pacing driven by narration length; first scene gets the punch-in "hook" motion
+    scenes: list[Scene] = []
+    last = total - 1
+    for i, scene in enumerate(concept["scenes"]):
+        path, seconds = narrations[i]
+        body = max(MIN_SCENE_SECONDS, seconds + 0.25) if path else SILENT_SCENE_SECONDS
+        body += 0.8 if i == last else spec.transition
+        motion = "hook" if i == 0 else scene["camera_movement"]
+        scenes.append(Scene(image_paths[i], motion, body, path))
+
+    duration = total_duration(scenes, spec)
+    max_seconds = production.get("max_duration_seconds", 58)
+    if duration > max_seconds:
+        raise RuntimeError(f"Video would be {duration:.1f}s, above the {max_seconds}s limit")
+    starts = scene_starts(scenes, spec)
+
+    # 4. Music, sound effects, captions
+    music = build_music(duration, audio_dir / "music.wav", seed=rng.randint(0, 10**9))
+    sfx = None
+    if production.get("sound_effects", True):
+        sfx = build_sfx(duration, [max(s - 0.2, 0) for s in starts[1:]], [starts[last]], audio_dir / "sfx.wav")
+
+    captions = None
+    if production.get("captions", True):
+        segments = [
+            (starts[i] + sc.narration_offset, narrations[i][1], concept["scenes"][i]["narration"])
+            for i, sc in enumerate(scenes) if sc.narration
+        ]
+        captions = build_captions(
+            segments, video_dir / "captions.ass",
+            hook_text=concept.get("on_screen_hook", ""), hook_duration=1.8,
+            font=caption_font(), size=int(production.get("caption_font_size", 86)), layout="short",
+        )
+
+    # 5. Render
+    print(f"  Rendering {duration:.1f}s Short ...")
+    render_video(
+        scenes, music, captions, work_dir, final_path, spec, sfx,
+        music_volume=float(cfg.get("music", {}).get("volume", 0.2)), seed=rng.randint(0, 10**9),
+    )
+    shutil.rmtree(work_dir, ignore_errors=True)
+
+    return {"video_path": str(final_path), "metadata": metadata, "duration": round(duration, 2)}
+
+
+# =============================================================================== Long video
+
+def generate_long_script(concepts: list[dict]) -> dict:
+    from woww_autopilot.ai.concept_generator import _clean_json
+    from woww_autopilot.ai.gemini_client import get_gemini_client
+    from woww_autopilot.prompts.long_video import build_long_video_prompt
+
+    language_mode = settings()["content"].get("language_mode", "english")
+    prompt = build_long_video_prompt(concepts, language_mode)
+    client = get_gemini_client()
+    last_error = None
+    for _ in range(3):
+        try:
+            script = _clean_json(client.generate_text(prompt, json_mode=True, temperature=0.9))
+            chapters = script.get("chapters") or []
+            if len(chapters) < len(concepts):
+                raise ValueError(f"expected {len(concepts)} chapters, got {len(chapters)}")
+            for chapter, concept in zip(chapters, concepts):
+                lines = [str(x).strip() for x in chapter.get("scene_narrations") or []]
+                wanted = len(concept["scenes"])
+                if len(lines) < wanted:
+                    lines += [concept["scenes"][k].get("narration", "") for k in range(len(lines), wanted)]
+                chapter["scene_narrations"] = lines[:wanted]
+            script["chapters"] = chapters[:len(concepts)]
+            for key in ("youtube_title", "thumbnail_text", "thumbnail_prompt", "intro_narration"):
+                if not script.get(key):
+                    raise ValueError(f"missing {key}")
+            return script
+        except ValueError as error:
+            last_error = error
+            print(f"  [yellow]Long script invalid, regenerating: {error}[/yellow]")
+    raise RuntimeError(f"Could not generate the long-video script: {last_error}")
+
+
+def _ts_label(seconds: float) -> str:
+    seconds = int(seconds)
+    return f"{seconds // 3600}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}" if seconds >= 3600 \
+        else f"{seconds // 60}:{seconds % 60:02d}"
+
+
+def build_thumbnail(hero: Path, text: str, output: Path) -> Path:
+    """1280x720 JPEG: punchy grade + huge outlined Telugu text on the left (rendered by libass)."""
+    ass = output.parent / "thumbnail.ass"
+    font = caption_font()
+    safe = text.replace("\\", "").replace("{", "(").replace("}", ")")
+    ass.write_text(
+        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1280\nPlayResY: 720\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n"
+        "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, "
+        "Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
+        "MarginR, MarginV, Encoding\n"
+        f"Style: Thumb,{font},124,&H0000E5FF,&H000000FF,&H00000000,&HA0000000,-1,0,0,0,100,100,0,0,1,10,7,4,50,560,0,1\n\n"
+        "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+        f"Dialogue: 0,0:00:00.00,0:00:05.00,Thumb,,0,0,0,,{safe}\n",
+        encoding="utf-8",
+    )
+    vf = (
+        "scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720,"
+        "eq=contrast=1.14:saturation=1.4:brightness=0.02,unsharp=5:5:0.9,vignette=PI/5,"
+        "drawbox=x=0:y=0:w=iw*0.5:h=ih:color=black@0.28:t=fill"
+    )
+    if text:
+        vf += f",subtitles={ass.name}"
+    run_ffmpeg(["-i", str(hero.resolve()), "-vf", vf, "-frames:v", "1", "-q:v", "2", str(output.resolve())],
+               cwd=output.parent)
+    return output
+
+
+def produce_long_video(items: list[tuple[dict, Path | None]], video_dir: Path, seed: int | None = None) -> dict:
+    """items: (concept, folder of that concept's Short). Builds a 16:9 chaptered video + thumbnail."""
+
+    cfg = settings()
+    long_cfg = cfg.get("long_video", {})
+    production = cfg["production"]
+    voice_cfg = cfg.get("voice", {})
+    rng = random.Random(seed)
+    spec = LONG_SPEC
+
+    video_dir = video_dir.resolve()
+    images_dir, audio_dir, work_dir = video_dir / "images", video_dir / "audio", video_dir / "work"
+    for d in (images_dir, audio_dir, work_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    concepts = [c for c, _ in items]
+    final_path = video_dir / "long.mp4"
+    thumb_path = video_dir / "thumbnail.jpg"
+
+    # 1. Script (cached)
+    script_path = video_dir / "script.json"
+    if script_path.exists():
+        script = json.loads(script_path.read_text(encoding="utf-8"))
+    else:
+        print("  Writing long-video script ...")
+        script = generate_long_script(concepts)
+        script_path.write_text(json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    if final_path.exists() and thumb_path.exists() and (video_dir / "metadata.json").exists():
+        print("  [dim]Long video already rendered.[/dim]")
+        metadata = json.loads((video_dir / "metadata.json").read_text(encoding="utf-8"))
+        return {"video_path": str(final_path), "thumbnail_path": str(thumb_path), "metadata": metadata}
+
+    # 2. Images: fresh 16:9 images, falling back to blurred versions of the Shorts' images
+    image_client = get_cloudflare_image_client()
+    width, height = long_cfg.get("image_width", 1280), long_cfg.get("image_height", 720)
+    fresh = long_cfg.get("image_mode", "fresh") == "fresh"
+
+    # Thumbnail hero image FIRST, so it gets the image budget before the 35 scene images.
+    hero = images_dir / "hero.png"
+    hero_error = None
+    if not hero.exists():
+        try:
+            print("  Generating thumbnail hero image ...")
+            image_client.generate_image(build_thumbnail_image_prompt(script["thumbnail_prompt"]), hero, 1344, 768)
+        except Exception as error:
+            hero_error = error
+            fresh = False  # out of image budget: don't waste time on scene images either
+
+    chapter_images: list[list[Path]] = []
+    sharp_images: list[Path] = []  # real 16:9 images (not blurred fallbacks), best for the thumbnail
+    for ci, (concept, short_dir) in enumerate(items, start=1):
+        paths = []
+        for scene in concept["scenes"]:
+            path = images_dir / f"c{ci}_s{scene['scene']:02d}.png"
+            if not path.exists():
+                made = False
+                if fresh:
+                    try:
+                        print(f"  Long video image: chapter {ci} scene {scene['scene']} ...")
+                        image_client.generate_image(build_scene_image_prompt(concept, scene, "16:9"), path, width, height)
+                        made = True
+                        sharp_images.append(path)
+                    except Exception as error:
+                        print(f"  [yellow]16:9 image failed, using blurred Short image instead: {error}[/yellow]")
+                        fresh = False  # likely quota; stop trying for the rest of this video
+                if not made:
+                    source = short_dir / "images" / f"scene_{scene['scene']:02d}.png" if short_dir else None
+                    if not source or not source.exists():
+                        raise RuntimeError(f"No image available for chapter {ci} scene {scene['scene']}")
+                    compose_blurfill(source, path, spec.width, spec.height)
+            paths.append(path)
+        chapter_images.append(paths)
+
+    if not hero.exists():
+        print(f"  [yellow]Hero image failed, using a scene image: {hero_error}[/yellow]")
+        first_short = items[0][1] / "images" / "scene_01.png" if items[0][1] else None
+        if sharp_images:
+            shutil.copy(sharp_images[0], hero)         # a real 16:9 image
+        elif first_short and first_short.exists():
+            shutil.copy(first_short, hero)             # the most shocking Short image (cropped to 16:9)
+        else:
+            shutil.copy(chapter_images[0][0], hero)
+
+    # 3. Narration (relaxed storytelling pace)
+    voice = _voice_name(rng, "long_voices")
+    rate = voice_cfg.get("long_rate", "+4%")
+    plan: list[tuple[Path, str, str, str]] = []  # (image, motion, text, audio name)
+    plan.append((hero, "zoom_in", script.get("intro_narration", ""), "intro"))
+    chapter_first_index = []
+    for ci, (concept, chapter) in enumerate(zip(concepts, script["chapters"]), start=1):
+        chapter_first_index.append(len(plan))
+        for k, scene in enumerate(concept["scenes"]):
+            plan.append((chapter_images[ci - 1][k], scene["camera_movement"],
+                         chapter["scene_narrations"][k], f"c{ci}_s{k + 1:02d}"))
+    plan.append((hero, "zoom_out", script.get("outro_narration", ""), "outro"))
+
+    scenes: list[Scene] = []
+    lengths: list[float] = []
+    for i, (image, motion, text, name) in enumerate(plan):
+        path, seconds = _narrate(text, audio_dir / f"{name}.mp3", voice, rate)
+        body = max(LONG_MIN_SCENE_SECONDS, seconds + 0.5) if path else LONG_MIN_SCENE_SECONDS
+        body += 1.2 if i == len(plan) - 1 else spec.transition
+        scenes.append(Scene(image, motion, body, path, narration_offset=0.3))
+        lengths.append(seconds)
+
+    duration = total_duration(scenes, spec)
+    starts = scene_starts(scenes, spec)
+
+    # 4. Music, sfx, captions with chapter titles
+    music = build_music(duration, audio_dir / "music.wav", seed=rng.randint(0, 10**9))
+    sfx = build_sfx(duration, [max(starts[i] - 0.3, 0) for i in chapter_first_index] + [max(starts[-1] - 0.3, 0)],
+                    [starts[chapter_first_index[-1]]], audio_dir / "sfx.wav")
+
+    chapter_titles = [
+        (starts[idx], 2.8, f"{n}. {ch.get('chapter_title', '')}")
+        for n, (idx, ch) in enumerate(zip(chapter_first_index, script["chapters"]), start=1)
+    ]
+    segments = [(starts[i] + sc.narration_offset, lengths[i], plan[i][2]) for i, sc in enumerate(scenes) if sc.narration]
+    captions = build_captions(
+        segments, video_dir / "captions.ass", font=caption_font(),
+        size=int(long_cfg.get("caption_font_size", 58)), layout="long", titles=chapter_titles,
+    ) if production.get("captions", True) else None
+
+    # 5. Render video + thumbnail
+    print(f"  Rendering {duration / 60:.1f} min long video ({len(scenes)} scenes) ...")
+    render_video(scenes, music, captions, work_dir, final_path, spec, sfx,
+                 music_volume=float(cfg.get("music", {}).get("volume", 0.2)) * 0.8, seed=rng.randint(0, 10**9))
+    shutil.rmtree(work_dir, ignore_errors=True)
+    build_thumbnail(hero, script.get("thumbnail_text", ""), thumb_path)
+
+    # 6. Metadata with YouTube chapters
+    chapter_lines = ["0:00 " + ("పరిచయం | Intro" if cfg["content"].get("language_mode") == "telugu_bilingual" else "Intro")]
+    for idx, ch in zip(chapter_first_index, script["chapters"]):
+        label = ch.get("chapter_title", "")
+        if ch.get("chapter_title_en"):
+            label = f"{label} | {ch['chapter_title_en']}"
+        chapter_lines.append(f"{_ts_label(starts[idx])} {_clean_text(label)}")
+    chapter_lines.append(f"{_ts_label(starts[-1])} " + ("ముగింపు | Outro" if cfg["content"].get("language_mode") == "telugu_bilingual" else "Outro"))
+
+    footer = cfg.get("youtube", {}).get("description_footer", "").strip()
+    description = "\n\n".join(p for p in [
+        _clean_text(script.get("description", "")),
+        "Chapters:\n" + "\n".join(chapter_lines),
+        " ".join(long_cfg.get("hashtags", [])),
+        footer,
+    ] if p)[:4900]
+
+    metadata = {
+        "title": _clean_text(script["youtube_title"])[:100],
+        "description": description,
+        "tags": _clean_tags(script.get("tags", [])),
+        "category_id": str(long_cfg.get("category_id", "24")),
+    }
+    (video_dir / "metadata.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    return {"video_path": str(final_path), "thumbnail_path": str(thumb_path),
+            "metadata": metadata, "duration": round(duration, 1)}

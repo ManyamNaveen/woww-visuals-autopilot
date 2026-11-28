@@ -1,0 +1,435 @@
+{
+  "date": "2026-11-28",
+  "slots": [
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Saturn's Eclipse",
+        "youtube_title": "When Saturn Passed Through Our Sky 🪐",
+        "description": "Witness the impossible day Saturn's magnificent rings dominated our atmosphere. Experience a surreal cosmic alignment that defies all known physics.",
+        "hashtags": [
+          "#shorts",
+          "#surreal",
+          "#space",
+          "#cosmos",
+          "#visuals"
+        ],
+        "tags": [
+          "saturn",
+          "cosmic event",
+          "space art",
+          "surreal visuals",
+          "impossible skies",
+          "cinematic",
+          "astronomy",
+          "earth view",
+          "planet rings",
+          "sci fi"
+        ],
+        "on_screen_hook": "SATURN CAME TOO CLOSE",
+        "hook": "A colossal planetary ring system suddenly slices across a glowing golden sunset.",
+        "story": "The planet Saturn approaches Earth, casting majestic cosmic shadows across our familiar landscapes.",
+        "visual_style": "Cinematic photorealism, high contrast twilight lighting, anamorphic lens flare, deep cosmic purples and warm golds.",
+        "main_subject": "A towering modern glass observation tower overlooking a coastal city beneath a colossal planetary ring.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A massive icy ring system cuts horizontally across a brilliant sunset over a modern coastal metropolis, casting a dramatic shadow across the skyscrapers.",
+            "framing": "extreme wide angle looking up",
+            "camera_movement": "zoom_in",
+            "narration": "Imagine looking up to find another world sharing our sky.",
+            "image_prompt": "Cinematic wide shot of a futuristic coastal city at sunset, massive detailed planetary rings of Saturn dominating the sky horizontally, photorealistic, dramatic lighting, 8k"
+          },
+          {
+            "scene": 2,
+            "visual_description": "The golden rings cast a massive shadow that darkens half the ocean while glowing ice crystals refract blinding light into the clouds.",
+            "framing": "aerial view from high altitude",
+            "camera_movement": "pan_down",
+            "narration": "Billions of tons of ancient ice creating perpetual twilight below.",
+            "image_prompt": "Aerial view of a vast ocean where half is in shadow and half is illuminated by massive planetary rings overhead, photorealistic, cinematic lighting, 8k"
+          },
+          {
+            "scene": 3,
+            "visual_description": "People stand on a city rooftop, watching in awe as the gargantuan curvature of Saturn's yellow cloud tops looms just above the horizon.",
+            "framing": "medium shot behind silhouetted observers",
+            "camera_movement": "pan_left",
+            "narration": "Gravity begins to warp as the behemoth draws closer every hour.",
+            "image_prompt": "Silhouetted people on a rooftop looking up at the immense curving yellow atmosphere of Saturn filling the horizon, cinematic contrast, photorealistic, 8k"
+          },
+          {
+            "scene": 4,
+            "visual_description": "A quiet suburban street where streetlights automatically turn on at noon because the giant planet has entirely blocked the sun.",
+            "framing": "eye-level street perspective",
+            "camera_movement": "zoom_out",
+            "narration": "Midday plunged into an eerie, glowing midnight under planetary rings.",
+            "image_prompt": "Suburban street at noon with streetlights glowing, illuminated entirely by the ethereal blue light reflected from massive planetary rings in the sky, photorealistic, 8k"
+          },
+          {
+            "scene": 5,
+            "visual_description": "The massive planet settles into a permanent geostationary orbit, turning Earth into a twin-world system beneath glowing rings.",
+            "framing": "wide cinematic landscape shot",
+            "camera_movement": "zoom_in",
+            "narration": "Our night skies were forever rewritten by an impossible visitor.",
+            "image_prompt": "A serene mountain landscape under a permanent night sky dominated by the full, majestic disk of Saturn and its glittering rings, cinematic, photorealistic, 8k"
+          }
+        ],
+        "final_reveal": "Saturn remains locked in our atmosphere as Earth's permanent planetary neighbor.",
+        "theme": "cosmic events seen from Earth"
+      },
+      "attempts": 0,
+      "slot_time": "2026-11-28T07:30:00+05:30",
+      "label": "morning-1",
+      "folder": "C:\\Personal\\woww-visuals-source\\outputs\\runs\\2026-11-28\\01_when_saturn_passed_through_our_sky",
+      "video_path": "C:\\Personal\\woww-visuals-source\\outputs\\runs\\2026-11-28\\01_when_saturn_passed_through_our_sky\\short.mp4",
+      "duration": 26.08,
+      "video_id": "rIx-e140OCA",
+      "url": "https://youtube.com/shorts/rIx-e140OCA",
+      "publish_at": "2026-11-28T07:30:00+05:30",
+      "uploaded_at": "2026-11-27T23:45:39.039125+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Liquid Glass City",
+        "youtube_title": "The City Made Entirely of Liquid Glass 🧊",
+        "description": "Explore an impossible architecture where buildings flow like water and refract light into impossible colors. Witness the ultimate mastery of liquid glass physics.",
+        "hashtags": [
+          "#shorts",
+          "#surreal",
+          "#physics",
+          "#glass",
+          "#optical"
+        ],
+        "tags": [
+          "liquid glass",
+          "optical illusion",
+          "surreal architecture",
+          "refraction",
+          "cinematic",
+          "impossible physics",
+          "light art",
+          "futuristic",
+          "mind bending",
+          "visual art"
+        ],
+        "on_screen_hook": "FLUID ARCHITECTURE",
+        "hook": "A massive skyscraper composed of transparent liquid glass ripples slowly in the sunlight.",
+        "story": "A journey through a metropolis built from flowing, refractive glass materials that defy solid physics.",
+        "visual_style": "High contrast studio lighting, hyper-detailed caustic reflections, pristine transparent surfaces, cool cyan and warm amber tones.",
+        "main_subject": "A towering architectural marvel made of crystal-clear liquid glass that bends and flows without spilling.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A towering skyscraper made of crystal-clear liquid slowly ripples and folds inward like water while maintaining its structural form.",
+            "framing": "low angle looking up at the facade",
+            "camera_movement": "pan_up",
+            "narration": "What happens when skyscrapers are built from flowing liquid glass?",
+            "image_prompt": "Low angle shot of a massive skyscraper made of flowing crystal-clear liquid glass rippling gently, complex caustic light patterns, photorealistic, cinematic, 8k"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Sunlight passes through a liquid glass bridge, refracting intense laser-like beams of pure rainbow colors across the plaza.",
+            "framing": "close-up macro shot on the glass surface",
+            "camera_movement": "zoom_in",
+            "narration": "Every ray of sunlight splits into impossible spectrums of color.",
+            "image_prompt": "Close-up of a pedestrian bridge made of liquid glass refracting brilliant rainbow light beams across a clean minimalist plaza, photorealistic, 8k"
+          },
+          {
+            "scene": 3,
+            "visual_description": "A magnificent cascading fountain where the water and the glass structures seamlessly merge into one continuous fluid entity.",
+            "framing": "wide symmetrical shot",
+            "camera_movement": "pan_right",
+            "narration": "Boundaries between solid architecture and liquid motion completely dissolve here.",
+            "image_prompt": "A grand plaza where cascading water seamlessly merges into sculpted liquid glass architecture, highly reflective, cinematic lighting, photorealistic, 8k"
+          },
+          {
+            "scene": 4,
+            "visual_description": "An interior hallway where the walls continuously wave and fold, acting as giant lenses that project magnified views of the outside clouds.",
+            "framing": "interior looking out through a curved wall",
+            "camera_movement": "zoom_out",
+            "narration": "Walls act as living lenses, magnifying the sky in real time.",
+            "image_prompt": "Interior of a futuristic lounge with walls made of rippling liquid glass magnifying the sky outside, clean minimalist aesthetic, photorealistic, 8k"
+          },
+          {
+            "scene": 5,
+            "visual_description": "The entire city skyline morphs into a single giant glass droplet that gently settles before freezing into complex geometric facets.",
+            "framing": "extreme wide drone view",
+            "camera_movement": "zoom_in",
+            "narration": "A city designed to flow forever, until the final drop settles.",
+            "image_prompt": "Extreme wide aerial view of a futuristic metropolis made of liquid glass morphing into a giant crystalline droplet, cinematic sunset lighting, photorealistic, 8k"
+          }
+        ],
+        "final_reveal": "The entire metropolis is a single massive droplet of glass held in perpetual motion.",
+        "theme": "liquid, glass and light physics illusions"
+      },
+      "attempts": 0,
+      "slot_time": "2026-11-28T09:30:00+05:30",
+      "label": "morning-2",
+      "folder": "C:\\Personal\\woww-visuals-source\\outputs\\runs\\2026-11-28\\02_the_city_made_entirely_of_liquid_glass",
+      "video_path": "C:\\Personal\\woww-visuals-source\\outputs\\runs\\2026-11-28\\02_the_city_made_entirely_of_liquid_glass\\short.mp4",
+      "duration": 27.21,
+      "video_id": "Ue2kmtL6uyI",
+      "url": "https://youtube.com/shorts/Ue2kmtL6uyI",
+      "publish_at": "2026-11-28T09:30:00+05:30",
+      "uploaded_at": "2026-11-27T23:45:49.895148+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Sunken Neon Temple",
+        "youtube_title": "What If a Temple Rose From the Ocean Floor? 🌊",
+        "description": "Uncover a massive prehistoric temple hidden at the ocean floor, glowing with mysterious bioluminescent energy. Step inside a lost civilization's greatest secret.",
+        "hashtags": [
+          "#shorts",
+          "#surreal",
+          "#discovery",
+          "#ocean",
+          "#lostcivilization"
+        ],
+        "tags": [
+          "underwater temple",
+          "lost civilization",
+          "bioluminescent",
+          "deep sea",
+          "ancient ruins",
+          "mysterious",
+          "cinematic",
+          "exploration",
+          "secret",
+          "submerged"
+        ],
+        "on_screen_hook": "DO NOT DIVE HERE",
+        "hook": "A colossal stone gateway emerges from pitch-black deep sea trenches, pulsing with electric blue light.",
+        "story": "Explorers find an advanced lost civilization thriving in the deepest oceanic trench, powered by unknown ancient energy.",
+        "visual_style": "Deep ocean noir, bioluminescent cyan and gold glow, dramatic volumetric underwater beams, hyper-detailed mossy stone.",
+        "main_subject": "A colossal megalithic stone temple covered in glowing geometric runes resting on the dark ocean floor.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A colossal stone gateway covered in glowing blue runes emerges from the deep ocean darkness, untouched by time.",
+            "framing": "wide angle underwater perspective",
+            "camera_movement": "zoom_in",
+            "narration": "Hidden beneath miles of crushing water lies a lost civilization's masterpiece.",
+            "image_prompt": "A colossal ancient stone gateway resting on the deep ocean floor, pulsing with glowing blue bioluminescent runes, volumetric water rays, photorealistic, 8k"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Towering megalithic pillars carved from black obsidian stretch upward into the murky depths, holding up ancient celestial maps.",
+            "framing": "low angle looking straight up",
+            "camera_movement": "pan_up",
+            "narration": "Columns carved from pure obsidian map the stars of a forgotten galaxy.",
+            "image_prompt": "Low angle shot of towering obsidian pillars in an underwater temple, covered in glowing star maps and intricate carvings, photorealistic, cinematic, 8k"
+          },
+          {
+            "scene": 3,
+            "visual_description": "A massive central courtyard featuring a floating sphere of liquid gold suspended motionless inside a ring of ancient statues.",
+            "framing": "medium tracking shot",
+            "camera_movement": "pan_left",
+            "narration": "At its heart rests a sphere of liquid energy that refuses to disperse.",
+            "image_prompt": "A massive underwater courtyard with giant stone statues surrounding a hovering sphere of glowing liquid gold, deep sea atmosphere, photorealistic, 8k"
+          },
+          {
+            "scene": 4,
+            "visual_description": "Intricate stone mechanisms inside the temple walls slowly turn on their own, driven by deep ocean thermal currents.",
+            "framing": "close-up detail shot",
+            "camera_movement": "zoom_out",
+            "narration": "Mechanical gears the size of mountains still turning after ten thousand years.",
+            "image_prompt": "Close-up of massive stone and metal gears turning slowly in the deep ocean currents, covered in glowing algae, cinematic lighting, photorealistic, 8k"
+          },
+          {
+            "scene": 5,
+            "visual_description": "The entire temple structure begins to hum and projects a massive holographic star map upward toward the ocean surface.",
+            "framing": "extreme wide aerial water view from above",
+            "camera_movement": "zoom_in",
+            "narration": "They weren't hiding from the ocean. They were waiting for us to return.",
+            "image_prompt": "Wide aerial shot of the ocean surface where a massive glowing holographic star map projects upward from the deep abyss, cinematic, photorealistic, 8k"
+          }
+        ],
+        "final_reveal": "The temple is an active interstellar beacon signaling back to the stars.",
+        "theme": "ancient lost civilizations rediscovered"
+      },
+      "attempts": 0,
+      "slot_time": "2026-11-28T13:00:00+05:30",
+      "label": "afternoon",
+      "folder": "C:\\Personal\\woww-visuals-source\\outputs\\runs\\2026-11-28\\03_deep_ocean_ancient_temple_discovered",
+      "video_path": "C:\\Personal\\woww-visuals-source\\outputs\\runs\\2026-11-28\\03_deep_ocean_ancient_temple_discovered\\short.mp4",
+      "duration": 27.83,
+      "video_id": "gFZN9VCLI_Q",
+      "url": "https://youtube.com/shorts/gFZN9VCLI_Q",
+      "publish_at": "2026-11-28T13:00:00+05:30",
+      "uploaded_at": "2026-11-27T23:45:58.184452+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Quantum Airship",
+        "youtube_title": "The Levitating Floating Train of the Future 🚄",
+        "description": "Board an impossible flying luxury transport that cruises silently through the clouds using quantum anti-gravity. Experience the future of atmospheric travel.",
+        "hashtags": [
+          "#shorts",
+          "#surreal",
+          "#futuristic",
+          "#tech",
+          "#transport"
+        ],
+        "tags": [
+          "quantum train",
+          "futuristic transport",
+          "levitation",
+          "flying machine",
+          "sci fi",
+          "luxury travel",
+          "cinematic",
+          "clouds",
+          "impossible tech",
+          "innovation"
+        ],
+        "on_screen_hook": "ZERO GRAVITY TRANSIT",
+        "hook": "A sleek silver train floats effortlessly miles above the clouds with no tracks beneath it.",
+        "story": "A journey aboard a quantum-levitating vessel that redefines how humanity traverses the skies.",
+        "visual_style": "Clean futuristic minimalism, polished chrome surfaces, soft golden hour cloud illumination, high contrast.",
+        "main_subject": "An ultra-sleek, aerodynamic levitating passenger transport gliding silently through open skies.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "An ultra-sleek, aerodynamic silver transport glides silently miles above a sea of fluffy white clouds with zero tracks beneath it.",
+            "framing": "wide profile shot",
+            "camera_movement": "pan_right",
+            "narration": "Forget tracks and roads. The future of transport floats on pure quantum fields.",
+            "image_prompt": "A sleek futuristic silver train levitating smoothly above a vast sea of clouds at sunset, no tracks, polished chrome surface reflecting golden light, photorealistic, 8k"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Inside the cabin, passengers sit in transparent glass capsules looking out as mountains pass directly underneath their feet.",
+            "framing": "interior passenger view looking down",
+            "camera_movement": "zoom_in",
+            "narration": "Passengers travel suspended in mid-air inside crystal-clear observation pods.",
+            "image_prompt": "Interior of a luxury futuristic flying transport, passengers in transparent glass pods looking down at mountain ranges far below, cinematic lighting, photorealistic, 8k"
+          },
+          {
+            "scene": 3,
+            "visual_description": "The front of the vessel generates a glowing ring of blue quantum energy that gently parts the storm clouds ahead.",
+            "framing": "front quartering cinematic shot",
+            "camera_movement": "zoom_out",
+            "narration": "A glowing quantum barrier parts the heaviest storms without a single bump.",
+            "image_prompt": "Front view of a sleek levitating vehicle cutting through a dark thunderstorm with a glowing blue quantum energy shield, cinematic contrast, photorealistic, 8k"
+          },
+          {
+            "scene": 4,
+            "visual_description": "The transport docks effortlessly against a vertical skyscraper hub miles high in the upper stratosphere.",
+            "framing": "medium wide shot at sky-dock",
+            "camera_movement": "pan_down",
+            "narration": "Connecting stratospheric cities in mere minutes.",
+            "image_prompt": "A futuristic levitating transport docking against the side of a massive skyscraper tower piercing through the clouds, sunset, photorealistic, 8k"
+          },
+          {
+            "scene": 5,
+            "visual_description": "A fleet of hundreds of quantum trains weaves through a glowing vertical metropolis in the clouds at dusk.",
+            "framing": "epic wide aerial shot",
+            "camera_movement": "zoom_in",
+            "narration": "The sky is no longer the limit. It is the highway.",
+            "image_prompt": "Epic aerial view of a fleet of sleek levitating trains moving between glowing vertical sky-towers at dusk, cinematic masterpiece, photorealistic, 8k"
+          }
+        ],
+        "final_reveal": "The entire transit network operates entirely without mechanical friction or fuel.",
+        "theme": "futuristic transport and machines"
+      },
+      "attempts": 0,
+      "slot_time": "2026-11-28T19:00:00+05:30",
+      "label": "evening",
+      "folder": "C:\\Personal\\woww-visuals-source\\outputs\\runs\\2026-11-28\\04_the_levitating_floating_train_of_the_future",
+      "video_path": "C:\\Personal\\woww-visuals-source\\outputs\\runs\\2026-11-28\\04_the_levitating_floating_train_of_the_future\\short.mp4",
+      "duration": 24.18,
+      "video_id": "QIQRy3nj9ik",
+      "url": "https://youtube.com/shorts/QIQRy3nj9ik",
+      "publish_at": "2026-11-28T19:00:00+05:30",
+      "uploaded_at": "2026-11-27T23:46:06.750974+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Crystalline Storm",
+        "youtube_title": "When Lightning Turned Into Solid Crystal ⚡",
+        "description": "Witness the rare moment a violent thunderstorm freezes instantly into jagged pillars of crystal lightning. Nature's raw power captured in solid form.",
+        "hashtags": [
+          "#shorts",
+          "#surreal",
+          "#nature",
+          "#weather",
+          "#lightning"
+        ],
+        "tags": [
+          "crystal storm",
+          "frozen lightning",
+          "impossible weather",
+          "nature art",
+          "surreal storm",
+          "electric",
+          "cinematic",
+          "dramatic",
+          "power",
+          "phenomenon"
+        ],
+        "on_screen_hook": "FROZEN ELECTRICITY",
+        "hook": "A jagged bolt of lightning strikes the ground and instantly crystallizes into glowing glass pillars.",
+        "story": "A freak atmospheric anomaly transforms bolts of lightning into permanent crystalline sculptures across the desert.",
+        "visual_style": "Dark moody storm clouds, high contrast electric blue and magenta accents, ultra-sharp crystal refractions.",
+        "main_subject": "Massive jagged pillars of glowing translucent crystal formed directly from frozen lightning strikes.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A violent bolt of lightning strikes a desolate salt flat and instantly freezes into massive, glowing jagged pillars of pure translucent crystal.",
+            "framing": "wide angle low shot",
+            "camera_movement": "zoom_in",
+            "narration": "When atmospheric conditions align, lightning doesn't just flash. It freezes.",
+            "image_prompt": "A massive bolt of lightning striking a salt flat and instantly turning into giant glowing translucent crystal pillars, dark stormy sky, photorealistic, cinematic, 8k"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Intense electrical currents pulse visibly inside the frozen crystal towers, casting electric blue light across the desert dunes.",
+            "framing": "close-up macro shot on the crystal surface",
+            "camera_movement": "pan_up",
+            "narration": "Millions of volts trapped inside fragile geometric sculptures.",
+            "image_prompt": "Close-up of a giant crystal pillar formed from lightning, electric blue energy pulsing inside the transparent structure, photorealistic, 8k"
+          },
+          {
+            "scene": 3,
+            "visual_description": "An entire field of crystal lightning spires hums with energy beneath a swirling, dark purple supercell thunderstorm.",
+            "framing": "drone aerial perspective",
+            "camera_movement": "pan_left",
+            "narration": "An entire landscape transformed into a forest of electric glass.",
+            "image_prompt": "Drone shot of a vast desert plain covered in a dense forest of glowing crystal lightning spires under a dark purple supercell storm, photorealistic, 8k"
+          },
+          {
+            "scene": 4,
+            "visual_description": "A new bolt strikes the top of an existing crystal tower, shattering it into floating geometric shards that defy gravity.",
+            "framing": "medium action shot",
+            "camera_movement": "zoom_out",
+            "narration": "New strikes collide with old spires, sending glowing shards floating into the air.",
+            "image_prompt": "A lightning bolt striking a crystal spire, causing glowing geometric shards to levitate in mid-air against a stormy backdrop, cinematic, photorealistic, 8k"
+          },
+          {
+            "scene": 5,
+            "visual_description": "The storm clears instantly, leaving behind a permanent city of glowing crystal spires that hum with faint electricity under the stars.",
+            "framing": "wide cinematic night landscape",
+            "camera_movement": "zoom_in",
+            "narration": "Nature's most violent storm left behind her most breathtaking monument.",
+            "image_prompt": "Wide cinematic night shot of a vast desert field filled with permanent glowing crystal lightning spires under a starry sky, photorealistic, 8k"
+          }
+        ],
+        "final_reveal": "The crystal storm structures generate their own perpetual electrical field.",
+        "theme": "weather and nature behaving impossibly"
+      },
+      "attempts": 0,
+      "slot_time": "2026-11-28T21:30:00+05:30",
+      "label": "night",
+      "folder": "C:\\Personal\\woww-visuals-source\\outputs\\runs\\2026-11-28\\05_when_lightning_turned_into_solid_crystal",
+      "video_path": "C:\\Personal\\woww-visuals-source\\outputs\\runs\\2026-11-28\\05_when_lightning_turned_into_solid_crystal\\short.mp4",
+      "duration": 28.91,
+      "video_id": "CE6JRD6xROk",
+      "url": "https://youtube.com/shorts/CE6JRD6xROk",
+      "publish_at": "2026-11-28T21:30:00+05:30",
+      "uploaded_at": "2026-11-27T23:46:16.409222+05:30"
+    }
+  ]
+}
