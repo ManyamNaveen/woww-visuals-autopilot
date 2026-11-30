@@ -2,7 +2,7 @@
   "date": "2026-11-30",
   "slots": [
     {
-      "status": "failed",
+      "status": "uploaded",
       "concept": {
         "title": "Sunken Gold City",
         "youtube_title": "సముద్రం కింద బంగారు నగరం | The Sunken Golden Civilization",
@@ -95,10 +95,15 @@
       "slot_time": "2026-11-30T07:30:00+05:30",
       "label": "morning-1",
       "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/01_the_sunken_golden_civilization",
-      "error": "Cloudflare API error (429): {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (6d4255f7-39f7-4b36-93e9-8a76133ba3fe)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]}"
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/01_the_sunken_golden_civilization/short.mp4",
+      "duration": 20.24,
+      "video_id": "KewqV4IywAk",
+      "url": "https://youtube.com/shorts/KewqV4IywAk",
+      "publish_at": "2026-11-30T13:56:20.777042+05:30",
+      "uploaded_at": "2026-11-30T13:36:22.529226+05:30"
     },
     {
-      "status": "failed",
+      "status": "uploaded",
       "concept": {
         "title": "Upside Down Marble City",
         "youtube_title": "గురుత్వాకర్షణ లేని నంతరం | The City That Defies Gravity 🏛️",
@@ -185,10 +190,15 @@
       "slot_time": "2026-11-30T09:30:00+05:30",
       "label": "morning-2",
       "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/02_the_city_that_defies_gravity",
-      "error": "Cloudflare API error (429): {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (53a10214-7b3c-44e0-b0a6-8964ff76968c)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]}"
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/02_the_city_that_defies_gravity/short.mp4",
+      "duration": 23.12,
+      "video_id": "rn5ceyZ8E4o",
+      "url": "https://youtube.com/shorts/rn5ceyZ8E4o",
+      "publish_at": "2026-11-30T14:59:37.350884+05:30",
+      "uploaded_at": "2026-11-30T13:39:39.899558+05:30"
     },
     {
-      "status": "failed",
+      "status": "uploaded",
       "concept": {
         "title": "Abyssal Glowing Megastructure",
         "youtube_title": "సముద్రపు అడుగున ఒక నగరం? | City at Ocean Bottom",
@@ -280,10 +290,15 @@
       "slot_time": "2026-11-30T13:00:00+05:30",
       "label": "afternoon",
       "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/03_city_at_ocean_bottom",
-      "error": "Cloudflare API error (429): {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (02660156-9995-45da-ba3f-343cd96ccc97)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]}"
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/03_city_at_ocean_bottom/short.mp4",
+      "duration": 21.97,
+      "video_id": "bO-pWhQSXEQ",
+      "url": "https://youtube.com/shorts/bO-pWhQSXEQ",
+      "publish_at": "2026-11-30T16:02:38.530596+05:30",
+      "uploaded_at": "2026-11-30T13:42:40.238965+05:30"
     },
     {
-      "status": "failed",
+      "status": "uploaded",
       "concept": {
         "title": "Sunken Gold City",
         "youtube_title": "సముద్రం కింద బంగారు నగరం | Sunken Golden Civilization",
@@ -375,10 +390,15 @@
       "slot_time": "2026-11-30T19:00:00+05:30",
       "label": "evening",
       "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/04_sunken_golden_civilization",
-      "error": "Cloudflare API error (429): {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (5c27466a-d901-47ff-8163-4aacea65c313)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]}"
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/04_sunken_golden_civilization/short.mp4",
+      "duration": 21.2,
+      "video_id": "BOxZBgCoBd0",
+      "url": "https://youtube.com/shorts/BOxZBgCoBd0",
+      "publish_at": "2026-11-30T19:00:00+05:30",
+      "uploaded_at": "2026-11-30T13:45:25.723151+05:30"
     },
     {
-      "status": "failed",
+      "status": "uploaded",
       "concept": {
         "title": "Abyssal Glowing Leviathan",
         "youtube_title": "సముద్రపు అడుగున ఒక జీవి 🌊 | Deep Ocean Mystery",
@@ -470,7 +490,25 @@
       "slot_time": "2026-11-30T21:30:00+05:30",
       "label": "night",
       "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/05_deep_ocean_mystery",
-      "error": "Cloudflare API error (429): {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (ff93ee4c-7075-4f36-8ea0-af506b5510dc)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]}"
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/05_deep_ocean_mystery/short.mp4",
+      "duration": 22.25,
+      "video_id": "PWupLh4gglc",
+      "url": "https://youtube.com/shorts/PWupLh4gglc",
+      "publish_at": "2026-11-30T21:30:00+05:30",
+      "uploaded_at": "2026-11-30T13:48:17.437697+05:30"
     }
-  ]
+  ],
+  "long": {
+    "status": "uploaded",
+    "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/long_video",
+    "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/long_video/long.mp4",
+    "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-11-30/long_video/thumbnail.jpg",
+    "title": "సముద్రం అடியில் మాయా లోకం | 5 Impossible Worlds",
+    "duration": 269.1,
+    "video_id": "_7reAWIjvqg",
+    "url": "https://youtu.be/_7reAWIjvqg",
+    "publish_at": "2026-11-30T18:00:00+05:30",
+    "uploaded_at": "2026-11-30T14:10:42.672022+05:30",
+    "thumbnail_set": true
+  }
 }
