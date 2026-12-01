@@ -1,0 +1,468 @@
+{
+  "date": "2026-12-01",
+  "slots": [
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Colossal Pocket Watch Street",
+        "youtube_title": "కాలంతో పాటు తిరిగే ఇనుప గడియారం | The Monumental Watch City",
+        "description": "ప్రపంచ వీధుల్లో ఒక భారీ గడియారం ఎలా తిరుగుతుందో చూడండి. Watch this massive antique pocket watch roll down a modern city street.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#surreal",
+          "#visuals"
+        ],
+        "tags": [
+          "telugu shorts",
+          "surreal art",
+          "impossible world",
+          "visual effects",
+          "cinematic shorts"
+        ],
+        "on_screen_hook": "భారీ గడియారం",
+        "hook": "An antique pocket watch the size of a building appears on a city street.",
+        "story": "A monumental golden pocket watch rolls down a crowded urban avenue, bending the architecture around it.",
+        "visual_style": "Cinematic photorealism, warm golden hour lighting, high contrast, anamorphic lens flare",
+        "main_subject": "A massive Victorian golden pocket watch with glowing blue internal gears",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A gigantic golden pocket watch crashes down onto a modern asphalt city street, shattering the pavement with glowing cracks in the foreground.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "zoom_in",
+            "narration": "ఈ వీధిలో ఇది ఎలా పడింది అసలు?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "The massive golden pocket watch rolls forward along the middle of the same city street, crushing vintage street lamps in its path.",
+            "framing": "medium shot, eye level",
+            "camera_movement": "pan_right",
+            "narration": "ఇది మెల్లగా ముందుకు కదులుతోంది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up of the giant pocket watch's outer metal rim grinding against the concrete curb of the city street, throwing golden sparks.",
+            "framing": "close up, low angle",
+            "camera_movement": "zoom_in",
+            "narration": "దీని బరువుకి నేల కంపిస్తోంది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "The huge glass face of the pocket watch reflects the surrounding modern skyscrapers as it moves further down the avenue.",
+            "framing": "medium shot, high angle",
+            "camera_movement": "pan_up",
+            "narration": "అద్దంలో భవనాలు అన్నీ కనిపిస్తున్నాయి."
+          },
+          {
+            "scene": 5,
+            "visual_description": "The monumental pocket watch opens its front lid, revealing massive glowing inner clockwork gears spinning inside the city street.",
+            "framing": "wide shot, eye level",
+            "camera_movement": "zoom_out",
+            "narration": "లోపలి చక్రాలు ఎంత పెద్దగా ఉన్నాయి!"
+          },
+          {
+            "scene": 6,
+            "visual_description": "Time visibly reverses around the giant pocket watch as street dust flies back into place on the city asphalt.",
+            "framing": "medium shot, low angle",
+            "camera_movement": "pan_left",
+            "narration": "ఇది సమయాన్ని వెనక్కి తిప్పుతోంది."
+          },
+          {
+            "scene": 7,
+            "visual_description": "The giant golden pocket watch snaps shut and vanishes into a flash of golden light right where it first crashed on the street.",
+            "framing": "wide shot, center framing",
+            "camera_movement": "zoom_in",
+            "narration": "అది మళ్ళీ అక్కడే ప్రత్యక్షమైంది."
+          }
+        ],
+        "final_reveal": "The pocket watch resets time and returns to its exact original impact point, creating an endless loop.",
+        "theme": "everyday objects at monumental scale"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-01T07:30:00+05:30",
+      "label": "morning-1",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/01_the_monumental_watch_city",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/01_the_monumental_watch_city/short.mp4",
+      "duration": 17.89,
+      "video_id": "27mr5BcBBqs",
+      "url": "https://youtube.com/shorts/27mr5BcBBqs",
+      "publish_at": "2026-12-01T21:51:13.151339+05:30",
+      "uploaded_at": "2026-12-01T21:31:15.482063+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Frozen Volcanic Ice Valley",
+        "youtube_title": "మంచులో మండుతున్న అగ్నిపర్వతం | Frozen Fire Valley",
+        "description": "మంచులో మంటలు చెలరేగే అద్భుతమైన ప్రదేశం చూడండి. Watch fire and ice clash in this surreal volcanic canyon.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#fireandice",
+          "#cinematic"
+        ],
+        "tags": [
+          "telugu shorts",
+          "fire and ice",
+          "surreal world",
+          "cinematic visuals",
+          "epic nature"
+        ],
+        "on_screen_hook": "మంచులో మంటలు",
+        "hook": "A glacier erupts with blazing orange liquid fire instead of lava.",
+        "story": "A massive blue glacier splits open to release columns of bright blue and orange fire into a frozen valley.",
+        "visual_style": "High contrast cinematic lighting, deep blue ice tones mixed with intense fiery orange, photorealistic",
+        "main_subject": "A colossal glacier wall with internal flowing ribbons of bright fire",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A massive blue glacier wall in a frozen valley suddenly cracks, leaking glowing bright orange fire down its icy face.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "zoom_in",
+            "narration": "మంచు కొండల మధ్య మంటలు చెలరేగాయి!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Streams of liquid fire pour down the frozen blue ice cliffs, melting glowing steam into the cold valley air.",
+            "framing": "medium shot, eye level",
+            "camera_movement": "pan_down",
+            "narration": "మంచు కరిగి నీరుగా మారుతోంది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up of frozen icicles instantly turning into dancing blue flames as a wave of heat sweeps across the ice cave.",
+            "framing": "close up, detail shot",
+            "camera_movement": "zoom_in",
+            "narration": "మంచు తునకలు మంటలుగా మారుతున్నాయి."
+          },
+          {
+            "scene": 4,
+            "visual_description": "The center of the frozen valley splits, revealing a massive river of fire flowing directly through the blue ice walls.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "pan_right",
+            "narration": "ఇక్కడ అగ్ని నది ప్రవహిస్తోంది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Large chunks of burning ice detach from the glacier cliff and crash down into the fiery river below with huge sparks.",
+            "framing": "medium shot, action angle",
+            "camera_movement": "pan_down",
+            "narration": "పెద్ద మంచు తునకలు పడిపోతున్నాయి."
+          },
+          {
+            "scene": 6,
+            "visual_description": "The fire and ice forces push against each other, forming giant floating spheres of frozen water encased in outer flames.",
+            "framing": "wide shot, eye level",
+            "camera_movement": "zoom_out",
+            "narration": "ఇది ఎంత అద్భుతంగా ఉంది!"
+          },
+          {
+            "scene": 7,
+            "visual_description": "The entire frozen valley seals back into solid blue ice, trapping the glowing fire inside the crystal walls.",
+            "framing": "wide shot, center framing",
+            "camera_movement": "zoom_in",
+            "narration": "మంటలన్నీ మళ్ళీ మంచులో బందీ అయ్యాయి."
+          }
+        ],
+        "final_reveal": "The entire valley freezes over completely, sealing the burning fire deep inside clear crystal ice walls.",
+        "theme": "frozen and fire worlds colliding"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-01T09:30:00+05:30",
+      "label": "morning-2",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/02_frozen_fire_valley",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/02_frozen_fire_valley/short.mp4",
+      "duration": 17.87,
+      "video_id": "4LakM-fyxrE",
+      "url": "https://youtube.com/shorts/4LakM-fyxrE",
+      "publish_at": "2026-12-01T22:53:41.350512+05:30",
+      "uploaded_at": "2026-12-01T21:33:43.592085+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Abyssal Glowing Whale Trench",
+        "youtube_title": "సముద్రం అడుగున కాంతి జీవి | Deep Ocean Glowing Leviathan",
+        "description": "సముద్రపు అడుగున ఉన్న భారీ కాంతి జీవిని చూడండి. Watch a colossal bioluminescent creature swim through the deep ocean trench.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#deepsea",
+          "#oceanmysteries"
+        ],
+        "tags": [
+          "telugu shorts",
+          "deep ocean",
+          "underwater world",
+          "bioluminescent",
+          "ocean mysteries"
+        ],
+        "on_screen_hook": "సముద్రపు రహస్యం",
+        "hook": "A colossal glowing creature emerges from the pitch-black deep ocean trench.",
+        "story": "A massive bioluminescent leviathan glides silently through an underwater canyon, lighting up the dark abyss.",
+        "visual_style": "Dark cinematic underwater lighting, deep teal and neon cyan glow, photorealistic textures",
+        "main_subject": "A gigantic whale-like creature covered in intricate glowing cyan patterns",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A colossal bioluminescent whale-like creature swims out of a pitch-black underwater trench, illuminating the dark ocean floor with neon blue light.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "zoom_in",
+            "narration": "సముద్రం అడుగున ఇది ఏంటి అసలు?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "The massive glowing creature glides slowly past towering dark underwater rock pillars, casting bright cyan patterns on the stone.",
+            "framing": "medium shot, profile view",
+            "camera_movement": "pan_left",
+            "narration": "ఇది చీకటిలో ఎంత కాంతిని ఇస్తోంది!"
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up of the giant creature's glowing skin, showing intricate moving patterns of bright cyan bioluminescence.",
+            "framing": "close up, detail shot",
+            "camera_movement": "zoom_in",
+            "narration": "దీని శరీరంపై ఉన్న లైట్లు చూడండి."
+          },
+          {
+            "scene": 4,
+            "visual_description": "The colossal leviathan opens its massive mouth, releasing a cloud of glowing blue bubbles into the deep ocean current.",
+            "framing": "medium shot, wide angle",
+            "camera_movement": "pan_up",
+            "narration": "ఇది నీటిలో బుడగలు వదులుతోంది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Schools of tiny luminous fish gather around the giant creature, swirling like a galaxy of stars in the deep sea.",
+            "framing": "wide shot, tracking shot",
+            "camera_movement": "pan_right",
+            "narration": "చేపలన్నీ దీని చుట్టూ తిరుగుతున్నాయి."
+          },
+          {
+            "scene": 6,
+            "visual_description": "The giant leviathan turns upward, pointing its glowing head toward the distant surface light far above the deep trench.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "pan_up",
+            "narration": "ఇది పైకి ప్రయాణం చేస్తోంది."
+          },
+          {
+            "scene": 7,
+            "visual_description": "The massive creature swims straight into a deep abyss, leaving a glowing trail of cyan light across the ocean floor.",
+            "framing": "wide shot, center framing",
+            "camera_movement": "zoom_out",
+            "narration": "ఇది మళ్ళీ చీకటిలోకి వెళ్ళిపోయింది."
+          }
+        ],
+        "final_reveal": "The creature's wake leaves a permanent constellation of glowing particles along the dark ocean floor.",
+        "theme": "deep ocean mysteries"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-01T13:00:00+05:30",
+      "label": "afternoon",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/03_deep_ocean_glowing_leviathan",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/03_deep_ocean_glowing_leviathan/short.mp4",
+      "duration": 17.82,
+      "video_id": "Vjfu0wgkzK8",
+      "url": "https://youtube.com/shorts/Vjfu0wgkzK8",
+      "publish_at": "2026-12-01T23:55:59.277870+05:30",
+      "uploaded_at": "2026-12-01T21:36:01.929731+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Inverted Escher City Skyline",
+        "youtube_title": "గ్రావిటీ లేని తలక్రిందుల నగరం | Inverted Gravity City",
+        "description": "గ్రావిటీ లేని ఒక అద్భుతమైన నగర దృశ్యం చూడండి. Watch an impossible city where buildings curve upside down into the sky.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#gravity",
+          "#impossible"
+        ],
+        "tags": [
+          "telugu shorts",
+          "impossible city",
+          "gravity defying",
+          "surreal architecture",
+          "sci fi shorts"
+        ],
+        "on_screen_hook": "తలక్రిందుల నగరం",
+        "hook": "A sprawling futuristic city curves upward, defying gravity completely.",
+        "story": "A monumental urban landscape loops endlessly into the sky, where streets and skyscrapers mirror each other upside down.",
+        "visual_style": "High contrast urban sci-fi, moody overcast lighting, sharp cinematic details",
+        "main_subject": "A colossal urban ring city curving over the horizon into the clouds",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A massive futuristic city skyline curves upward into the sky, with skyscrapers hanging upside down directly overhead.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "pan_up",
+            "narration": "ఈ నగరం తలక్రిందులుగా ఉంది చూసారా?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Flying vehicles zip along roads that loop from the normal ground straight up onto the inverted sky buildings.",
+            "framing": "medium shot, tracking angle",
+            "camera_movement": "pan_right",
+            "narration": "వాహనాలు పైకి కూడా వెళ్తున్నాయి."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up of glowing transit trains magnetically locking onto upside-down tracks on the ceiling of the city.",
+            "framing": "close up, low angle",
+            "camera_movement": "zoom_in",
+            "narration": "ట్రైన్ పైకి ఎలా వెళ్ళింది అసలు?"
+          },
+          {
+            "scene": 4,
+            "visual_description": "A colossal glass skyscraper in the center rotates slowly on its axis, shifting the entire gravity of the city blocks.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "pan_down",
+            "narration": "పెద్ద భవనం తిరుగుతోంది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Water from a rooftop fountain flows upward into the sky instead of falling down to the city streets.",
+            "framing": "medium shot, eye level",
+            "camera_movement": "pan_up",
+            "narration": "నీరు కిందకి కాకుండా పైకి పడుతోంది."
+          },
+          {
+            "scene": 6,
+            "visual_description": "The entire inverted city skyline aligns into a perfect circular loop stretching across the horizon.",
+            "framing": "wide shot, center framing",
+            "camera_movement": "zoom_out",
+            "narration": "ఇదొక పెద్ద చక్రంలా ఉంది."
+          },
+          {
+            "scene": 7,
+            "visual_description": "The entire city grid resets with a bright flash of neon light, merging upper and lower streets into one.",
+            "framing": "wide shot, dramatic angle",
+            "camera_movement": "zoom_in",
+            "narration": "అన్ని వీధులు ఒక్కటయ్యాయి."
+          }
+        ],
+        "final_reveal": "The city's loop closes perfectly, connecting the top and bottom streets into an infinite geometric circle.",
+        "theme": "impossible architecture and gravity-defying cities"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-01T19:00:00+05:30",
+      "label": "evening",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/04_inverted_gravity_city",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/04_inverted_gravity_city/short.mp4",
+      "duration": 17.14,
+      "video_id": "SOb9m5aECcg",
+      "url": "https://youtube.com/shorts/SOb9m5aECcg",
+      "publish_at": "2026-12-02T00:58:30.664069+05:30",
+      "uploaded_at": "2026-12-01T21:38:32.170623+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Solid Crystal Lightning Storm",
+        "youtube_title": "గడ్డకట్టిన మెరుపులు | Solid Crystal Lightning",
+        "description": "ఆకాశంలో మెరుపులు గడ్డకట్టి నిలబడిపోతే ఎలా ఉంటుంది? Watch lightning freeze into solid glowing crystal in the night sky.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#lightning",
+          "#surrealnature"
+        ],
+        "tags": [
+          "telugu shorts",
+          "crystal lightning",
+          "weather anomaly",
+          "surreal nature",
+          "visual effects"
+        ],
+        "on_screen_hook": "గడ్డకట్టిన మెరుపులు",
+        "hook": "A bolt of lightning freezes mid-air into a glowing purple crystal structure.",
+        "story": "A massive thunderstorm strikes, but instead of vanishing, the lightning bolts solidify into glowing amethyst crystal branches across the sky.",
+        "visual_style": "Dark stormy night, vibrant purple and electric blue contrast, cinematic photorealism",
+        "main_subject": "Colossal glowing purple crystal lightning bolts frozen against dark storm clouds",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A massive bolt of lightning strikes from dark storm clouds, freezing mid-air into a jagged glowing purple crystal tree.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "zoom_in",
+            "narration": "మెరుపులు అలాగే ఆగిపోతే ఎలా ఉంటుంది?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Multiple solid crystal lightning branches light up the dark night sky over a quiet countryside landscape.",
+            "framing": "medium shot, eye level",
+            "camera_movement": "pan_left",
+            "narration": "ఆకాశం అంతా మెరుపులే."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up of a frozen crystal lightning branch humming with electric energy and pulsing with bright violet light.",
+            "framing": "close up, detail shot",
+            "camera_movement": "zoom_in",
+            "narration": "దీని నుండి విద్యుత్ వస్తోంది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "A heavy rainstorm hits the area, and raindrops bounce off the solid crystal lightning bolts like hard glass.",
+            "framing": "medium shot, tracking angle",
+            "camera_movement": "pan_down",
+            "narration": "వర్షపు నీరు దీనిపై పడి ఆగిపోతోంది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "The solid crystal lightning branches begin to shatter slowly, sending glowing purple glass shards raining down onto the fields.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "pan_right",
+            "narration": "ఇవి అద్దంలా పగిలిపోతున్నాయి."
+          },
+          {
+            "scene": 6,
+            "visual_description": "The falling crystal shards glow brightly before melting back into pure electric current just above the ground.",
+            "framing": "medium shot, low angle",
+            "camera_movement": "zoom_out",
+            "narration": "ఇవి మళ్ళీ కరెంట్ లా మారుతున్నాయి."
+          },
+          {
+            "scene": 7,
+            "visual_description": "A fresh bolt strikes the same spot in the sky, instantly freezing into the exact same crystal pattern.",
+            "framing": "wide shot, center framing",
+            "camera_movement": "zoom_in",
+            "narration": "అది మళ్ళీ అలాగే తయారైంది."
+          }
+        ],
+        "final_reveal": "The cycle restarts as a new lightning bolt strikes and instantly freezes into the exact same crystal structure.",
+        "theme": "weather and nature behaving impossibly"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-01T21:30:00+05:30",
+      "label": "night",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/05_solid_crystal_lightning",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/05_solid_crystal_lightning/short.mp4",
+      "duration": 17.33,
+      "video_id": "zFolC7G5N3Y",
+      "url": "https://youtube.com/shorts/zFolC7G5N3Y",
+      "publish_at": "2026-12-02T02:00:48.687892+05:30",
+      "uploaded_at": "2026-12-01T21:40:51.072277+05:30"
+    }
+  ],
+  "long": {
+    "status": "uploaded",
+    "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/long_video",
+    "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/long_video/long.mp4",
+    "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-01/long_video/thumbnail.jpg",
+    "title": "సృష్టికి విరుద్ధమైన 5 అసాధ్యమైన లోకాలు | 5 Impossible Worlds",
+    "duration": 276.2,
+    "video_id": "jhE1l8KOLzU",
+    "url": "https://youtu.be/jhE1l8KOLzU",
+    "publish_at": "2026-12-01T22:21:47.327860+05:30",
+    "uploaded_at": "2026-12-01T22:01:52.516059+05:30",
+    "thumbnail_set": true
+  }
+}
