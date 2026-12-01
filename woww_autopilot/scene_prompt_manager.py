@@ -29,8 +29,14 @@ def save_scene_prompts(concepts: list[dict]) -> list[Path]:
 
         prompts = []
 
+        previous_scene = None
+
         for scene in concept["scenes"]:
-            prompt = build_scene_image_prompt(concept, scene)
+            prompt = build_scene_image_prompt(
+                concept,
+                scene,
+                previous_scene=previous_scene,
+            )
 
             prompts.append(
                 {
@@ -39,6 +45,8 @@ def save_scene_prompts(concepts: list[dict]) -> list[Path]:
                     "prompt": prompt.strip(),
                 }
             )
+
+            previous_scene = scene
 
         file_path = concept_dir / "scene_prompts.json"
 

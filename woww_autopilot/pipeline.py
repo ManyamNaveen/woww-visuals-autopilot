@@ -17,7 +17,7 @@ from woww_autopilot.media.music import build_music, build_sfx
 from woww_autopilot.media.renderer import (
     LONG_SPEC, SHORT_SPEC, Scene, compose_blurfill, render_video, scene_starts, total_duration,
 )
-from woww_autopilot.media.voice import synthesize
+from woww_autopilot.media.voice import synthesize_with_boundaries
 from woww_autopilot.prompts.scene_prompts import build_scene_image_prompt, build_thumbnail_image_prompt
 
 MIN_SCENE_SECONDS = 2.2
@@ -87,17 +87,63 @@ def _voice_name(rng: random.Random, key: str = "voices") -> str:
     return rng.choice(voice_cfg.get(key) or voice_cfg.get("voices") or ["en-US-ChristopherNeural"])
 
 
-def _narrate(text: str, path: Path, voice: str, rate: str) -> tuple[Path | None, float]:
-    """Return (audio path, seconds); (None, 0) when voiceover is disabled or fails."""
+def _narrate(
+    text: str,
+    path: Path,
+    voice: str,
+    rate: str,
+) -> tuple[Path | None, float, list[dict]]:
+    """Return audio path, duration, and Edge TTS word timings."""
     if not text or not settings().get("voice", {}).get("enabled", True):
-        return None, 0.0
+        return None, 0.0, []
+
+    timing_path = path.with_suffix(".words.json")
+    temporary_path = path.with_name(f"{path.stem}.timing.mp3")
+
     try:
-        if not path.exists():
-            synthesize(text, path, voice, rate)
-        return path, probe_duration(path)
+        # Reuse audio and timing metadata when both are already cached.
+        if path.exists() and timing_path.exists():
+            try:
+                boundaries = json.loads(timing_path.read_text(encoding="utf-8"))
+                if isinstance(boundaries, list):
+                    return path, probe_duration(path), boundaries
+            except (OSError, ValueError, TypeError):
+                pass
+
+        # If audio is cached but timing metadata is missing, synthesize to a
+        # temporary file first. This protects the existing audio if TTS fails.
+        target_path = temporary_path if path.exists() else path
+        generated_path, boundaries = synthesize_with_boundaries(
+            text, target_path, voice, rate
+        )
+
+        if generated_path != path:
+            generated_path.replace(path)
+
+        timing_path.write_text(
+            json.dumps(boundaries, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+
+        return path, probe_duration(path), boundaries
+
     except Exception as error:
+        # Keep an existing cached recording usable with legacy estimated
+        # captions if boundary collection or metadata writing fails.
+        if path.exists():
+            try:
+                print(
+                    f"  [yellow]Word timings unavailable for {path.name}; "
+                    f"using fallback caption timing: {error}[/yellow]"
+                )
+                return path, probe_duration(path), []
+            except Exception:
+                pass
+
         print(f"  [yellow]Voiceover skipped ({path.name}): {error}[/yellow]")
-        return None, 0.0
+        return None, 0.0, []
+    finally:
+        temporary_path.unlink(missing_ok=True)
 
 
 # =============================================================================== Shorts
@@ -133,12 +179,22 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
     width, height = production.get("image_width", 720), production.get("image_height", 1280)
     total = len(concept["scenes"])
     image_paths = []
+    previous_scene = None
+
     for scene in concept["scenes"]:
         path = images_dir / f"scene_{scene['scene']:02d}.png"
+
         if not path.exists():
             print(f"  Generating image {scene['scene']}/{total} ...")
-            image_client.generate_image(build_scene_image_prompt(concept, scene), path, width, height)
+            prompt = build_scene_image_prompt(
+                concept,
+                scene,
+                previous_scene=previous_scene,
+            )
+            image_client.generate_image(prompt, path, width, height)
+
         image_paths.append(path)
+        previous_scene = scene
 
     # 2. Voiceover (fast, energetic)
     voice = _voice_name(rng)
@@ -152,7 +208,7 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
     scenes: list[Scene] = []
     last = total - 1
     for i, scene in enumerate(concept["scenes"]):
-        path, seconds = narrations[i]
+        path, seconds, _boundaries = narrations[i]
         body = max(MIN_SCENE_SECONDS, seconds + 0.25) if path else SILENT_SCENE_SECONDS
         body += 0.8 if i == last else spec.transition
         motion = "hook" if i == 0 else scene["camera_movement"]
@@ -173,8 +229,14 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
     captions = None
     if production.get("captions", True):
         segments = [
-            (starts[i] + sc.narration_offset, narrations[i][1], concept["scenes"][i]["narration"])
-            for i, sc in enumerate(scenes) if sc.narration
+            (
+                starts[i] + sc.narration_offset,
+                narrations[i][1],
+                concept["scenes"][i]["narration"],
+                narrations[i][2],
+            )
+            for i, sc in enumerate(scenes)
+            if sc.narration and narrations[i][0]
         ]
         captions = build_captions(
             segments, video_dir / "captions.ass",
@@ -313,25 +375,38 @@ def produce_long_video(items: list[tuple[dict, Path | None]], video_dir: Path, s
     sharp_images: list[Path] = []  # real 16:9 images (not blurred fallbacks), best for the thumbnail
     for ci, (concept, short_dir) in enumerate(items, start=1):
         paths = []
+        previous_scene = None
+
         for scene in concept["scenes"]:
             path = images_dir / f"c{ci}_s{scene['scene']:02d}.png"
+
             if not path.exists():
                 made = False
                 if fresh:
                     try:
                         print(f"  Long video image: chapter {ci} scene {scene['scene']} ...")
-                        image_client.generate_image(build_scene_image_prompt(concept, scene, "16:9"), path, width, height)
+                        prompt = build_scene_image_prompt(
+                            concept,
+                            scene,
+                            "16:9",
+                            previous_scene=previous_scene,
+                        )
+                        image_client.generate_image(prompt, path, width, height)
                         made = True
                         sharp_images.append(path)
                     except Exception as error:
                         print(f"  [yellow]16:9 image failed, using blurred Short image instead: {error}[/yellow]")
-                        fresh = False  # likely quota; stop trying for the rest of this video
+                        fresh = False
+
                 if not made:
                     source = short_dir / "images" / f"scene_{scene['scene']:02d}.png" if short_dir else None
                     if not source or not source.exists():
                         raise RuntimeError(f"No image available for chapter {ci} scene {scene['scene']}")
                     compose_blurfill(source, path, spec.width, spec.height)
+
             paths.append(path)
+            previous_scene = scene
+
         chapter_images.append(paths)
 
     if not hero.exists():
@@ -359,12 +434,16 @@ def produce_long_video(items: list[tuple[dict, Path | None]], video_dir: Path, s
 
     scenes: list[Scene] = []
     lengths: list[float] = []
+    word_timings: list[list[dict]] = []
     for i, (image, motion, text, name) in enumerate(plan):
-        path, seconds = _narrate(text, audio_dir / f"{name}.mp3", voice, rate)
+        path, seconds, boundaries = _narrate(
+            text, audio_dir / f"{name}.mp3", voice, rate
+        )
         body = max(LONG_MIN_SCENE_SECONDS, seconds + 0.5) if path else LONG_MIN_SCENE_SECONDS
         body += 1.2 if i == len(plan) - 1 else spec.transition
         scenes.append(Scene(image, motion, body, path, narration_offset=0.3))
         lengths.append(seconds)
+        word_timings.append(boundaries)
 
     duration = total_duration(scenes, spec)
     starts = scene_starts(scenes, spec)
@@ -378,7 +457,11 @@ def produce_long_video(items: list[tuple[dict, Path | None]], video_dir: Path, s
         (starts[idx], 2.8, f"{n}. {ch.get('chapter_title', '')}")
         for n, (idx, ch) in enumerate(zip(chapter_first_index, script["chapters"]), start=1)
     ]
-    segments = [(starts[i] + sc.narration_offset, lengths[i], plan[i][2]) for i, sc in enumerate(scenes) if sc.narration]
+    segments = [
+        (starts[i] + sc.narration_offset, lengths[i], plan[i][2], word_timings[i])
+        for i, sc in enumerate(scenes)
+        if sc.narration and lengths[i] > 0
+    ]
     captions = build_captions(
         segments, video_dir / "captions.ass", font=caption_font(),
         size=int(long_cfg.get("caption_font_size", 58)), layout="long", titles=chapter_titles,

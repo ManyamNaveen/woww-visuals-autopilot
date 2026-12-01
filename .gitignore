@@ -8,3 +8,7 @@ secrets/
 .cache/
 .DS_Store
 ffmpeg_check.txt
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
