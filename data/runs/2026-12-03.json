@@ -1,0 +1,468 @@
+{
+  "date": "2026-12-03",
+  "slots": [
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Impossible Rain That Falls Upwards",
+        "youtube_title": "ఆకాశానికి ఎగబాకే వర్షం | Upward Rainstorm",
+        "description": "ఈ వీడియోలో నీళ్లు నేల నుండి ఆకాశం వైపు పైకి పడుతుంటాయి. Watch water defy gravity in this surreal rainstorm.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#surreal",
+          "#physics"
+        ],
+        "tags": [
+          "surreal",
+          "impossible nature",
+          "physics",
+          "telugu shorts",
+          "impossible visuals"
+        ],
+        "on_screen_hook": "పైకి పడే వర్షం",
+        "hook": "Raindrops suddenly reversing direction and shooting straight up from puddles to the clouds.",
+        "story": "A heavy city rainstorm completely reverses, pulling water upwards into the sky while people watch in awe.",
+        "visual_style": "Cinematic photorealism, high contrast dusk lighting, dramatic blue and amber color palette, anamorphic lens flare.",
+        "main_subject": "Glowing blue luminescent raindrops defying gravity.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Wide shot of a rain-soaked modern city street at dusk, where glowing blue raindrops are shooting upwards from puddles toward the dark clouds.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "pan_up",
+            "narration": "నీళ్లు కింద పడకుండా పైకి వెళ్తే ఎలా ఉంటుంది?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Medium shot on the same wet city sidewalk, showing water droplets rising rapidly past a streetlamp's warm cone of light.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "వర్షపు చినుకులు అన్నీ ఆకాశం వైపు పరుగులు పెడుతున్నాయి."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up of a shocked pedestrian on the same sidewalk looking up as streams of water float past their face toward the rooftops.",
+            "framing": "close-up",
+            "camera_movement": "pan_left",
+            "narration": "ఇది చూసి అందరూ ఆశ్చర్యపోయి చూస్తున్నారు."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Medium shot showing water lifting off the glass roof of a city bus stop, forming rising liquid columns into the sky.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_out",
+            "narration": "బస్సు స్టాప్ పైనుంచి కూడా నీరు పైకి లేస్తోంది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Wide shot looking up a narrow skyscraper alley where thousands of ascending water streams create a glowing blue vertical river.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "pan_up",
+            "narration": "భవనాల మధ్యలో నీటి నదులు పైకి ప్రవహిస్తున్నాయి."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Medium shot of the city skyline as dense rivers of upward water vanish directly into the heavy storm clouds.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఈ నీరంతా నేరుగా మేఘాల్లోకి చేరిపోతోంది."
+          },
+          {
+            "scene": 7,
+            "visual_description": "Wide establishing shot of the glowing city street where a continuous loop of water shoots up from the ground into the dark sky.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "గురుత్వాకర్షణ తప్పుకుంటే ఇలాగే ఉంటుంది."
+          }
+        ],
+        "final_reveal": "The entire city street transforms into a vertical fountain system looping endlessly into the clouds.",
+        "theme": "weather and nature behaving impossibly"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-03T07:30:00+05:30",
+      "label": "morning-1",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/01_upward_rainstorm",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/01_upward_rainstorm/short.mp4",
+      "duration": 22.95,
+      "video_id": "BXblwBe5OaU",
+      "url": "https://youtube.com/shorts/BXblwBe5OaU",
+      "publish_at": "2026-12-03T07:30:00+05:30",
+      "uploaded_at": "2026-12-03T03:08:30.971112+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Giant Whale Swimming Through Buildings",
+        "youtube_title": "నగరంలో ఈదే భారీ తిమింగలం | City Swimming Whale",
+        "description": "ఈ వీడియోలో ఒక భారీ తిమింగలం భవనాల మధ్యలో ఈదుతుంది. Imagine a colossal whale swimming through skyscraper canyons.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#surreal",
+          "#ocean"
+        ],
+        "tags": [
+          "surreal",
+          "giant creature",
+          "city",
+          "telugu shorts",
+          "impossible visuals"
+        ],
+        "on_screen_hook": "నగరంలో తిమింగలం",
+        "hook": "A massive deep-sea blue whale gliding silently between modern skyscrapers like an ocean current.",
+        "story": "A colossal bioluminescent whale navigates through a dense city canyon as if swimming deep underwater.",
+        "visual_style": "Cinematic photorealism, overcast moody daylight, teal and orange color grading, sharp focus.",
+        "main_subject": "A 300-meter-long blue whale with glowing bioluminescent patterns.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Wide shot of a foggy downtown financial district where a massive blue whale's tail fin slowly slides past glass skyscrapers.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "pan_right",
+            "narration": "భవంతుల మధ్యలో ఒక పెద్ద తిమింగలం కనిపిస్తే?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Medium shot looking up from a narrow street as the gigantic glowing fin casts a massive shadow over office windows.",
+            "framing": "medium shot",
+            "camera_movement": "pan_up",
+            "narration": "దాని శరీరం మీద అద్భుతమైన కాంతి రేఖలు ఉన్నాయి."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up of office workers pressing their faces against a high-rise glass window, staring at the gentle giant passing inches away.",
+            "framing": "close-up",
+            "camera_movement": "zoom_in",
+            "narration": "కిటికీల వెనుక నుంచి అందరూ ఆశ్చర్యంగా చూస్తున్నారు."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Medium shot of the whale's massive eye blinking slowly as it glides past a suspension bridge connected to the city.",
+            "framing": "medium shot",
+            "camera_movement": "pan_left",
+            "narration": "అది మన వైపు చూస్తూ ప్రశాంతంగా వెళ్తోంది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Wide shot showing the full length of the colossal whale winding its way down the central avenue of skyscrapers.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "ఈ సిటీ రోడ్లే దీనికి సముద్రంలా మారిపోయాయి."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Medium shot as the whale's giant tail flicks, sending a gentle wave of shimmering mist through the urban canyon.",
+            "framing": "medium shot",
+            "camera_movement": "pan_right",
+            "narration": "దాని తోక కదిలితే గాలిలో నీటి తుంపర్లు రాలుతాయి."
+          },
+          {
+            "scene": 7,
+            "visual_description": "Wide establishing shot of the foggy city skyline as the giant whale disappears slowly into the clouds between the towers.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_in",
+            "narration": "సముద్రం దాటి వచ్చిన ఈ అద్భుతం ఎక్కడికి వెళ్తోంది?"
+          }
+        ],
+        "final_reveal": "The whale breaches above the top of the highest skyscraper like an ocean surface.",
+        "theme": "colossal creatures in everyday places"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-03T09:30:00+05:30",
+      "label": "morning-2",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/02_city_swimming_whale",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/02_city_swimming_whale/short.mp4",
+      "duration": 23.69,
+      "video_id": "JlUzLpGCFyY",
+      "url": "https://youtube.com/shorts/JlUzLpGCFyY",
+      "publish_at": "2026-12-03T09:30:00+05:30",
+      "uploaded_at": "2026-12-03T03:10:47.778505+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Quantum Magnetic Train Piercing Time",
+        "youtube_title": "కాలంలోకి దూసుకెళ్లే రైలు | Quantum Train",
+        "description": "ఈ ట్రైన్ నగరంలో గాల్లో తేలుతూ కాలంలో ప్రయాణిస్తుంది. A futuristic train that cuts through time dimensions.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#scifi",
+          "#train"
+        ],
+        "tags": [
+          "scifi",
+          "futuristic train",
+          "quantum",
+          "telugu shorts",
+          "impossible visuals"
+        ],
+        "on_screen_hook": "కాలాన్ని దాటే రైలు",
+        "hook": "A sleek silver magnetic train cutting a glowing rift through the middle of a futuristic city station.",
+        "story": "An advanced levitating quantum train accelerates so fast it rips open glowing portals in the urban landscape.",
+        "visual_style": "Cyberpunk cinematic, neon purple and cyan lighting, hyper-detailed photorealism, lens flare.",
+        "main_subject": "A streamlined aerodynamic chrome train emitting violet magnetic energy rings.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Wide shot of a futuristic neon-lit elevated station where a chrome train materializes out of a glowing energy portal.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఈ రైలు ట్రాక్ మీద కాదు, నేరుగా కాలంలో ప్రయాణిస్తుంది."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Medium shot of the train gliding smoothly above the station platform, its metal surface reflecting pulsing violet light rings.",
+            "framing": "medium shot",
+            "camera_movement": "pan_right",
+            "narration": "దీని చుట్టూ ఉండే శక్తి తరంగాలు గాలిని చీల్చేస్తాయి."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up of the train's front cockpit window showing glowing holographic dials and an empty futuristic driver cabin.",
+            "framing": "close-up",
+            "camera_movement": "zoom_in",
+            "narration": "లోపల డ్రైవర్ లేకుండానే ఇది தானாக నడుస్తుంది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Medium shot as the train accelerates rapidly, leaving a trail of shimmering glass shards floating in mid-air.",
+            "framing": "medium shot",
+            "camera_movement": "pan_left",
+            "narration": "ఇది వెళ్లే దారంతా గ్లాస్ లాగా పగిలిపోతుంది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Wide shot of the sleek train launching off the end of the elevated track straight into a swirling vortex in the sky.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "pan_up",
+            "narration": "ఇప్పుడు ఈ ట్రైన్ ఆకాశంలో ఉన్న మరో లోకంలోకి వెళ్తోంది."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Medium shot of the rear carriages disappearing into the bright purple dimensional rift above the city towers.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_out",
+            "narration": "సెకన్లలోనే ఈ నగరానికీ ఆ లోకానికీ దారి దొరుకుతుంది."
+          },
+          {
+            "scene": 7,
+            "visual_description": "Wide establishing shot of the futuristic station where the train loops back, bursting out of another portal in the sky.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఎక్కడి నుంచి బయలుదేరిందో అక్కడికే మళ్లీ వస్తుంది."
+          }
+        ],
+        "final_reveal": "The train forms an infinite circular rail system connecting the sky directly to the station platform.",
+        "theme": "futuristic transport and machines"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-03T13:00:00+05:30",
+      "label": "afternoon",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/03_quantum_train",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/03_quantum_train/short.mp4",
+      "duration": 24.92,
+      "video_id": "83-MEKnRP-k",
+      "url": "https://youtube.com/shorts/83-MEKnRP-k",
+      "publish_at": "2026-12-03T13:00:00+05:30",
+      "uploaded_at": "2026-12-03T03:13:11.757211+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Supernova Ring Filling Earth's Atmosphere",
+        "youtube_title": "ఆకాశంలో మెరిసే సూపర్నోవా రింగ్ | Supernova Ring",
+        "description": "ఈ వీడియోలో భూమి చుట్టూ ఒక మహా అద్భుతమైన కాంతి వలయం కనిపిస్తుంది. Watch a glowing stellar ring encircle the Earth.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#space",
+          "#astronomy"
+        ],
+        "tags": [
+          "space",
+          "supernova",
+          "cosmos",
+          "telugu shorts",
+          "impossible visuals"
+        ],
+        "on_screen_hook": "ఆకాశంలో రింగ్",
+        "hook": "A colossal glowing nebula ring wrapping around the entire horizon of a quiet coastal city at twilight.",
+        "story": "A distant star explodes into a brilliant cosmic ring that hangs low over Earth's atmosphere, illuminating the night.",
+        "visual_style": "Astronomy documentary cinematic, ultra-high contrast, deep magenta and gold stellar lighting, sharp stars.",
+        "main_subject": "A massive golden-pink cosmic particle ring spanning across the entire sky.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Wide shot of a calm coastal city at twilight where a massive glowing golden ring has just appeared across the entire sky.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "pan_down",
+            "narration": "సూర్యుడు అస్తమించాక ఆకాశంలో ఈ మహా అద్భుతం కనిపిస్తే?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Medium shot on a beach pier where onlookers are staring up as glowing stellar dust gently drifts down toward the ocean water.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "నక్షత్రాల దూุ่น నేల మీద వర్షంలా రాలుతోంది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up of beach water reflecting the brilliant pink and gold light of the massive cosmic ring overhead.",
+            "framing": "close-up",
+            "camera_movement": "pan_right",
+            "narration": "సముద్రపు అలలన్నీ బంగారు రంగులోకి మారిపోయాయి."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Medium shot of coastal palm trees silhouetted against the intensely bright swirling patterns inside the celestial ring.",
+            "framing": "medium shot",
+            "camera_movement": "pan_up",
+            "narration": "ఈ వలయం లోపల కొత్త లోకాలు తిరుగుతున్నట్లు ఉంది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Wide shot showing the giant ring curving down and touching the distant ocean horizon like a bridge to the stars.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "భూమికి అంతరిక్షానికి మధ్య దారి ఏర్పడింది."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Medium shot of the glowing ring pulsing with a bright wave of energy that lights up the entire cloud layer.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఒక్కసారిగా ఆకాశమంతా కొత్త వెలుతురుతో నిండిపోయింది."
+          },
+          {
+            "scene": 7,
+            "visual_description": "Wide establishing shot of the coastal city framed perfectly inside the glowing golden loop of the stellar ring.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "విశ్వం మన ఇంటి పక్కనే ఉందన్నమాట."
+          }
+        ],
+        "final_reveal": "The glowing cosmic ring closes into a complete celestial sphere enclosing the entire planet.",
+        "theme": "cosmic events seen from Earth"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-03T19:00:00+05:30",
+      "label": "evening",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/04_supernova_ring",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/04_supernova_ring/short.mp4",
+      "duration": 23.6,
+      "video_id": "km6eJ7FuW7M",
+      "url": "https://youtube.com/shorts/km6eJ7FuW7M",
+      "publish_at": "2026-12-03T19:00:00+05:30",
+      "uploaded_at": "2026-12-03T03:15:40.486505+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Magma Glaciers Colliding in Ice Canyons",
+        "youtube_title": "మంచులో ఉప్పొంగే అగ్ని నది | Lava Ice Valley",
+        "description": "ఈ వీడియోలో మంచు కొండల మధ్యలో ఎర్రటి లావా ప్రవహిస్తుంది. Watch molten lava and giant glaciers collide in a surreal canyon.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#lava",
+          "#ice"
+        ],
+        "tags": [
+          "surreal",
+          "lava and ice",
+          "volcano",
+          "telugu shorts",
+          "impossible visuals"
+        ],
+        "on_screen_hook": "మంచులో అగ్ని",
+        "hook": "A massive river of glowing orange lava crashing directly against towering blue glacial ice walls in a frozen canyon.",
+        "story": "An intense river of molten magma carves its way through an ancient ice valley, creating giant steam pillars.",
+        "visual_style": "Epic fantasy cinematic, intense contrast between fiery orange and freezing cyan, heavy volumetric smoke.",
+        "main_subject": "A bright glowing river of molten lava meeting massive crystal-blue icebergs.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Wide shot of a deep frozen mountain canyon where a glowing orange river of lava cuts straight through blue ice walls.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "pan_right",
+            "narration": "మంచు కొండల మధ్యలో అగ్ని నది ప్రవహిస్తే ఎలా ఉంటుంది?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Medium shot of the exact point where hot lava melts a massive block of translucent blue ice, hissing violently.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఎరుపు, నీలం రంగుల మధ్య భీకరమైన పోరు జరుగుతోంది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up of thick steam and water droplets bursting into the frosty air as glowing embers land on solid ice crystals.",
+            "framing": "close-up",
+            "camera_movement": "pan_up",
+            "narration": "వేడి లావా తగలగానే మంచు తుషారంగా మారిపోతుంది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Medium shot showing giant ice chunks floating and burning like charcoal in the middle of the bright orange magma flow.",
+            "framing": "medium shot",
+            "camera_movement": "pan_left",
+            "narration": "మంచు ముక్కలు కూడా అగ్నిలా మండుతున్నాయి."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Wide shot of the canyon curving upward as the fiery river cascades down a frozen waterfall of solid glass-like ice.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "pan_down",
+            "narration": "మంచు జలపాతం మీద నుంచి అగ్నిధారలు కిందకు పడుతున్నాయి."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Medium shot of a glowing dome of hardened black volcanic rock forming instantly where the lava meets freezing water.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_out",
+            "narration": "అగ్ని, మంచు కలిసి కొత్త శిలలను సృష్టిస్తున్నాయి."
+          },
+          {
+            "scene": 7,
+            "visual_description": "Wide establishing shot of the entire frozen canyon where glowing rivers of fire loop endlessly through the blue ice labyrinth.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_in",
+            "narration": "ప్రకృతిలో విరుద్ధమైన శక్తులు కలిస్తే ఇతనే అద్భుతం."
+          }
+        ],
+        "final_reveal": "The frozen canyon transforms into an interlocking sphere of burning lava and permanent blue crystal.",
+        "theme": "frozen and fire worlds colliding"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-03T21:30:00+05:30",
+      "label": "night",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/05_lava_ice_valley",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/05_lava_ice_valley/short.mp4",
+      "duration": 24.99,
+      "video_id": "ofEO-Tqc9VI",
+      "url": "https://youtube.com/shorts/ofEO-Tqc9VI",
+      "publish_at": "2026-12-03T21:30:00+05:30",
+      "uploaded_at": "2026-12-03T03:18:27.511542+05:30"
+    }
+  ],
+  "long": {
+    "status": "uploaded",
+    "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/long_video",
+    "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/long_video/long.mp4",
+    "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-03/long_video/thumbnail.jpg",
+    "title": "ఐదు అసాధ్యమైన ప్రపంచాలు | 5 Impossible Worlds",
+    "duration": 322.7,
+    "video_id": "1PBUYitGiX0",
+    "url": "https://youtu.be/1PBUYitGiX0",
+    "publish_at": "2026-12-03T18:00:00+05:30",
+    "uploaded_at": "2026-12-03T03:37:50.697277+05:30",
+    "thumbnail_set": true
+  }
+}
