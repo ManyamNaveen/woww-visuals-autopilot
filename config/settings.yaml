@@ -38,7 +38,7 @@ production:
   target_duration_seconds: 18
   max_duration_seconds: 40
   sound_effects: true      # whoosh on cuts, boom on the reveal
-  captions: true
+  captions: false
   caption_font_size: 78
   caption_fonts:           # must contain Telugu glyphs
     windows: "Nirmala UI"
