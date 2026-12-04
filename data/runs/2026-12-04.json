@@ -1,0 +1,473 @@
+{
+  "date": "2026-12-04",
+  "slots": [
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Stellar Eclipse Over Metropolis",
+        "youtube_title": "సూర్యుడి స్థానంలో నీలి రంగు నక్షత్రం | A Blue Supergiant Replaces Our Sun",
+        "description": "ఆకాశంలో అకస్మాత్తుగా ఒక భారీ నీలి నక్షత్రం ప్రత్యక్షమైతే ఎలా ఉంటుంది? Watch as a distant blue supergiant star drifts dangerously close to Earth's atmosphere.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#space",
+          "#surreal"
+        ],
+        "tags": [
+          "surreal space",
+          "blue star",
+          "earth view",
+          "cosmic event",
+          "telugu shorts",
+          "telugu facts"
+        ],
+        "on_screen_hook": "ఆకాశంలో నీలి నక్షత్రం",
+        "hook": "A massive glowing blue star suddenly appears right next to the sun in the daytime sky.",
+        "story": "A brilliant blue supergiant star drifts closer to Earth, casting deep azure light across a modern cityscape before slowly retreating into the deep cosmos.",
+        "visual_style": "Cinematic sci-fi realism, high contrast deep blues and warm golden hour light, anamorphic lens flare, photorealistic textures.",
+        "main_subject": "A gigantic, glowing blue supergiant star with swirling coronal plasma rings.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Wide shot of a bustling modern city skyline under a clear blue afternoon sky, where a colossal glowing blue star with faint rings hovers silently right next to the normal sun.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "zoom_in",
+            "narration": "పగటిపూట ఆకాశంలో రెండవ సూర్యుడు ఎందుకు వచ్చాడు?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Medium shot of city streets and glass skyscrapers reflecting an intense, eerie blue illumination as the massive blue star expands slightly in the upper atmosphere.",
+            "framing": "medium shot, eye level",
+            "camera_movement": "pan_up",
+            "narration": "ఈ నీలి నక్షత్రం మన భూమికి చాలా దగ్గరగా వస్తోంది!"
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up shot of a city rooftop garden, showing plants and glass surfaces glowing with a bright cyan tint under the overpowering light of the blue star.",
+            "framing": "close up",
+            "camera_movement": "zoom_in",
+            "narration": "చెట్లన్నీ నీలి రంగులోకి మారిపోతున్నాయి చూసారా?"
+          },
+          {
+            "scene": 4,
+            "visual_description": "Wide shot looking up from a deep metropolitan avenue as wispy clouds are gently pulled upward in glowing spirals toward the immense blue star above.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "pan_up",
+            "narration": "ఆకాశం వైపు మేఘాలు అన్నీ పైకి లాగబడుతున్నాయి."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Medium shot of the city waterfront where the ocean waves glow with shimmering electric blue patterns mirroring the giant star in the sky.",
+            "framing": "medium shot, low angle",
+            "camera_movement": "pan_right",
+            "narration": "సముద్రపు అలలు కూడా నీలి కాంతితో మెరుస్తున్నాయి!"
+          },
+          {
+            "scene": 6,
+            "visual_description": "Wide dramatic shot of the sprawling cityscape as the blue star releases a gentle wave of sparkling cosmic dust across the entire upper atmosphere.",
+            "framing": "wide shot, eye level",
+            "camera_movement": "zoom_out",
+            "narration": "ఇదొక అద్భుతమైన విశ్వ రహస్యంలా ఉంది."
+          },
+          {
+            "scene": 7,
+            "visual_description": "Wide establishing shot of the modern city skyline as the blue star gracefully moves back into deep space, leaving a faint glowing ring around the normal sun.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "zoom_out",
+            "narration": "మళ్ళీ మొదటిలాగే పగటి పూట ప్రశాంతంగా మారింది."
+          }
+        ],
+        "final_reveal": "The blue star departs into the horizon, leaving a permanent luminous ring around the daytime sky.",
+        "theme": "cosmic events seen from Earth"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-04T07:30:00+05:30",
+      "label": "morning-1",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/01_a_blue_supergiant_replaces_our_sun",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/01_a_blue_supergiant_replaces_our_sun/short.mp4",
+      "duration": 23.72,
+      "video_id": "lojEuNKG3J8",
+      "url": "https://youtube.com/shorts/lojEuNKG3J8",
+      "publish_at": "2026-12-04T07:30:00+05:30",
+      "uploaded_at": "2026-12-04T06:34:34.054334+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Frozen City Meets Molten Lava",
+        "youtube_title": "మంచు నగరంలో ప్రవహిస్తున్న లావా నది | The Ice City Where Lava Flows",
+        "description": "గడ్డకట్టిన మంచు నగరంలో వేడి వేడి లావా నది ప్రవహిస్తే ఏమి జరుగుతుంది? Experience the surreal collision of sub-zero glaciers and glowing orange magma.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#lava",
+          "#ice"
+        ],
+        "tags": [
+          "ice and fire",
+          "lava river",
+          "frozen city",
+          "surreal visuals",
+          "telugu shorts",
+          "telugu facts"
+        ],
+        "on_screen_hook": "మంచులో లావా నది",
+        "hook": "A glowing river of red-hot magma cuts directly through a city made entirely of thick blue ice.",
+        "story": "A fiery river of molten lava carves its way through an ancient frozen glacier city, creating towering walls of steam and crystal glass.",
+        "visual_style": "High contrast cinematic style, vivid electric blues against blazing neon orange, highly detailed textures, dramatic lighting.",
+        "main_subject": "A glowing bright orange river of molten lava cutting through massive blue ice structures.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Wide shot of a monumental city carved entirely out of translucent blue ice blocks, with a glowing orange river of lava cutting straight down the central plaza.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "zoom_in",
+            "narration": "మంచు నగరంలో ఈ వేడి లావా ఎక్కడి నుంచి వచ్చింది?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Medium shot of towering ice pillars slowly melting as thick orange magma surges past their freezing bases, creating dense white steam clouds.",
+            "framing": "medium shot, low angle",
+            "camera_movement": "pan_up",
+            "narration": "పెద్ద పెద్ద మంచు కట్టడాలు కరిగిపోతున్నాయి!"
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up shot of the exact point where hot red lava touches blue ice, instantly forming sparkling obsidian glass crystals with sharp edges.",
+            "framing": "close up",
+            "camera_movement": "zoom_in",
+            "narration": "మంచు నీరుగా మారి వెంటనే స్పటికాలుగా మారుతోంది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Wide action shot as the lava river widens, flowing rapidly under a massive ice bridge that glows from the intense underground heat.",
+            "framing": "wide shot, eye level",
+            "camera_movement": "pan_right",
+            "narration": "ఈ అగ్ని నది నగరాని రెండు భాగాలుగా విభజిస్తోంది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Medium shot of ice balconies overlooking the blazing orange river, with glowing embers floating up into the freezing arctic air.",
+            "framing": "medium shot, eye level",
+            "camera_movement": "pan_left",
+            "narration": "చలికి అగ్నికి మధ్య జరుగుతున్న విచిత్రమైన యుద్ధం ఇది."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Wide shot of the central ice plaza where the lava slows down, forming a smoking plateau of hardened black volcanic glass embedded in blue ice.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "zoom_out",
+            "narration": "లావా చల్లబడి నల్లటి గాజు శిలగా మారుతోంది."
+          },
+          {
+            "scene": 7,
+            "visual_description": "Wide establishing shot of the frozen city now bisected by a glowing dark crystal river that steams gently under the cold moonlit sky.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "zoom_out",
+            "narration": "మంచులో పుట్టిన ఈ అగ్ని రహస్యం ఎప్పటికీ నిలిచిపోతుంది."
+          }
+        ],
+        "final_reveal": "The lava cools into a permanent river of black crystal glass slicing through the frozen city.",
+        "theme": "frozen and fire worlds colliding"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-04T09:30:00+05:30",
+      "label": "morning-2",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/02_the_ice_city_where_lava_flows",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/02_the_ice_city_where_lava_flows/short.mp4",
+      "duration": 24.15,
+      "video_id": "6j9bDjkywSg",
+      "url": "https://youtube.com/shorts/6j9bDjkywSg",
+      "publish_at": "2026-12-04T09:30:00+05:30",
+      "uploaded_at": "2026-12-04T06:37:07.794504+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Floating Inverted Skyscraper District",
+        "youtube_title": "గాలిలో తేలియాడే తలక్రిందుల భవనాలు | The Floating Inverted City in the Sky",
+        "description": "భూమికి ఆకర్షణ శక్తి లేకుండా ఉంటే నగరాలు ఎలా తేలుతాయి? Marvel at a surreal district of skyscrapers suspended upside down in the clouds.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#gravity",
+          "#scifi"
+        ],
+        "tags": [
+          "floating city",
+          "upside down city",
+          "gravity defying",
+          "surreal architecture",
+          "telugu shorts",
+          "telugu facts"
+        ],
+        "on_screen_hook": "గాలిలో తలక్రిందుల నగరం",
+        "hook": "A massive modern city hovers completely upside down high up in the cloudy stratosphere.",
+        "story": "A grand metropolis floats in the upper atmosphere with its skyscrapers pointing downward toward the ground, connected by waterfalls flowing up into the clouds.",
+        "visual_style": "Photorealistic surrealism, ethereal pastel sky tones, crisp metallic reflections, cinematic composition.",
+        "main_subject": "A massive upside-down metropolitan district floating effortlessly in a sea of white clouds.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Wide shot looking up from a green meadow at a colossal modern city floating upside down in the pale blue sky, with streets and towers pointing toward the ground.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "pan_up",
+            "narration": "ఈ నగరం మొత్తం భూమికి దూరంగా గాలిలో తేలుతోంది!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Medium shot of the suspended skyscrapers showing crystal-clear glass windows reflecting the clouds below them while rivers flow upward into their roofs.",
+            "framing": "medium shot, eye level",
+            "camera_movement": "zoom_in",
+            "narration": "ఇక్కడ నీరు కిందకి కాకుండా పైకి ప్రవహిస్తోంది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up shot of the hovering urban edge, where cascading waterfalls break away from street corners and drift upward into the misty stratosphere.",
+            "framing": "close up",
+            "camera_movement": "pan_up",
+            "narration": "నీటి ధారలు అన్నీ ఆకాశంలోకి ఎగిరిపోతున్నాయి చూసారా?"
+          },
+          {
+            "scene": 4,
+            "visual_description": "Wide tracking shot moving alongside the underside of the floating city, revealing intricate streetlights glowing softly against the rolling white clouds underneath.",
+            "framing": "wide shot, eye level",
+            "camera_movement": "pan_right",
+            "narration": "ఈ తలక్రిందుల ప్రపంచంలో వీధులు కూడా అలాగే ఉన్నాయి."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Medium shot of a suspended public plaza where glowing energy cables connect the floating buildings like a spiderweb in the sky.",
+            "framing": "medium shot, low angle",
+            "camera_movement": "zoom_in",
+            "narration": "భవనాల మధ్య కాంతివంతమైన తీగలు అనుసంధానించబడి ఉన్నాయి."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Wide shot as golden hour sunlight breaks through the clouds, casting warm amber light across the entire underside of the floating metropolis.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "zoom_out",
+            "narration": "సాయంత్రపు ఎండలో ఈ నగరం బంగారంలా మెరుస్తోంది."
+          },
+          {
+            "scene": 7,
+            "visual_description": "Wide establishing shot of the majestic upside-down city drifting silently among fluffy white clouds as dusk settles across the horizon.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "zoom_out",
+            "narration": "ఎప్పటికీ గాలిలోనే తేలియాడే అద్భుతమైన ఊరు ఇది."
+          }
+        ],
+        "final_reveal": "The inverted city mirrors the ground below, perfectly balanced between the clouds and the sky.",
+        "theme": "impossible architecture and gravity-defying cities"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-04T13:00:00+05:30",
+      "label": "afternoon",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/03_the_floating_inverted_city_in_the_sky",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/03_the_floating_inverted_city_in_the_sky/short.mp4",
+      "duration": 25.57,
+      "video_id": "hMB9iatsPKs",
+      "url": "https://youtube.com/shorts/hMB9iatsPKs",
+      "publish_at": "2026-12-04T13:00:00+05:30",
+      "uploaded_at": "2026-12-04T06:39:50.184076+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "The Micro-World Inside a Glass Marble",
+        "youtube_title": "గాజు గోళంలో దాగి ఉన్న మహా నగరం | A Massive City Inside a Tiny Glass Marble",
+        "description": "ఒక చిన్న గాజు గోళం లోపల అంతులేని మహా నగరం ఉంటే? Step inside a surreal macro-world where a tiny marble holds an entire sprawling civilization.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#macro",
+          "#surreal"
+        ],
+        "tags": [
+          "glass marble",
+          "micro world",
+          "surreal landscape",
+          "fantasy city",
+          "telugu shorts",
+          "telugu facts"
+        ],
+        "on_screen_hook": "గోళంలో మహా నగరం",
+        "hook": "A tiny glass marble held in a hand contains a glowing futuristic city with towering skyscrapers.",
+        "story": "A small glass marble on a table reveals an entire miniature civilization inside it, expanding in scale until the viewer is transported right into its streets.",
+        "visual_style": "Macro photography aesthetic, hyper-detailed miniature realism, glowing bioluminescent lights, shallow depth of field.",
+        "main_subject": "A glowing glass marble containing a hyper-detailed futuristic metropolis.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Extreme close-up shot of a small glass marble resting on an old wooden table, glowing softly with tiny lights of an entire city trapped inside its core.",
+            "framing": "close up",
+            "camera_movement": "zoom_in",
+            "narration": "ఈ చిన్న గాజు గోళం లోపల ఒక నగరమే ఉంది!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Macro medium shot diving deeper into the glass surface, revealing miniature glowing skyscrapers and tiny streets bustling with golden light.",
+            "framing": "medium shot, eye level",
+            "camera_movement": "zoom_in",
+            "narration": "లోపలికి వెళ్ళే కొద్దీ పెద్ద పెద్ద భవనాలు కనిపిస్తున్నాయి."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Wide shot inside the marble world showing towering spires reaching toward the curved glass ceiling that mirrors the outside room like a sky.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "pan_up",
+            "narration": "ఇదొక అద్భుతమైన సూక్ష్మ ప్రపంచం."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Medium shot of glowing miniature rivers of light flowing between the tiny glass buildings as the camera glides smoothly down a main avenue.",
+            "framing": "medium shot, eye level",
+            "camera_movement": "pan_right",
+            "narration": "కాంతి నదులు ఈ చిన్న వీధుల గుండా ప్రవహిస్తున్నాయి."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Close-up shot of a microscopic bridge connecting two glowing towers inside the marble sphere, glittering with diamond-like dust.",
+            "framing": "close up",
+            "camera_movement": "zoom_in",
+            "narration": "ప్రతి మూల మెరిసే రత్నాలతో నిండి ఉంది."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Wide view of the entire miniature metropolis pulsing with a unified blue and gold rhythm as the sphere's inner core activates.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "zoom_out",
+            "narration": "ఈ నగరం మొత్తానికి ఒకే గుండె చప్పుడు ఉంది."
+          },
+          {
+            "scene": 7,
+            "visual_description": "Extreme close-up pull-back shot exiting the glass marble on the wooden table, showing it resting peacefully as the tiny lights fade into a gentle glow.",
+            "framing": "close up",
+            "camera_movement": "zoom_out",
+            "narration": "బయటికి వస్తే ఇదొక సాధారణ గోళం మాత్రమే."
+          }
+        ],
+        "final_reveal": "The entire sprawling metropolis is contained entirely within a harmless glass marble resting on a table.",
+        "theme": "dreamlike landscapes that shift scale"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-04T19:00:00+05:30",
+      "label": "evening",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/04_a_massive_city_inside_a_tiny_glass_marble",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/04_a_massive_city_inside_a_tiny_glass_marble/short.mp4",
+      "duration": 22.57,
+      "video_id": "UKUqIKy7SWg",
+      "url": "https://youtube.com/shorts/UKUqIKy7SWg",
+      "publish_at": "2026-12-04T19:00:00+05:30",
+      "uploaded_at": "2026-12-04T06:42:19.316247+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Submerged Neon Jungle Civilization",
+        "youtube_title": "నీటి అడుగున మెరిసే ప్రాచీన నగరం | The Glowing Submerged Ancient Civilization",
+        "description": "సముద్రపు అడుగున వేల సంవత్సరాల క్రితం నాటి కాంతి నగరం బయటపడితే? Explore a breathtaking lost civilization resting deep beneath glowing ocean waters.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#ocean",
+          "#ancient"
+        ],
+        "tags": [
+          "lost civilization",
+          "underwater city",
+          "neon ruins",
+          "deep ocean",
+          "telugu shorts",
+          "telugu facts"
+        ],
+        "on_screen_hook": "సముద్రం అడుగున నగరం",
+        "hook": "An ancient stone temple covered in glowing blue moss sits undisturbed at the bottom of a deep crystal-clear ocean.",
+        "story": "A lost ancient civilization beneath the sea awakens with pulsing neon energy as bioluminescent flora spreads across its grand stone monuments.",
+        "visual_style": "Cinematic underwater photography, deep turquoise and neon cyan color palette, volumetric light rays, photorealistic textures.",
+        "main_subject": "An ancient stone temple complex glowing with vibrant blue bioluminescence underwater.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Wide cinematic shot of a massive ancient stone temple ruin resting on the deep ocean floor, illuminated by shafts of sunlight piercing through turquoise water.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "zoom_in",
+            "narration": "సముద్రపు అడుగున ఈ పురాతన ఆలయం ఎవరిది?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Medium shot of giant carved stone pillars covered in glowing blue bioluminescent moss that pulses rhythmically in the dark sea current.",
+            "framing": "medium shot, eye level",
+            "camera_movement": "pan_up",
+            "narration": "ఇక్కడ రాళ్ళు కూడా నీలి కాంతితో మెరుస్తున్నాయి."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Close-up shot of ancient hieroglyphs carved into a stone wall glowing with bright cyan energy as schools of tiny luminous fish swim past.",
+            "framing": "close up",
+            "camera_movement": "pan_right",
+            "narration": "గోడలపై ఉన్న శాసనాలు రహస్యంగా వెలుగుతున్నాయి."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Wide tracking shot moving through a grand underwater plaza surrounded by crumbling marble archways and statues covered in sea plants.",
+            "framing": "wide shot, eye level",
+            "camera_movement": "pan_left",
+            "narration": "ఈ కోల్పోయిన నాగరికత నీటిలో నిద్రపోతోంది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Medium shot of a central crystal dome in the temple complex emitting a beam of light straight up toward the distant ocean surface.",
+            "framing": "medium shot, low angle",
+            "camera_movement": "pan_up",
+            "narration": "దీని మధ్యలో ఒక శక్తివంతమైన కాంతి గని ఉంది."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Wide dramatic shot as the entire submerged city lights up simultaneously, casting brilliant turquoise reflections across the deep sea floor.",
+            "framing": "wide shot, high angle",
+            "camera_movement": "zoom_out",
+            "narration": "మొత్తం నగరం ఒకేసారి ప్రాణం పోసుకున్నట్లు ఉంది."
+          },
+          {
+            "scene": 7,
+            "visual_description": "Wide establishing shot of the glowing ancient temple city resting peacefully in the deep blue ocean abyss as gentle bubbles rise upward.",
+            "framing": "wide shot, low angle",
+            "camera_movement": "zoom_out",
+            "narration": "సముద్రం దాచిన అత్యంత అందమైన రహస్యం ఇది."
+          }
+        ],
+        "final_reveal": "The entire lost civilization pulses with glowing blue light deep beneath the quiet ocean waves.",
+        "theme": "ancient lost civilizations rediscovered"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-04T21:30:00+05:30",
+      "label": "night",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/05_the_glowing_submerged_ancient_civilization",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/05_the_glowing_submerged_ancient_civilization/short.mp4",
+      "duration": 23.41,
+      "video_id": "qnW7n5L1CTw",
+      "url": "https://youtube.com/shorts/qnW7n5L1CTw",
+      "publish_at": "2026-12-04T21:30:00+05:30",
+      "uploaded_at": "2026-12-04T06:44:46.372832+05:30"
+    }
+  ],
+  "long": {
+    "status": "uploaded",
+    "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/long_video",
+    "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/long_video/long.mp4",
+    "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-04/long_video/thumbnail.jpg",
+    "title": "ఐదు అసాధ్యమైన లోకాలు | 5 Impossible Worlds",
+    "duration": 334.7,
+    "video_id": "9oCe9Sv1liE",
+    "url": "https://youtu.be/9oCe9Sv1liE",
+    "publish_at": "2026-12-04T18:00:00+05:30",
+    "uploaded_at": "2026-12-04T07:07:35.839406+05:30",
+    "thumbnail_set": true
+  }
+}
