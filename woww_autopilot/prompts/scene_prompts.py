@@ -8,7 +8,7 @@ def build_scene_image_prompt(
     """Build a cinematic image prompt with story and visual continuity."""
 
     framing = scene.get("framing") or "cinematic composition"
-    subject = concept.get("main_subject") or "the main subject"
+    subject = concept.get("main_character") or concept.get("main_subject") or "the main subject"
     visual_style = concept.get("visual_style", "cinematic, photorealistic")
     story = concept.get("story", "")
     scene_number = scene.get("scene", 1)
@@ -84,8 +84,15 @@ rich foreground, midground and background detail, professional
 cinematography, sharp focus, high detail.
 
 One coherent scene, not a collage.
-No text, captions, typography, logos or watermarks.
+No text, captions, typography, letters, inscriptions, carved writing, signs, logos or watermarks.
 """.strip()
+
+
+def build_motion_prompt(concept: dict, scene: dict) -> str:
+    """Short prompt for the image-to-video model: what moves, in the established style."""
+    motion = scene.get("motion_prompt") or "subtle natural movement, slow cinematic camera push-in"
+    style = concept.get("visual_style", "cinematic, photorealistic")
+    return f"{motion}. {style}. Smooth realistic motion, consistent character, no text."
 
 
 def build_thumbnail_image_prompt(prompt: str) -> str:
@@ -97,4 +104,25 @@ YouTube thumbnail style: one huge, instantly readable subject, extreme close-up 
 very high contrast, vivid saturated colours, dramatic rim lighting, glowing highlights, shallow depth of field,
 clean uncluttered background on the left third (space for text), photorealistic, ultra detailed.
 No text, letters, logos or watermarks.
+""".strip()
+
+
+def build_short_thumbnail_prompt(concept: dict) -> str:
+    """Vertical thumbnail / title-card image for a Short (big Telugu text is added later)."""
+    idea = concept.get("thumbnail_prompt") or concept.get("hook") or concept.get("story", "")
+    character = concept.get("main_character") or concept.get("main_subject") or ""
+    return f"""
+{idea}
+
+Main character (keep exactly this look): {character}
+Style: {concept.get("visual_style", "cinematic, photorealistic")}
+
+Viral YouTube thumbnail, vertical 9:16, ONE iconic subject: the character (or the key object) large
+and centred in the LOWER 60% of the frame, intense emotion (shock, awe, devotion or determination),
+the powerful or mysterious element glowing right behind them. Hyper-saturated, punchy colours
+(deep blue / teal against glowing gold and orange), strong rim light and glow, very high contrast,
+crisp detail, clean uncluttered background, epic cinematic photorealism.
+The TOP 35% is open sky, cosmic glow, smoke or soft light with NO faces or important details,
+because big text goes there.
+No text, letters, inscriptions, signs, logos or watermarks.
 """.strip()

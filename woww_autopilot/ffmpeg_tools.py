@@ -99,3 +99,15 @@ def has_filter(name: str) -> bool:
         len(parts) > 1 and parts[1] == name
         for parts in (line.split() for line in result.stdout.splitlines())
     )
+
+
+def subtitles_filter(ass_name: str, cwd: Path) -> str:
+    """subtitles filter that also loads the bundled fonts in assets/fonts (thumbnail fonts)."""
+    fonts = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+    if fonts.exists():
+        try:
+            rel = os.path.relpath(fonts, Path(cwd).resolve()).replace("\\", "/")
+            return f"subtitles={ass_name}:fontsdir={rel}"
+        except ValueError:  # different drive on Windows
+            pass
+    return f"subtitles={ass_name}"

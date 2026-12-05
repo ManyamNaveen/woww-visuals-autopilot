@@ -18,14 +18,13 @@ Edit `config/settings.yaml → schedule.slots` to change them.
 
 ## Pipeline (per Short)
 
-1. **Concept**: Gemini writes a concept: hook, 5 scenes, a narration line per scene, title, description, hashtags and tags. Each video gets a different theme, and past titles are avoided.
-2. **Images**: Cloudflare Workers AI (FLUX) renders 5 vertical scene images.
-3. **Voiceover**: Microsoft Edge neural TTS (free, no key). The voice rotates between 4 narrators.
-4. **Music**: a generated ambient pad, or a random track from `assets/music/` if you add royalty-free files there.
-5. **Render**: FFmpeg builds a 1080×1920, 30 fps video with Ken-Burns motion, crossfades, word-chunk captions, an on-screen hook, and loudness normalised to −14 LUFS.
-6. **Upload**: YouTube Data API v3, private with `publishAt` set to the slot time. Each video is flagged as AI/synthetic media.
-
-Each day's progress is stored in `outputs/runs/<date>/state.json`, so a re-run resumes where it stopped and never uploads a video twice.
+1. **Story**: Gemini writes one ~30 s Telugu story (కథ) with a hook, rising mystery and a twist. It produces 6 scenes, each with a narration line, an image description, a *motion prompt* for the video model, plus a short Telugu title and the cover text.
+2. **Images**: Cloudflare Workers AI (FLUX) renders one vertical still for each scene, using the same main-character description every time.
+3. **Video**: each still is animated into a ~5 s clip by a free Hugging Face ZeroGPU Space (Wan 2.2 image-to-video, with LTX-Video as backup). No key is needed, but an `HF_TOKEN` raises the daily GPU quota. A scene whose clip fails falls back to a zoom/pan over its still (`production.visual_mode: stills` turns video off).
+4. **Voiceover**: Microsoft Edge neural Telugu TTS (free, no key).
+5. **Music**: a generated ambient pad, or a random track from `assets/music/`.
+6. **Render**: FFmpeg upscales the clips to 1080×1920 at 30 fps with motion interpolation and fits each one to its narration. There are **no subtitles**; only a thumbnail-style title (white line + huge yellow word, black outline, red shadow) appears on the first 1.7 s, so it is the Short's cover.
+7. **Upload**: YouTube Data API v3, private with `publishAt` set to the slot time, flagged as AI/synthetic media.
 
 ## One-time setup
 

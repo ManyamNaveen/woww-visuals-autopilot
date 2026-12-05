@@ -28,7 +28,30 @@ def _clean_json(text: str) -> dict:
         raise ValueError(f"Gemini returned invalid JSON: {error}") from error
 
 
+def to_telugu_script(text: str) -> str:
+    """Gemini sometimes slips letters of other Indian scripts (Hindi, Kannada, Malayalam, Tamil...)
+    into Telugu text. All Indic Unicode blocks (U+0900-U+0DFF, 128 code points each) share one layout,
+    so each letter maps to its Telugu twin at the same position in the Telugu block."""
+    out = []
+    for ch in text or "":
+        code = ord(ch)
+        if code in (0x0964, 0x0965):                       # danda -> full stop
+            out.append(".")
+        elif 0x0900 <= code <= 0x0DFF and not 0x0C00 <= code <= 0x0C7F:
+            mapped = chr(0x0C00 + (code - 0x0900) % 0x80)
+            out.append(mapped if mapped.isprintable() else "")
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
 def _normalise(concept: dict) -> dict:
+    for key in ("youtube_title", "description", "cover_top", "cover_big", "on_screen_hook"):
+        if isinstance(concept.get(key), str):
+            concept[key] = to_telugu_script(concept[key])
+    for scene in concept.get("scenes") or []:
+        if isinstance(scene, dict) and isinstance(scene.get("narration"), str):
+            scene["narration"] = to_telugu_script(scene["narration"])
     title = (concept.get("youtube_title") or concept.get("title") or "").strip()
     title = title.replace("<", "").replace(">", "")
     if not title:
@@ -46,18 +69,30 @@ def _normalise(concept: dict) -> dict:
     required = settings()["content"].get("required_hashtags") or ["#shorts"]
     required_lower = {r.lower() for r in required}
     extra = [h for h in hashtags if h.lower() not in required_lower]
-    concept["hashtags"] = (required + extra)[:max(5, len(required))]
+    # YouTube ignores ALL hashtags on a video that has more than 60; 15 is the useful maximum.
+    limit = int(settings()["content"].get("max_hashtags", 15))
+    seen, merged = set(), []
+    for tag in required + extra:
+        if tag.lower() not in seen and allowed_tag(tag):
+            seen.add(tag.lower())
+            merged.append(tag)
+    concept["hashtags"] = merged[:max(limit, len(required))]
 
     tags, total = [], 0
     for tag in concept.get("tags") or []:
         tag = str(tag).strip().lstrip("#").replace("<", "").replace(">", "")
         telugu_or_ascii = all(ord(c) < 128 or 0x0C00 <= ord(c) <= 0x0C7F or c in "‌‍" for c in tag)
-        if tag and telugu_or_ascii and total + len(tag) + 2 < 450:
+        if tag and telugu_or_ascii and total + len(tag) + 3 < 490:
             tags.append(tag)
             total += len(tag) + 2
     concept["tags"] = tags
 
     concept["on_screen_hook"] = (concept.get("on_screen_hook") or "").strip()[:40]
+    concept["cover_top"] = (concept.get("cover_top") or "").strip()[:40]
+    concept["cover_big"] = (concept.get("cover_big") or concept["on_screen_hook"]).strip()[:30]
+    concept["cover_tag"] = "".join(c for c in (concept.get("cover_tag") or "") if ord(c) < 128).strip().upper()[:32]
+    if concept.get("main_character") and not concept.get("main_subject"):
+        concept["main_subject"] = concept["main_character"]
 
     wanted = int(settings()["production"].get("scenes_per_short", 7))
     scenes = concept.get("scenes")
@@ -72,8 +107,87 @@ def _normalise(concept: dict) -> dict:
         if scene.get("camera_movement") not in CAMERA_MOTIONS:
             scene["camera_movement"] = CAMERA_MOTIONS[index % len(CAMERA_MOTIONS)]
         scene["narration"] = (scene.get("narration") or "").strip()
+        scene["motion_prompt"] = (scene.get("motion_prompt") or "").strip() or (
+            "subtle natural movement, slow cinematic camera push-in"
+        )
 
     return concept
+
+
+def allowed_tag(tag: str) -> bool:
+    return len(tag) > 1 and all(ord(c) < 128 or 0x0C00 <= ord(c) <= 0x0C7F or c in "‌‍" for c in tag)
+
+
+def _series_concept(ep: dict, concept: dict) -> dict:
+    """Stamp a generated concept as 'Part N' of its series: title, tagline, hashtags, metadata."""
+    item, part = ep["series"], ep["part"]
+    name_te = item.get("name_te", item.get("name_en"))
+    hook = concept["youtube_title"].split("|")[0].strip()
+    limit = int(settings()["series"].get("hook_max_chars", 42)) if settings().get("series") else 42
+    if len(hook) > limit:  # cut at a word boundary, keep a trailing emoji if there was one
+        emoji = hook.split()[-1] if hook.split() and not any(c.isalnum() for c in hook.split()[-1]) else ""
+        words, cut = hook.split(), ""
+        for word in words:
+            if len(cut) + len(word) + 1 > limit:
+                break
+            cut = f"{cut} {word}".strip()
+        hook = f"{cut.rstrip('.,!?…')}... {emoji}".strip()
+    concept["youtube_title"] = f"{name_te} Part {part} | {hook}"[:95]
+    concept["cover_tag"] = f"{item.get('name_en', '').upper()} • PART {part}"
+    extra = ["#" + h.lstrip("#") for h in item.get("hashtags") or []]
+    concept["hashtags"] = list(dict.fromkeys(concept["hashtags"][:3] + extra + concept["hashtags"][3:]))[
+        :int(settings()["content"].get("max_hashtags", 15))]
+    tags = [t for t in item.get("tags") or [] if t not in concept["tags"]]
+    concept["tags"] = _fit_tags(tags + concept["tags"])
+    concept["series"] = {
+        "id": item["id"], "name_te": name_te, "name_en": item.get("name_en"), "part": part,
+        "total": ep["total"], "season": ep.get("season", 1),
+        "next_title": (ep.get("next") or {}).get("title_te"),
+    }
+    concept["theme"] = f"series:{item['id']}"
+    return concept
+
+
+def _fit_tags(tags: list) -> list[str]:
+    result, total = [], 0
+    for tag in tags:
+        tag = str(tag).strip().lstrip("#")
+        if tag and allowed_tag(tag) and tag not in result and total + len(tag) + 3 < 490:
+            result.append(tag)
+            total += len(tag) + 3
+    return result
+
+
+def generate_series_concepts(episodes: list[dict]) -> list[dict]:
+    """One concept per series episode (Part N), keeping story order and character looks."""
+    from woww_autopilot.prompts.series_prompts import build_episode_brief
+
+    content = settings()["content"]
+    client = get_gemini_client()
+    concepts = []
+    for ep in episodes:
+        theme = f"Part {ep['part']} of {ep['series'].get('name_en')}: {ep['episode'].get('title_en')}"
+        prompt = build_concept_prompt(
+            1, themes=[theme], niche=content.get("niche", ""), style=content.get("style", ""),
+            avoid=content.get("avoid"), language_mode=content.get("language_mode", "english"),
+            scenes=int(settings()["production"].get("scenes_per_short", 6)),
+            extra=build_episode_brief(ep),
+        )
+        last_error = None
+        for _ in range(3):
+            try:
+                data = _clean_json(client.generate_text(prompt, json_mode=True, temperature=0.8))
+                items = data.get("concepts") if isinstance(data, dict) else data
+                if not isinstance(items, list) or not items:
+                    raise ValueError("no concept in Gemini response")
+                concepts.append(_series_concept(ep, _normalise(items[0])))
+                break
+            except ValueError as error:
+                last_error = error
+                print(f"Series concept invalid, regenerating: {error}")
+        else:
+            raise RuntimeError(f"Could not write {theme}: {last_error}")
+    return concepts
 
 
 def generate_concepts(

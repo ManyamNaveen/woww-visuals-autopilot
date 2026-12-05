@@ -30,29 +30,29 @@ LANGUAGE:
         language = "\nLANGUAGE: everything in English.\n"
 
     return f"""
-You are the head writer of WOWW VISUALS, a channel about surreal, impossible visual worlds.
-Write the script for today's LONG YouTube video (16:9, about 4-6 minutes) titled like
-"5 impossible worlds" — each chapter is one of the concepts below (same order).
+You are the head storyteller of WOWW VISUALS, a Telugu channel of short cinematic stories.
+Write the script for today's LONG YouTube video (16:9, about 4-6 minutes): "5 stories" told one after
+another like a grandparent's night-time కథలు — each chapter retells one of the stories below (same order),
+with more detail, emotion and suspense than the Short, keeping the same twist.
 
 CONCEPTS:
 {json.dumps(brief, ensure_ascii=False, indent=1)}
 
 RULES:
 - intro_narration: 2-3 sentences that hook the viewer in the first 10 seconds and tease the most
-  impossible world (without spoiling it). Ask them to watch till the end for the final world.
+  surprising twist (without spoiling it). Ask them to stay till the last story.
 - For each chapter: chapter_title (2-5 words) and scene_narrations with EXACTLY these counts per chapter:
-  {scene_counts}. Each scene narration is 1-2 vivid sentences (12-25 words) describing what the viewer
-  sees and why it is impossible, building curiosity scene by scene. End each chapter with a mini cliffhanger
+  {scene_counts}. Each scene narration is 1-2 sentences (12-25 words) telling the story with suspense
+  and emotion, matching what the scene shows; the last scene of each chapter delivers its twist. End each chapter with a mini cliffhanger
   that leads into the next chapter.
-- outro_narration: 2 sentences wrapping up; invite viewers to comment which world they would visit and to
-  subscribe for a new video every day.
+- outro_narration: 2 sentences wrapping up; ask viewers which story they liked most and to subscribe
+  for new stories every day.
 - Fictional content must never be presented as real news or real science.
-- youtube_title: curiosity-driven, honest, max 1 emoji, framed as imagination ("What if", "Imagine").
-- thumbnail_text: 2-4 BIG punchy words that create curiosity, specific to TODAY's most impossible world
-  (name the thing: e.g. a giant turtle, a glass wave). Must be different every day; do NOT use generic
-  phrases like "ఇది నిజమా" or "అద్భుతం".
-- thumbnail_prompt: ONE striking image combining the most impossible element of the day — a single huge
-  subject, extreme scale contrast, dramatic lighting.
+- youtube_title: curiosity-driven, honest, max 1 emoji, clearly a story collection.
+- thumbnail_text: 3-5 BIG punchy Telugu words; the LAST 1-2 words are the shocking part shown huge
+  (e.g. "ఆ బావిలో దాగిన రహస్యం?!"). Specific to today's best story; never generic like "అద్భుతం".
+- thumbnail_prompt: ONE striking image from the most dramatic moment of the best story — the main
+  character's face showing shock or wonder, close-up, plus the mysterious thing, dramatic lighting.
 - tags: 12-15 keywords (Telugu and English mixed).
 {language}
 Return ONLY valid JSON:

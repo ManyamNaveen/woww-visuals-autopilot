@@ -4,7 +4,7 @@ import random
 from dataclasses import dataclass
 from pathlib import Path
 
-from woww_autopilot.ffmpeg_tools import has_filter, run_ffmpeg
+from woww_autopilot.ffmpeg_tools import has_filter, run_ffmpeg, subtitles_filter
 
 
 @dataclass(frozen=True)
@@ -46,6 +46,7 @@ class Scene:
     duration: float           # visible length incl. transition overlap
     narration: Path | None = None
     narration_offset: float = 0.15
+    video: Path | None = None   # AI video clip for this scene; None = animate the still image
 
 
 def compose_blurfill(image: Path, output: Path, width: int, height: int) -> Path:
@@ -62,7 +63,40 @@ def compose_blurfill(image: Path, output: Path, width: int, height: int) -> Path
     return output
 
 
+MAX_SLOWDOWN = 1.45   # stretch an AI clip at most this much before holding its last frame
+
+
+def render_video_clip(scene: Scene, output: Path, spec: RenderSpec = SHORT_SPEC, smooth: bool = True) -> Path:
+    """Fit an AI-generated clip to the scene length: gentle slow-motion, then hold the last frame."""
+    from woww_autopilot.ffmpeg_tools import probe_duration
+
+    source = probe_duration(scene.video)
+    factor = min(max(scene.duration / max(source, 0.1), 1.0), MAX_SLOWDOWN)
+    hold = max(scene.duration - source * factor, 0) + 0.2
+    # Motion-interpolate at the small source size (fast), then upscale to full HD.
+    motion = (f"minterpolate=fps={spec.fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
+              if smooth else f"fps={spec.fps}")
+    vf = (
+        f"setpts={factor:.4f}*PTS,{motion},"
+        f"scale={spec.width}:{spec.height}:force_original_aspect_ratio=increase:flags=lanczos,"
+        f"crop={spec.width}:{spec.height},unsharp=5:5:0.6,"
+        f"eq=contrast=1.05:saturation=1.12,tpad=stop_mode=clone:stop_duration={hold:.3f},"
+        "setsar=1,format=yuv420p"
+    )
+    run_ffmpeg([
+        "-i", str(scene.video), "-an",
+        "-vf", vf,
+        "-t", f"{scene.duration:.3f}",
+        "-r", str(spec.fps),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+        str(output),
+    ])
+    return output
+
+
 def render_clip(scene: Scene, output: Path, spec: RenderSpec = SHORT_SPEC) -> Path:
+    if scene.video and Path(scene.video).exists():
+        return render_video_clip(scene, output, spec)
     frames = max(int(round(scene.duration * spec.fps)), 2)
     zoom, x, y = MOTIONS.get(scene.motion, MOTIONS["zoom_in"])
     n = frames - 1
@@ -148,7 +182,7 @@ def render_video(
 
     video_tail = "format=yuv420p"
     if captions and has_filter("subtitles"):
-        video_tail = f"subtitles={captions.name},format=yuv420p"
+        video_tail = f"{subtitles_filter(captions.name, captions.parent)},format=yuv420p"
     graph.append(f"[{label}]{video_tail}[vout]")
 
     graph.append(

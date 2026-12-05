@@ -111,7 +111,9 @@ def make(
 
     if concept_file:
         data = json.loads(concept_file.read_text(encoding="utf-8"))
-        concepts = (data.get("concepts") if isinstance(data, dict) else data)[:count]
+        if isinstance(data, dict):
+            data = data.get("concepts") or [data]   # a concepts file, or a single concept.json
+        concepts = data[:count]
     else:
         print("[cyan]Generating concepts with Gemini...[/cyan]")
         concepts = generate_concepts(count, avoid_titles=recent_titles())
@@ -257,9 +259,18 @@ def daily(
 
     # 1. Concepts (generated once per day, reused on re-runs)
     if len(state["slots"]) < len(slot_list):
+        from woww_autopilot.ai.concept_generator import generate_series_concepts
+        from woww_autopilot import series
+
         needed = len(slot_list) - len(state["slots"])
-        print(f"Generating {needed} concepts...")
-        concepts = generate_concepts(needed, avoid_titles=recent_titles())
+        planned_series = sum(1 for s in state["slots"] if s["concept"].get("series"))
+        n_series = max(min(series.per_day() - planned_series, needed), 0)
+        n_single = needed - n_series
+        print(f"Generating {n_single} stories + {n_series} series parts...")
+        concepts = generate_concepts(n_single, avoid_titles=recent_titles()) if n_single else []
+        if n_series:
+            # Series parts go last = evening / night prime-time slots.
+            concepts += generate_series_concepts(series.next_episodes(n_series))
         for concept in concepts:
             state["slots"].append({"status": "planned", "concept": concept, "attempts": 0})
         save_state(target, state)
@@ -293,7 +304,10 @@ def daily(
                 entry["error"] = str(error)
                 print(f"[red]Production failed: {error}[/red]")
                 traceback.print_exc()
-                if entry["attempts"] < 2:
+                if entry["concept"].get("series"):
+                    entry["status"] = "planned"  # keep story order: retry the same part next run
+                    print("[yellow]Series part kept; it will be retried on the next run.[/yellow]")
+                elif entry["attempts"] < 2:
                     try:
                         entry["concept"] = generate_concepts(1, themes=pick_themes(1), avoid_titles=recent_titles())[0]
                         entry["status"] = "planned"
@@ -327,6 +341,8 @@ def daily(
                 uploaded_at=datetime.now(channel_tz()).isoformat(),
             )
             add_history(title, result["video_id"], target)
+            from woww_autopilot.series import record_published
+            record_published(entry["concept"], result["video_id"])
             when = f"publishes {publish_at:%Y-%m-%d %H:%M %Z}" if publish_at else privacy
             print(f"[green]✔ Uploaded {result['url']} ({when})[/green]")
         except QuotaExceededError as error:

@@ -11,14 +11,16 @@ from rich import print
 
 from woww_autopilot.ai.cloudflare_image_client import get_cloudflare_image_client
 from woww_autopilot.config import settings
-from woww_autopilot.ffmpeg_tools import probe_duration, run_ffmpeg
-from woww_autopilot.media.captions import build_captions
+from woww_autopilot.ffmpeg_tools import probe_duration, run_ffmpeg, subtitles_filter
+from woww_autopilot.media.captions import build_captions, build_cover
 from woww_autopilot.media.music import build_music, build_sfx
 from woww_autopilot.media.renderer import (
     LONG_SPEC, SHORT_SPEC, Scene, compose_blurfill, render_video, scene_starts, total_duration,
 )
 from woww_autopilot.media.voice import synthesize_with_boundaries
-from woww_autopilot.prompts.scene_prompts import build_scene_image_prompt, build_thumbnail_image_prompt
+from woww_autopilot.prompts.scene_prompts import (
+    build_motion_prompt, build_scene_image_prompt, build_short_thumbnail_prompt, build_thumbnail_image_prompt,
+)
 
 MIN_SCENE_SECONDS = 2.2
 SILENT_SCENE_SECONDS = 3.0
@@ -37,6 +39,17 @@ def caption_font() -> str:
     fonts = production.get("caption_fonts") or {}
     key = "windows" if sys.platform.startswith("win") else "linux"
     return os.getenv("CAPTION_FONT") or fonts.get(key) or production.get("caption_font", "Arial")
+
+
+def cover_font() -> dict:
+    """Display font for thumbnails / title cards (bundled in assets/fonts) and its size scale."""
+    production = settings()["production"]
+    return {
+        "font": production.get("thumbnail_font") or caption_font(),
+        "font_scale": float(production.get("thumbnail_font_scale", 1.0)),
+        "bold": bool(production.get("thumbnail_font_bold", False)),
+        "style": production.get("thumbnail_style", "clean"),
+    }
 
 
 def _clean_text(text: str) -> str:
@@ -65,10 +78,18 @@ def build_metadata(concept: dict) -> dict:
         if len(title) + 8 <= 100:
             title = f"{title} #shorts"
 
-    footer = yt.get("description_footer", "").strip()
+    meta = concept.get("series") or {}
+    footer = (yt.get("description_footer_series") if meta else None) or yt.get("description_footer", "")
+    footer = footer.strip()
+    series_line = ""
+    if meta:
+        series_line = f"📖 {meta.get('name_te')} | {meta.get('name_en')} — Part {meta.get('part')} / {meta.get('total')}"
+        if meta.get("next_title"):
+            series_line += f"\n⏭️ తర్వాతి భాగం (Part {meta['part'] + 1}): {meta['next_title']} — Follow అవ్వండి!"
     description = "\n\n".join(
         part for part in [
             concept.get("description", "").strip(),
+            series_line,
             " ".join(concept.get("hashtags", [])),
             footer,
         ] if part
@@ -196,6 +217,45 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
         image_paths.append(path)
         previous_scene = scene
 
+    # 1b. Animate each still into a real video clip (free Hugging Face Spaces).
+    video_paths: list[Path | None] = [None] * total
+    if production.get("visual_mode", "stills") == "video":
+        from woww_autopilot.ai.video_client import VideoUnavailable, get_video_client
+
+        clips_dir = video_dir / "clips"
+        video_client = get_video_client()
+        seconds = float(production.get("clip_seconds", 5))
+        for i, scene in enumerate(concept["scenes"]):
+            clip = clips_dir / f"scene_{scene['scene']:02d}.mp4"
+            if not clip.exists():
+                print(f"  Animating scene {scene['scene']}/{total} ...")
+                try:
+                    video_client.animate(image_paths[i], build_motion_prompt(concept, scene), clip, seconds)
+                except VideoUnavailable as error:
+                    print(f"  [yellow]Video unavailable, using animated still: {error}[/yellow]")
+                    continue
+            video_paths[i] = clip
+        made = sum(1 for v in video_paths if v)
+        min_clips = int(production.get("min_video_clips", 0))
+        if made < min_clips:
+            raise RuntimeError(f"Only {made}/{total} video clips generated (need {min_clips}); retry later")
+
+    # 1c. Thumbnail: a dedicated dramatic image + big Telugu text (thumbnail.jpg), also used as the
+    #     opening title card so the Short's cover frame looks like the thumbnail.
+    cover_on = production.get("cover_text", True) and (concept.get("cover_big") or concept.get("cover_top"))
+    thumb_hero = images_dir / "thumbnail_hero.png"
+    if cover_on and not thumb_hero.exists():
+        try:
+            print("  Generating thumbnail image ...")
+            image_client.generate_image(build_short_thumbnail_prompt(concept), thumb_hero, width, height)
+        except Exception as error:
+            print(f"  [yellow]Thumbnail image failed, using scene 1: {error}[/yellow]")
+    hero_source = thumb_hero if thumb_hero.exists() else image_paths[0]
+    thumb_path = video_dir / "thumbnail.jpg"
+    if cover_on:
+        build_short_thumbnail(hero_source, concept.get("cover_top", ""), concept.get("cover_big", ""), thumb_path,
+                              tag=concept.get("cover_tag", ""))
+
     # 2. Voiceover (fast, energetic)
     voice = _voice_name(rng)
     narrations = [
@@ -206,13 +266,17 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
 
     # 3. Fast pacing driven by narration length; first scene gets the punch-in "hook" motion
     scenes: list[Scene] = []
-    last = total - 1
+    card_seconds = float(production.get("cover_seconds", 0.9)) if cover_on else 0.0
+    if card_seconds:
+        scenes.append(Scene(hero_source, "hook", card_seconds + spec.transition))
+    lead = len(scenes)  # 1 when the title card opens the video
     for i, scene in enumerate(concept["scenes"]):
         path, seconds, _boundaries = narrations[i]
         body = max(MIN_SCENE_SECONDS, seconds + 0.25) if path else SILENT_SCENE_SECONDS
-        body += 0.8 if i == last else spec.transition
-        motion = "hook" if i == 0 else scene["camera_movement"]
-        scenes.append(Scene(image_paths[i], motion, body, path))
+        body += 0.8 if i == total - 1 else spec.transition
+        motion = "hook" if i == 0 and not lead else scene["camera_movement"]
+        scenes.append(Scene(image_paths[i], motion, body, path, video=video_paths[i]))
+    last = len(scenes) - 1
 
     duration = total_duration(scenes, spec)
     max_seconds = production.get("max_duration_seconds", 58)
@@ -230,18 +294,25 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
     if production.get("captions", True):
         segments = [
             (
-                starts[i] + sc.narration_offset,
+                starts[i + lead] + sc.narration_offset,
                 narrations[i][1],
                 concept["scenes"][i]["narration"],
                 narrations[i][2],
             )
-            for i, sc in enumerate(scenes)
+            for i, sc in enumerate(scenes[lead:])
             if sc.narration and narrations[i][0]
         ]
         captions = build_captions(
             segments, video_dir / "captions.ass",
             hook_text=concept.get("on_screen_hook", ""), hook_duration=1.8,
             font=caption_font(), size=int(production.get("caption_font_size", 86)), layout="short",
+        )
+    elif cover_on:
+        # No subtitles: only the thumbnail-style title on the opening title card (the Short's cover).
+        captions = build_cover(
+            video_dir / "cover.ass", concept.get("cover_top", ""), concept.get("cover_big", ""),
+            tag_text=concept.get("cover_tag", ""),
+            **cover_font(), duration=card_seconds + spec.transition * 0.5 if card_seconds else 1.7,
         )
 
     # 5. Render
@@ -252,7 +323,10 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
     )
     shutil.rmtree(work_dir, ignore_errors=True)
 
-    return {"video_path": str(final_path), "metadata": metadata, "duration": round(duration, 2)}
+    result = {"video_path": str(final_path), "metadata": metadata, "duration": round(duration, 2)}
+    if thumb_path.exists():
+        result["thumbnail_path"] = str(thumb_path)
+    return result
 
 
 # =============================================================================== Long video
@@ -296,27 +370,33 @@ def _ts_label(seconds: float) -> str:
 
 
 def build_thumbnail(hero: Path, text: str, output: Path) -> Path:
-    """1280x720 JPEG: punchy grade + huge outlined Telugu text on the left (rendered by libass)."""
-    ass = output.parent / "thumbnail.ass"
-    font = caption_font()
-    safe = text.replace("\\", "").replace("{", "(").replace("}", ")")
-    ass.write_text(
-        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1280\nPlayResY: 720\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n"
-        "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, "
-        "Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
-        "MarginR, MarginV, Encoding\n"
-        f"Style: Thumb,{font},124,&H0000E5FF,&H000000FF,&H00000000,&HA0000000,-1,0,0,0,100,100,0,0,1,10,7,4,50,560,0,1\n\n"
-        "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
-        f"Dialogue: 0,0:00:00.00,0:00:05.00,Thumb,,0,0,0,,{safe}\n",
-        encoding="utf-8",
-    )
+    """1280x720 JPEG in the bold Telugu-thumbnail style: a white line above one huge yellow phrase,
+    thick black outline, red drop shadow, on a punchy, high-contrast image."""
+    words = (text or "").split()
+    top, big = (" ".join(words[:-2]), " ".join(words[-2:])) if len(words) > 2 else ("", " ".join(words))
+    ass = build_cover(output.parent / "thumbnail.ass", top, big, layout="long", still=True, **cover_font())
     vf = (
         "scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720,"
-        "eq=contrast=1.14:saturation=1.4:brightness=0.02,unsharp=5:5:0.9,vignette=PI/5,"
-        "drawbox=x=0:y=0:w=iw*0.5:h=ih:color=black@0.28:t=fill"
+        "eq=contrast=1.16:saturation=1.45:brightness=0.02,unsharp=5:5:1.0,vignette=PI/5,"
+        "drawbox=x=0:y=0:w=iw:h=ih*0.42:color=black@0.25:t=fill"
     )
     if text:
-        vf += f",subtitles={ass.name}"
+        vf += "," + subtitles_filter(ass.name, output.parent)
+    run_ffmpeg(["-i", str(hero.resolve()), "-vf", vf, "-frames:v", "1", "-q:v", "2", str(output.resolve())],
+               cwd=output.parent)
+    return output
+
+
+def build_short_thumbnail(hero: Path, top: str, big: str, output: Path, tag: str = "") -> Path:
+    """1080x1920 JPEG thumbnail for a Short: punchy grade, darker top, big Telugu cover text."""
+    font = cover_font()
+    ass = build_cover(output.parent / "thumbnail_text.ass", top, big, still=True, tag_text=tag, **font)
+    dim = "" if font["style"] == "clean" else "drawbox=x=0:y=0:w=iw:h=ih*0.36:color=black@0.30:t=fill,"
+    vf = (
+        "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,"
+        "eq=contrast=1.15:saturation=1.4:brightness=0.02,unsharp=5:5:1.0,vignette=PI/5,"
+        + dim + subtitles_filter(ass.name, output.parent)
+    )
     run_ffmpeg(["-i", str(hero.resolve()), "-vf", vf, "-frames:v", "1", "-q:v", "2", str(output.resolve())],
                cwd=output.parent)
     return output

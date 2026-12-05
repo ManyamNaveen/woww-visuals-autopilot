@@ -1,0 +1,418 @@
+{
+  "id": "ramayana",
+  "characters": {
+    "Rama": "Young man in his late 20s, noble and serene face, wheatish skin tone, long dark wavy hair tied in a traditional topknot, wearing royal ascetic ochre and cream silk dhotis, golden armlets, necklaces, and earrings, carrying a celestial bow and quiver of arrows on his back.",
+    "Sita": "Young woman in her mid-20s, graceful and compassionate face, glowing fair skin tone, long flowing dark braided hair adorned with fresh flowers, wearing a vibrant red and yellow silk saree with traditional gold border, heavy gold jhumkas, necklaces, and bangles.",
+    "Lakshmana": "Young man in his mid-20s, alert and devoted face, wheatish skin tone, curly dark hair, wearing practical forest-dweller attire of brown and orange dhotis with minimal ascetic beads and gold armlets, carrying a sturdy bow and arrows.",
+    "Hanuman": "Divine celestial monkey warrior with a muscular and heroic build, golden-brown fur, wise and deeply devoted facial expression, wearing a red silk loincloth (langot), sacred threads, and heavy gold armlets and necklaces.",
+    "Ravana": "Powerful king in his late 40s with a formidable and proud expression, dark complexion, sharp facial features with a magnificent crown on his primary head, adorned in opulent crimson and gold royal robes, heavy Kundana jewellery, and chest armor.",
+    "Dasharatha": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces.",
+    "Valmiki": "Venerable elderly sage with a serene and poetic face, wheatish skin, long white hair and flowing white beard, wearing simple white cotton robes and a rudraksha mala, seated with palm-leaf manuscripts.",
+    "Surpanakha": "Rakshasi woman in her 30s with sharp features and a cunning expression, dark complexion, long unkempt dark hair, wearing dark green and maroon garments with eccentric bone and stone ornaments.",
+    "Maricha": "Demon sorcerer with a deceptive appearance, able to transform into a shimmering golden deer with ethereal glowing spots and magical luminous eyes.",
+    "Jatayu": "Noble elderly divine eagle with majestic golden-brown feathers, wise and valiant eyes, powerful wings, and a proud, protective posture."
+  },
+  "parts": [
+    {
+      "part": 1,
+      "title_te": "వాల్మీకి మహర్షి ఆవేదన",
+      "title_en": "Sage Valmiki's Grief",
+      "summary": "Sage Valmiki witnesses a hunter mercilessly kill one of a pair of mating birds, sparking profound grief within him. Out of this sorrow, the very first Shloka of Sanskrit poetry spontaneously flows from his lips.",
+      "characters": [
+        "Valmiki"
+      ]
+    },
+    {
+      "part": 2,
+      "title_te": "పుత్రకామేష్టి యాగం",
+      "title_en": "Putrakameshti Yagna",
+      "summary": "King Dasharatha of Ayodhya, grieving for an heir, performs the grand Putrakameshti Yagna under the guidance of Sage Rishyashringa. The divine fire god emerges from the flames offering a sacred sweet to bless the king.",
+      "characters": [
+        "Dasharatha"
+      ]
+    },
+    {
+      "part": 3,
+      "title_te": "శ్రీరామ జననం",
+      "title_en": "Birth of Sri Rama",
+      "summary": "Ayodhya rejoices as Queen Kausalya gives birth to the eldest prince, Rama, an incarnation of Lord Vishnu. The palace echoes with celestial music and joyous celebrations across the kingdom.",
+      "characters": [
+        "Dasharatha",
+        "Rama"
+      ]
+    },
+    {
+      "part": 4,
+      "title_te": "విశ్వామిత్రుని రాక",
+      "title_en": "Arrival of Sage Vishwamitra",
+      "summary": "The fierce Sage Vishwamitra arrives at Dasharatha's court to seek the help of young Rama. He requests the prince to protect his sacred forest yagna from disruptive demons.",
+      "characters": [
+        "Dasharatha",
+        "Rama"
+      ]
+    },
+    {
+      "part": 5,
+      "title_te": "తాటక వధ",
+      "title_en": "Slaying of Tataka",
+      "summary": "Guided by Vishwamitra, young Rama and Lakshmana enter the dense forest where the ferocious demoness Tataka wreaks havoc. Fulfilling his duty, Rama releases an arrow to end her terror, restoring peace to the forest.",
+      "characters": [
+        "Rama",
+        "Lakshmana"
+      ]
+    },
+    {
+      "part": 6,
+      "title_te": "అహల్య శాప విమోచనం",
+      "title_en": "Redemption of Ahalya",
+      "summary": "Passing through the rocky terrain, Rama's foot dust touches a neglected stone, transforming it back into Ahalya. Freed from her long curse of petrification, she bows down in profound gratitude to the young prince.",
+      "characters": [
+        "Rama",
+        "Lakshmana"
+      ]
+    },
+    {
+      "part": 7,
+      "title_te": "శివధనుస్సు భంగం",
+      "title_en": "Breaking of Shiva's Bow",
+      "summary": "In Mithila, amidst stunned royalty, young Rama effortlessly lifts and strings the mighty bow of Lord Shiva. As he pulls the string, the divine bow snaps in half with a thunderous roar.",
+      "characters": [
+        "Rama",
+        "Lakshmana"
+      ]
+    },
+    {
+      "part": 8,
+      "title_te": "శ్రీరామ సీతా కళ్యాణం",
+      "title_en": "Wedding of Rama and Sita",
+      "summary": "The grand wedding ceremony of Rama and Sita takes place in Mithila amidst divine chanting and showering flowers. Rama ties the sacred mangalsutra around Sita's neck, uniting their destinies.",
+      "characters": [
+        "Rama",
+        "Sita"
+      ]
+    },
+    {
+      "part": 9,
+      "title_te": "పరశురాముని గర్వభంగం",
+      "title_en": "Humble Pride of Parashurama",
+      "summary": "The fierce warrior sage Parashurama confronts Rama, furious about the broken Shiva bow. Recognizing Rama's true divine form, Parashurama yields his celestial weapon and blesses him.",
+      "characters": [
+        "Rama"
+      ]
+    },
+    {
+      "part": 10,
+      "title_te": "అభిషేక నిశ్చయం",
+      "title_en": "Decision of Coronation",
+      "summary": "An aging King Dasharatha announces his decision to crown his beloved eldest son Rama as the king of Ayodhya. The entire city breaks into festive celebrations in anticipation.",
+      "characters": [
+        "Dasharatha",
+        "Rama"
+      ]
+    },
+    {
+      "part": 11,
+      "title_te": "మంథర కుట్ర",
+      "title_en": "Manthara's Plot",
+      "summary": "The cunning maid Manthara poisons Queen Kaikeyi's mind with jealousy and fear regarding her son Bharata. She convinces Kaikeyi to demand two ancient boons from King Dasharatha.",
+      "characters": []
+    },
+    {
+      "part": 12,
+      "title_te": "కైకేయి రెండు వరాలు",
+      "title_en": "Kaikeyi's Two Boons",
+      "summary": "A heartbroken Dasharatha is cornered by Queen Kaikeyi in the angry chamber, where she demands the crown for Bharata and fourteen years of exile for Rama. The king collapses in utter disbelief.",
+      "characters": [
+        "Dasharatha"
+      ]
+    },
+    {
+      "part": 13,
+      "title_te": "రాముని వనప్రవేశ నిర్ణయం",
+      "title_en": "Rama's Resolve for Exile",
+      "summary": "Rama learns of his father's predicament and calmly accepts the fourteen-year forest exile with a serene smile. He resolves to uphold his father's word above his own royal right.",
+      "characters": [
+        "Rama"
+      ]
+    },
+    {
+      "part": 14,
+      "title_te": "సీతా లక్ష్మణుల అనుగమనం",
+      "title_en": "Sita and Lakshmana Follow",
+      "summary": "Sita insists on sharing the hardships of the forest with her husband, and devoted Lakshmana refuses to stay behind. Together, the trio prepares to leave the palace in simple attire.",
+      "characters": [
+        "Rama",
+        "Sita",
+        "Lakshmana"
+      ]
+    },
+    {
+      "part": 15,
+      "title_te": "దశరథుని మరణం",
+      "title_en": "Death of Dasharatha",
+      "summary": "Unable to bear the unbearable grief of Rama's departure, King Dasharatha passes away chanting Rama's name. Ayodhya plunges into an ocean of deep sorrow and despair.",
+      "characters": [
+        "Dasharatha"
+      ]
+    },
+    {
+      "part": 16,
+      "title_te": "భరతుని ప్రతిజ్ఞ",
+      "title_en": "Bharata's Vow",
+      "summary": "Bharata returns to Ayodhya and, furious at his mother's actions, disowns the throne. He places Rama's wooden sandals on the royal throne and rules only as a caretaker.",
+      "characters": []
+    },
+    {
+      "part": 17,
+      "title_te": "గంగ దాటడం",
+      "title_en": "Crossing the Ganges",
+      "summary": "Rama, Sita, and Lakshmana reach the banks of the holy river Ganga. The devoted boatman Guha reverently washes Rama's feet before ferrying them across the mighty river.",
+      "characters": [
+        "Rama",
+        "Sita",
+        "Lakshmana"
+      ]
+    },
+    {
+      "part": 18,
+      "title_te": "చిత్రకూటంలో నివాసం",
+      "title_en": "Dwelling in Chitrakoota",
+      "summary": "The trio settles peacefully in the serene forests of Chitrakoota, building a humble leaf cottage. The natural beauty of the mountains brings a sense of calm to their simple exile life.",
+      "characters": [
+        "Rama",
+        "Sita",
+        "Lakshmana"
+      ]
+    },
+    {
+      "part": 19,
+      "title_te": "దండకారణ్య ప్రవేశం",
+      "title_en": "Entering Dandakaranya",
+      "summary": "Venturing deeper into the perilous Dandakaranya forest, Rama and his companions meet various sages seeking protection from roaming demons. Rama promises to guard their hermitages.",
+      "characters": [
+        "Rama",
+        "Sita",
+        "Lakshmana"
+      ]
+    },
+    {
+      "part": 20,
+      "title_te": "శూర్పణఖ ప్రవేశం",
+      "title_en": "Arrival of Surpanakha",
+      "summary": "The demoness Surpanakha approaches Rama in the forest and tries to seduce him. When rejected, she turns her fury toward Sita, attempting to devour her.",
+      "characters": [
+        "Rama",
+        "Sita",
+        "Lakshmana",
+        "Surpanakha"
+      ]
+    },
+    {
+      "part": 21,
+      "title_te": "శూర్పణఖ ముక్కు కోత",
+      "title_en": "Mutilation of Surpanakha",
+      "summary": "To protect Sita, Lakshmana swiftly draws his sword and cuts off Surpanakha's nose and ears. Bleeding and humiliated, she flees into the depths of the forest to seek revenge.",
+      "characters": [
+        "Lakshmana",
+        "Surpanakha"
+      ]
+    },
+    {
+      "part": 22,
+      "title_te": "ఖర దూషణుల వధ",
+      "title_en": "Slaying of Khara and Dushana",
+      "summary": "Seeking vengeance, the demon Khara attacks Rama with an army of fourteen thousand rakshasas. Rama single-handedly destroys them all in a fierce forest battle.",
+      "characters": [
+        "Rama"
+      ]
+    },
+    {
+      "part": 23,
+      "title_te": "మారీచుని మాయా లేడి",
+      "title_en": "Maricha's Golden Deer",
+      "summary": "At Surpanakha's urging, Ravana sends the demon Maricha who transforms into a dazzling golden deer. Captivated by its beauty, Sita asks Rama to catch it for her.",
+      "characters": [
+        "Rama",
+        "Sita",
+        "Maricha"
+      ]
+    },
+    {
+      "part": 24,
+      "title_te": "సీతాపహరణం",
+      "title_en": "Abduction of Sita",
+      "summary": "While Rama is away, Ravana disguised as an ascetic approaches the cottage and tricks Sita. Revealing his true terrifying form, he forcefully abducts her into the sky.",
+      "characters": [
+        "Sita",
+        "Ravana"
+      ]
+    },
+    {
+      "part": 25,
+      "title_te": "జటాయు పోరాటం",
+      "title_en": "Jatayu's Valiant Fight",
+      "summary": "The noble eagle Jatayu intercepts Ravana's chariot in mid-air to rescue Sita. Despite fighting fiercely, the aging bird is fatally wounded by Ravana's sword.",
+      "characters": [
+        "Sita",
+        "Ravana",
+        "Jatayu"
+      ]
+    },
+    {
+      "part": 26,
+      "title_te": "జటాయు మోక్షం",
+      "title_en": "Liberation of Jatayu",
+      "summary": "Rama and Lakshmana find the fallen Jatayu, who uses his last breath to reveal Sita's abduction towards the south. Rama performs final rites, granting the brave bird ultimate liberation.",
+      "characters": [
+        "Rama",
+        "Lakshmana",
+        "Jatayu"
+      ]
+    },
+    {
+      "part": 27,
+      "title_te": "కబంధుని ఉద్ధరణ",
+      "title_en": "Redemption of Kabandha",
+      "summary": "The brothers encounter a bizarre headless demon named Kabandha in the forest. After Rama releases him from a curse, Kabandha advises them to seek out Sugriva at Rishyamukha mountain.",
+      "characters": [
+        "Rama",
+        "Lakshmana"
+      ]
+    },
+    {
+      "part": 28,
+      "title_te": "హనుమంతుని కలయిక",
+      "title_en": "Meeting Hanuman",
+      "summary": "Disguised as a scholarly ascetic, Hanuman meets Rama and Lakshmana on the banks of Pampa lake. Recognizing their divine aura, Hanuman reveals his true form and pledges eternal devotion.",
+      "characters": [
+        "Rama",
+        "Lakshmana",
+        "Hanuman"
+      ]
+    },
+    {
+      "part": 29,
+      "title_te": "సుగ్రీవునితో మైత్రి",
+      "title_en": "Alliance with Sugriva",
+      "summary": "Rama forms a pact of friendship with the exiled monkey king Sugriva, promising to kill Bali. In return, Sugriva vows to mobilize the monkey army to search for Sita.",
+      "characters": [
+        "Rama",
+        "Lakshmana",
+        "Hanuman"
+      ]
+    },
+    {
+      "part": 30,
+      "title_te": "వాలి వధ",
+      "title_en": "Slaying of Bali",
+      "summary": "During a fierce duel between Sugriva and Bali, Rama shoots an arrow from behind a tree, ending Bali's life. Bali realizes his flaws and accepts Rama's justice before passing away.",
+      "characters": [
+        "Rama",
+        "Lakshmana"
+      ]
+    },
+    {
+      "part": 31,
+      "title_te": "సీతాన్వేషణకు బృందాలు",
+      "title_en": "Search Parties for Sita",
+      "summary": "With the rainy season ending, Sugriva dispatches monkey search parties in all four directions. The southern contingent led by Angada and Hanuman holds the greatest hope.",
+      "characters": [
+        "Hanuman"
+      ]
+    },
+    {
+      "part": 32,
+      "title_te": "హనుమంతుని సముద్రలంఘనం",
+      "title_en": "Hanuman's Leap Across the Ocean",
+      "summary": "Standing atop Mahendra mountain, Hanuman grows to gigantic proportions and takes a heroic leap across the vast ocean to reach Lanka in search of Sita.",
+      "characters": [
+        "Hanuman"
+      ]
+    },
+    {
+      "part": 33,
+      "title_te": "అశోక వనంలో సీతాదేవి",
+      "title_en": "Sita in Ashoka Vana",
+      "summary": "Hanuman sneaks into Lanka's Ashoka Vana and finds Sita sitting under a tree, surrounded by rakshasinis, bravely resisting Ravana's threats and meditating on Rama's name.",
+      "characters": [
+        "Sita",
+        "Hanuman"
+      ]
+    },
+    {
+      "part": 34,
+      "title_te": "చూడామణి అందజేత",
+      "title_en": "Presenting the Crest Jewel",
+      "summary": "Hanuman drops Rama's ring into Sita's lap and reassures her of Rama's coming. In return, Sita hands over her royal crest jewel (Chudamani) as proof for Rama.",
+      "characters": [
+        "Sita",
+        "Hanuman"
+      ]
+    },
+    {
+      "part": 35,
+      "title_te": "లంకా దహనం",
+      "title_en": "Burning of Lanka",
+      "summary": "Captured by demons, Hanuman's tail is set on fire by Ravana's court. Freeing himself, the mighty monkey leaps across rooftops, setting the golden city of Lanka ablaze.",
+      "characters": [
+        "Hanuman"
+      ]
+    },
+    {
+      "part": 36,
+      "title_te": "వారధి నిర్మాణం",
+      "title_en": "Building the Bridge",
+      "summary": "Rama's army reaches the ocean shore. Under Nala and Nila's engineering, millions of monkeys and bears construct a floating bridge of stones inscribed with Rama's name across the sea.",
+      "characters": [
+        "Rama",
+        "Lakshmana",
+        "Hanuman"
+      ]
+    },
+    {
+      "part": 37,
+      "title_te": "యుద్ధ భూమికి రాక",
+      "title_en": "Arrival at the Battlefield",
+      "summary": "The monkey army crosses the ocean and camps on the shores of Lanka. Ravana prepares his formidable rakshasa legions for the ultimate war.",
+      "characters": [
+        "Rama",
+        "Lakshmana",
+        "Hanuman",
+        "Ravana"
+      ]
+    },
+    {
+      "part": 38,
+      "title_te": "లక్ష్మణ మూర్ఛ - సంజీవని",
+      "title_en": "Lakshmana's Collapse and Sanjeevani",
+      "summary": "During the fierce battle, Lakshmana falls unconscious after being struck by Indrajit's weapon. Hanuman flies to the Himalayas and brings the entire Sanjeevani mountain to save him.",
+      "characters": [
+        "Rama",
+        "Lakshmana",
+        "Hanuman"
+      ]
+    },
+    {
+      "part": 39,
+      "title_te": "రావణ వధ",
+      "title_en": "Slaying of Ravana",
+      "summary": "After a prolonged and devastating duel, Rama unleashes the ultimate celestial weapon, the Brahmashiraastra, piercing Ravana's chest and ending the tyrant's reign.",
+      "characters": [
+        "Rama",
+        "Ravana"
+      ]
+    },
+    {
+      "part": 40,
+      "title_te": "అయోధ్యకు శ్రీరామ పట్టాభిషేకం",
+      "title_en": "Coronation of Rama in Ayodhya",
+      "summary": "The fourteen-year exile ends successfully. Rama, Sita, and Lakshmana return to Ayodhya, where Rama is joyfully crowned king, ushering in the golden era of 'Rama Rajya'.",
+      "characters": [
+        "Rama",
+        "Sita",
+        "Lakshmana",
+        "Hanuman"
+      ]
+    }
+  ]
+}

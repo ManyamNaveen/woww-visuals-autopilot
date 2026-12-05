@@ -19,7 +19,7 @@ schedule:
 # One long (16:9) video per day built from the day's 5 concepts, with a custom thumbnail.
 # Uploaded AFTER the Shorts so a quota problem can never block the Shorts.
 long_video:
-  enabled: true
+  enabled: false           # long videos got 0-1 views each; Shorts get all the effort
   publish_time: "18:00"    # IST evening, before the 19:00/21:30 Shorts
   image_mode: "fresh"      # fresh = new 16:9 images (falls back to blurred Shorts images) | reuse = no new images
   image_width: 1280
@@ -34,9 +34,23 @@ production:
   resolution: "1080x1920"
   image_width: 720         # Cloudflare FLUX output, upscaled to 1080x1920
   image_height: 1280
-  scenes_per_short: 7      # more, faster cuts = better retention
-  target_duration_seconds: 18
-  max_duration_seconds: 40
+  scenes_per_short: 6      # one story = 6 clips of ~5 s (~30 s total)
+  target_duration_seconds: 30
+  max_duration_seconds: 50
+  # video  = each scene image is animated into a real AI video clip (free Hugging Face Spaces:
+  #          Wan 2.2, then LTX-Video). A scene whose clip fails falls back to a moving still.
+  # stills = old behaviour: zoom/pan over still images
+  visual_mode: "video"
+  clip_seconds: 5
+  min_video_clips: 0       # >0 = fail (and retry later) instead of uploading with too few real clips
+  cover_text: true         # thumbnail-style title on the first 1.7 s (no subtitles)
+  # Thumbnail / title-card text. Fonts are bundled in assets/fonts (free, OFL licence).
+  #   clean = white heavy text, soft shadow, dark fade, gold English tagline (default)
+  #   bold  = yellow text, black + red double stroke (use font "Timmana", scale 1.7)
+  thumbnail_style: "clean"
+  thumbnail_font: "Noto Sans Telugu Black"
+  thumbnail_font_scale: 1.25
+  cover_seconds: 0.9       # opening title card = the thumbnail (also saved as thumbnail.jpg)
   sound_effects: true      # whoosh on cuts, boom on the reveal
   captions: false
   caption_font_size: 78
@@ -68,36 +82,74 @@ youtube:
   add_shorts_tag_to_title: true
   notify_subscribers: true
   contains_synthetic_media: true   # AI-generated realistic visuals disclosure
+  description_footer_series: |   # used for epic / series parts instead (they are not fiction)
+    మన పురాణ గాథలను AI దృశ్యాలతో, భక్తి శ్రద్ధలతో చెప్పే ప్రయత్నం — ప్రతిరోజూ కొత్త భాగం!
+    Traditional stories retold with respect, with AI-generated visuals, by WOWW VISUALS. A new part every day.
   description_footer: |
-    AI తో రూపొందించిన ఊహాజనిత దృశ్యాలు — ప్రతిరోజూ కొత్త వీడియోలు!
-    Visuals created with AI image generation for WOWW VISUALS. New impossible visuals every day.
+    AI తో రూపొందించిన కల్పిత కథలు — ప్రతిరోజూ కొత్త కథలు!
+    Fictional stories with AI-generated visuals by WOWW VISUALS. New Telugu stories every day.
 
 content:
   # telugu_bilingual = Telugu narration + captions, "Telugu | English" titles
   # english          = everything in English
   language_mode: "telugu_bilingual"
-  required_hashtags: ["#shorts", "#telugu", "#telugushorts"]
-  niche: "surreal impossible visual experiences"
-  style: "cinematic, photorealistic, surprising, high contrast"
-  themes:
-    - "impossible architecture and gravity-defying cities"
-    - "colossal creatures in everyday places"
-    - "hidden micro worlds at insect scale"
-    - "cosmic events seen from Earth"
-    - "deep ocean mysteries"
-    - "weather and nature behaving impossibly"
-    - "ancient lost civilizations rediscovered"
-    - "liquid, glass and light physics illusions"
-    - "futuristic transport and machines"
-    - "dreamlike landscapes that shift scale"
-    - "everyday objects at monumental scale"
-    - "frozen and fire worlds colliding"
+  required_hashtags: ["#shorts", "#telugu", "#telugushorts", "#telugustories", "#telugukathalu"]
+  max_hashtags: 15         # YouTube ignores ALL hashtags on a video with more than 60; ~15 is the sweet spot
+  niche: "short cinematic Telugu stories with a twist (magical realism, mystery, emotion)"
+  style: "cinematic, photorealistic, warm Indian settings, dramatic light, emotional"
+  themes:                  # story types; one per Short, rotated (epics/legends = channel's best performer)
+    - "a Panchatantra or Telugu folk tale with its moral"
+    - "a legend of an ancient Indian king, warrior or sage"
+    - "village mystery with a logical twist ending"
+    - "kind-hearted person rewarded in an unexpected way"
+    - "clever child outsmarts a big problem"
+    - "friendship between a human and a giant or magical animal"
+    - "legend of a lost ancient kingdom and its hidden treasure"
+    - "sci-fi what-if set in a Telugu town of the future"
+    - "time-travel twist: someone meets their past or future self"
+    - "survival at sea, in a forest or a storm"
+    - "spooky-but-safe night mystery with a surprising reveal"
+    - "a mysterious object found in an old house changes a life"
+    - "an animal's loyalty story with an emotional ending"
+    - "a poor artisan's creation comes alive"
   avoid:
     - "generic motivational content"
     - "stock-footage compilations"
     - "repetitive near-identical scenes"
     - "copyrighted characters and music"
     - "misleading real-world claims"
+    - "disrespectful, comic or altered portrayals of gods and epic characters"
+    - "caste or communal themes"
+
+# Story series told in order (one part per Short). Episode outlines are written once into
+# data/series/<id>.json and progress is kept in data/series/progress.json.
+# When a series ends, the next one starts; after the last, it starts again from the first
+# (season 2). The standalone stories keep running alongside, so posting never stops.
+series:
+  enabled: true
+  per_day: 2               # of the daily Shorts, this many are series parts (evening/night slots)
+  order:
+    - id: ramayana
+      name_te: "రామాయణం"
+      name_en: "Ramayana"
+      source: "Valmiki Ramayana, as traditionally told in Telugu homes"
+      parts: 40
+      hashtags: ["#ramayanam", "#ramayana", "#sriram", "#jaisriram", "#ramayanamtelugu"]
+      tags: ["ramayanam", "ramayana", "ramayanam in telugu", "ramayana telugu", "sri rama", "seetha", "hanuman", "ravana", "రామాయణం", "శ్రీరాముడు", "సీతమ్మ", "హనుమంతుడు"]
+    - id: mahabharata
+      name_te: "మహాభారతం"
+      name_en: "Mahabharata"
+      source: "Vyasa Mahabharata, as traditionally told in Telugu (Kavitrayam)"
+      parts: 60
+      hashtags: ["#mahabharatam", "#mahabharata", "#krishna", "#arjuna", "#mahabharatamtelugu"]
+      tags: ["mahabharatam", "mahabharata", "mahabharatam in telugu", "krishna", "arjuna", "karna", "bheema", "draupadi", "మహాభారతం", "శ్రీకృష్ణుడు", "అర్జునుడు", "కర్ణుడు"]
+    - id: vikram_betal
+      name_te: "విక్రమార్క బేతాళ కథలు"
+      name_en: "Vikram Betaal"
+      source: "Baital Pachisi (Vikram and Betaal stories); each part = one riddle story, ending on Betaal's question"
+      parts: 25
+      hashtags: ["#vikramarka", "#betalakathalu", "#vikrambetal", "#chandamama"]
+      tags: ["vikramarka betala kathalu", "vikram betal", "betala kathalu", "chandamama kathalu", "విక్రమార్క", "బేతాళ కథలు"]
 
 paths:
   output_dir: "outputs"
