@@ -1,0 +1,588 @@
+{
+  "date": "2026-12-06",
+  "slots": [
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "The Weaver's Golden Thread",
+        "youtube_title": "బొమ్మ ప్రాణం పోసుకున్న వేళ! 🧵",
+        "description": "ఒక పేద నేత కార్మికుడు చేసిన చిన్న బొమ్మకు ప్రాణం వస్తుంది. అది చేసే వింత పని ఊహించని మలుపు తిప్పుతుంది. A poor artisan discovers his woven creation has come to life with a magical secret.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugustories",
+          "#telugukathalu",
+          "#telugucinema",
+          "#magicalrealism",
+          "#artisan",
+          "#fantasy",
+          "#story",
+          "#wowwvisuals"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "telugu shorts",
+          "magical realism telugu",
+          "weaver story",
+          "telugu magical stories",
+          "artisan tale",
+          "indian folk magic",
+          "emotional telugu stories",
+          "telugu moral stories",
+          "cinematic telugu shorts"
+        ],
+        "cover_top": "నేసిన బొమ్మ",
+        "cover_big": "ప్రాణం పోసుకుంది!",
+        "cover_tag": "THE LIVING THREAD",
+        "on_screen_hook": "ప్రాణం పోసుకుంది!",
+        "thumbnail_prompt": "Close-up of a poor middle-aged Indian weaver staring in absolute shock at a glowing fabric doll coming to life on his wooden loom, warm golden candlelight, dramatic shadows, simple dark top third for text, photorealistic cinematic 9:16",
+        "hook": "ఆ రాత్రి మగ్గం మీద నేసిన ఆ చిన్న బొమ్మ మెల్లగా కదిలింది...",
+        "story": "A poor weaver's cloth doll comes to life and weaves pure gold threads, but he realizes it is weaving from his own fading memories.",
+        "visual_style": "Warm Indian traditional lighting, deep amber and terracotta tones, soft candlelight, cinematic depth of field",
+        "main_character": "Lingaiah, a 50-year-old poor Indian weaver with tired kind eyes, stubble, wearing a simple worn-out white cotton shirt",
+        "main_subject": "Lingaiah, a 50-year-old poor Indian weaver with tired kind eyes, stubble, wearing a simple worn-out white cotton shirt",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Lingaiah, a 50-year-old poor Indian weaver with tired kind eyes, wearing a worn-out white cotton shirt, sits alone in his dimly lit mud-brick weaver's hut in rural Telangana, staring in absolute shock at the wooden loom.",
+            "motion_prompt": "Lingaiah's eyes widen in disbelief as his hands freeze over the wooden loom, the single clay oil lamp flickers, slow camera push-in.",
+            "framing": "medium close-up",
+            "camera_movement": "zoom_in",
+            "narration": "ఆ రాత్రి మగ్గం మీద నేసిన ఆ చిన్న బొమ్మ మెల్లగా కదిలింది..."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Lingaiah, a 50-year-old poor Indian weaver with tired kind eyes, wearing a worn-out white cotton shirt, watches in wonder as the small cloth doll uses his shuttle to weave glowing threads of pure gold.",
+            "motion_prompt": "The small cloth doll's tiny hands move rapidly across the threads, spinning bright golden light, dust motes float in the air, pan up.",
+            "framing": "close-up",
+            "camera_movement": "pan_up",
+            "narration": "ఎవ్వరూ లేని వేళ, ఆ బొమ్మ తనంతట తానుగా బంగారు దారాలు నేసింది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Lingaiah, a 50-year-old poor Indian weaver with tired kind eyes, wearing a worn-out white cotton shirt, holds the shimmering golden fabric in his trembling hands inside the dark room.",
+            "motion_prompt": "Lingaiah slowly lifts the radiant golden cloth toward his face, the metallic light reflecting in his tears, subtle zoom out.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_out",
+            "narration": "అతని పేదరికం తీరిపోతుందనిపించింది... కానీ ఆ వెనుక అసలు నిజం వేరే ఉంది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Lingaiah, a 50-year-old poor Indian weaver with tired kind eyes, wearing a worn-out white cotton shirt, touches his own head as shadows on the wall begin to fade away.",
+            "motion_prompt": "Lingaiah reaches for his temple with a confused expression, shadows behind him grow faint and transparent, slow camera pan left.",
+            "framing": "medium close-up",
+            "camera_movement": "pan_left",
+            "narration": "బంగారం తయారవుతుంటే... అతని మదిలోని మధురమైన జ్ఞాపకాలు మాత్రం కరిగిపోతున్నాయి."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Lingaiah, a 50-year-old poor Indian weaver with tired kind eyes, wearing a worn-out white cotton shirt, desperately grabs the glowing doll to stop it from weaving.",
+            "motion_prompt": "Lingaiah lunges forward with a determined yet heartbroken look to grab the doll, the golden threads snap in a flash of light, fast push-in.",
+            "framing": "close-up",
+            "camera_movement": "zoom_in",
+            "narration": "చివరికి ఐశ్వర్యం కావాలా, మనసులోని జ్ఞాపకాలు మిగలాలో తేల్చుకునే క్షణం వచ్చింది!"
+          },
+          {
+            "scene": 6,
+            "visual_description": "Lingaiah, a 50-year-old poor Indian weaver with tired kind eyes, wearing a worn-out white cotton shirt, sits smiling softly in total darkness holding a simple cotton cloth instead of gold.",
+            "motion_prompt": "Lingaiah looks down at his empty hands and smiles with peace, the oil lamp dims out completely, loop back to start.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "జ్ఞాపకాలను అమ్ముకుని కొనే సంపద విలువైనదేనా? మీరైతే ఏం చేసేవారు?"
+          }
+        ],
+        "final_reveal": "The golden fabric was being spun using his own cherished memories, forcing him to choose between wealth and his past.",
+        "theme": "a poor artisan's creation comes alive"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-06T07:30:00+05:30",
+      "label": "morning-1",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-06/01_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-06/01_short/short.mp4",
+      "duration": 33.18,
+      "video_id": "kfrSuxz8kuQ",
+      "url": "https://youtube.com/shorts/kfrSuxz8kuQ",
+      "publish_at": "2026-12-06T07:30:00+05:30",
+      "uploaded_at": "2026-12-06T01:23:46.035631+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "The Glass Sky of Amaravati",
+        "youtube_title": "భవిష్యత్తు నగరంలో వింత అద్దం! 🏙️",
+        "description": "భవిష్యత్తులోని ఒక తెలుగు నగరంలో ఆకాశమే ఒక భారీ అద్దంగా మారుతుంది. A sci-fi what-if story set in a futuristic Telugu town where the sky turns into a reflective glass screen. sci-fi what-if set in a Telugu town of the future",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugustories",
+          "#telugukathalu",
+          "#scifi",
+          "#amaravati",
+          "#future",
+          "#magicalrealism",
+          "#mysterious",
+          "#wowwvisuals"
+        ],
+        "tags": [
+          "telugu sci-fi stories",
+          "telugu stories",
+          "telugu kathalu",
+          "telugu shorts",
+          "future city telugu",
+          "sci-fi in telugu",
+          "amaravati future",
+          "telugu futuristic tales",
+          "virtual sky telugu",
+          "cinematic shorts telugu"
+        ],
+        "cover_top": "రేపటి ఆకాశం",
+        "cover_big": "అద్దంలా మారింది!",
+        "cover_tag": "THE GLASS SKY",
+        "on_screen_hook": "అద్దంలా మారింది!",
+        "thumbnail_prompt": "Close-up of a young futuristic Indian engineer in sleek silver attire looking up in awe at a glowing digital glass sky mirroring an ancient past, neon cyan lighting, futuristic city backdrop, simple dark top third for text, photorealistic cinematic 9:16",
+        "hook": "రేపటి అమరావతి నగరంలో, ఒక రోజు ఆకాశం నీలంగా కాకుండా అద్దంలా మెరిసింది...",
+        "story": "A futuristic engineer in Amaravati discovers that the sky's glass screen is actually projecting yesterday's forgotten realities.",
+        "visual_style": "Neon cyan and holographic gold lighting, sleek futuristic architecture, clean cinematic look",
+        "main_character": "Kiran, a 28-year-old futuristic Telugu engineer with short black hair, glowing cybernetic visor on his forehead, wearing a sleek grey tech-jacket",
+        "main_subject": "Kiran, a 28-year-old futuristic Telugu engineer with short black hair, glowing cybernetic visor on his forehead, wearing a sleek grey tech-jacket",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Kiran, a 28-year-old futuristic Telugu engineer with short black hair and a glowing cybernetic visor, wearing a sleek grey tech-jacket, stands on a high-rise balcony looking up at the futuristic skyline of Amaravati.",
+            "motion_prompt": "Kiran tilts his head upward with a shocked expression, the towering glass structures reflect a strange glowing canopy above, slow camera pan up.",
+            "framing": "medium shot",
+            "camera_movement": "pan_up",
+            "narration": "రేపటి అమరావతి నగరంలో, ఒక రోజు ఆకాశం నీలంగా కాకుండా అద్దంలా మెరిసింది..."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Kiran, a 28-year-old futuristic Telugu engineer with short black hair and a glowing cybernetic visor, wearing a sleek grey tech-jacket, watches as the overhead glass sky projects moving images of an ancient river instead of clouds.",
+            "motion_prompt": "Kiran raises his hand to shield his eyes as holographic ripples of ancient water flow across the glass ceiling, slow zoom in.",
+            "framing": "close-up",
+            "camera_movement": "zoom_in",
+            "narration": "మేఘాలకు బదులుగా వందల ఏళ్ల క్రితం నాటి కృష్ణానది ప్రవాహం అక్కడ కనిపిస్తోంది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Kiran, a 28-year-old futuristic Telugu engineer with short black hair and a glowing cybernetic visor, wearing a sleek grey tech-jacket, types furiously on a floating holographic keyboard.",
+            "motion_prompt": "Kiran's fingers swipe across glowing blue data panels, numbers and error codes flash rapidly across his visor, quick pan right.",
+            "framing": "medium close-up",
+            "camera_movement": "pan_right",
+            "narration": "సిస్టమ్ అంతా చెక్ చేసినా ఎలాంటి లోపం లేదు... ఇది సాంకేతికత కాదా?"
+          },
+          {
+            "scene": 4,
+            "visual_description": "Kiran, a 28-year-old futuristic Telugu engineer with short black hair and a glowing cybernetic visor, wearing a sleek grey tech-jacket, sees his own reflection in the sky glass showing a different person.",
+            "motion_prompt": "Kiran steps closer to the edge, his reflection in the glass sky moves independently and looks back with a sad smile, slow push-in.",
+            "framing": "close-up",
+            "camera_movement": "zoom_in",
+            "narration": "అద్దంలో కనిపిస్తున్నది భవిష్యత్తు కాదు... గతంలో మనం మరచిపోయిన నిజం."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Kiran, a 28-year-old futuristic Telugu engineer with short black hair and a glowing cybernetic visor, wearing a sleek grey tech-jacket, reaches his hand toward the reflective sky above.",
+            "motion_prompt": "Kiran stretches his arm upward as his fingertips touch the shimmering glass barrier, sending ripples of golden light across the horizon, fast zoom out.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "నగరాన్ని రక్షించడానికి అతను ఆ అద్దం వెనుక ఉన్న రహస్యాన్ని ఛేదించాలి!"
+          },
+          {
+            "scene": 6,
+            "visual_description": "Kiran, a 28-year-old futuristic Telugu engineer with short black hair and a glowing cybernetic visor, wearing a sleek grey tech-jacket, stands silhouetted against the vast glowing sky as cities merge.",
+            "motion_prompt": "Kiran lowers his hand calmly as the sky transforms back to normal, the city lights pulse softly, loop back to start.",
+            "framing": "wide establishing shot",
+            "camera_movement": "zoom_out",
+            "narration": "మనం సృష్టించిన భవిష్యత్తు మనలను చూసి నవ్వుతుంటే? మీరైతే ఏం చేసేవారు?"
+          }
+        ],
+        "final_reveal": "The glass sky was not a glitch, but a mirror reflecting the ancient city that once stood beneath their feet before it was forgotten.",
+        "theme": "sci-fi what-if set in a Telugu town of the future"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-06T09:30:00+05:30",
+      "label": "morning-2",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-06/02_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-06/02_short/short.mp4",
+      "duration": 33.32,
+      "video_id": "qqyVhFZ3qp8",
+      "url": "https://youtube.com/shorts/qqyVhFZ3qp8",
+      "publish_at": "2026-12-06T09:30:00+05:30",
+      "uploaded_at": "2026-12-06T01:26:04.130961+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "The Whispering Well of Sompalle",
+        "youtube_title": "ఆ బావిలో ఎవరో పిలుస్తున్నారు! 🕳️",
+        "description": "ఒక పల్లెటూర్లోని పాత బావి నుంచి అర్ధరాత్రి వింత శబ్దాలు వస్తాయి. దాని వెనుక ఉన్న తార్కిక నిజం అందరినీ ఆశ్చర్యపరుస్తుంది. A village mystery in rural Andhra Pradesh with a clever logical twist ending.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugustories",
+          "#telugukathalu",
+          "#villagemystery",
+          "#suspense",
+          "#village",
+          "#logicaltwist",
+          "#mystery",
+          "#wowwvisuals"
+        ],
+        "tags": [
+          "telugu village mysteries",
+          "telugu stories",
+          "telugu kathalu",
+          "telugu shorts",
+          "suspense stories telugu",
+          "village secrets telugu",
+          "logical twist stories",
+          "telugu thriller shorts",
+          "gramina kathalu",
+          "mystery telugu"
+        ],
+        "cover_top": "ఆ పాత బావిలో",
+        "cover_big": "ఎవరున్నారు?!",
+        "cover_tag": "THE WHISPERING WELL",
+        "on_screen_hook": "ఎవరున్నారు?!",
+        "thumbnail_prompt": "Close-up of a village elder holding a glowing lantern over a dark ancient stone well with mist rising, tense expression, eerie green moonlight, simple dark top third for text, photorealistic cinematic 9:16",
+        "hook": "ఆ రాత్రి సోంపల్లి బావిలోంచి ఎవరో సహాయం కోసం పిలిచారు...",
+        "story": "Villagers investigate a haunted well calling out at night, only to discover the sound is caused by an acoustic echo from an underground railway tunnel miles away.",
+        "visual_style": "Muted earthy tones, eerie green moonlight, rustic village atmosphere, dramatic shadows",
+        "main_character": "Ramayya, a 60-year-old village headman with a grey handlebar mustache, deep wrinkles, wearing a traditional white panche and cotton shirt",
+        "main_subject": "Ramayya, a 60-year-old village headman with a grey handlebar mustache, deep wrinkles, wearing a traditional white panche and cotton shirt",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Ramayya, a 60-year-old village headman with a grey handlebar mustache and deep wrinkles, wearing a traditional white panche and cotton shirt, holds a flickering lantern over the dark stone rim of an ancient abandoned well in Sompalle village.",
+            "motion_prompt": "Ramayya leans forward slowly, holding the lantern closer to the dark abyss, mist swirls up from the well, slow camera push-in.",
+            "framing": "medium close-up",
+            "camera_movement": "zoom_in",
+            "narration": "ఆ రాత్రి సోంపల్లి బావిలోంచి ఎవరో సహాయం కోసం పిలిచారు..."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Ramayya, a 60-year-old village headman with a grey handlebar mustache and deep wrinkles, wearing a traditional white panche and cotton shirt, listens intently with his hand cupped to his ear as faint human voices echo from deep below.",
+            "motion_prompt": "Ramayya's expression turns from curiosity to deep tension, the lantern light flickers wildly in the night breeze, slow pan right.",
+            "framing": "close-up",
+            "camera_movement": "pan_right",
+            "narration": "ఎవరు లేని ఆ బావి లోపలి నుంచి ప్రతిరోజూ సరిగ్గా అర్ధరాత్రి ఆ గొంతు వినిపిస్తుంది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Ramayya, a 60-year-old village headman with a grey handlebar mustache and deep wrinkles, wearing a traditional white panche and cotton shirt, stands surrounded by fearful villagers holding torches.",
+            "motion_prompt": "Villagers whisper nervously among themselves while looking down at the stone well, torches cast dancing shadows on their faces, pan left.",
+            "framing": "medium shot",
+            "camera_movement": "pan_left",
+            "narration": "గ్రామం అంతా ఏదో దెయ్యం ఉందని భయంతో వణికిపోయింది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Ramayya, a 60-year-old village headman with a grey handlebar mustache and deep wrinkles, wearing a traditional white panche and cotton shirt, drops a stone into the dry well and measures the time it takes to hit the bottom.",
+            "motion_prompt": "Ramayya drops a small pebble, counts silently on his fingers, then touches the stone wall with a thoughtful look, slow zoom in.",
+            "framing": "medium close-up",
+            "camera_movement": "zoom_in",
+            "narration": "కానీ రామయ్య భయపడలేదు... ఒక ప్రణాళికతో ఆ లోతును పరిశీలించాడు."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Ramayya, a 60-year-old village headman with a grey handlebar mustache and deep wrinkles, wearing a traditional white panche and cotton shirt, points a wooden stick toward a distant hill beyond the village boundary.",
+            "motion_prompt": "Ramayya points firmly toward the horizon where steel railway tracks gleam under moonlight, determination in his eyes, fast push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "అది దెయ్యం అరుపు కాదు... మైళ్ల దూరంలో వెళ్లే రైలు శబ్దం!"
+          },
+          {
+            "scene": 6,
+            "visual_description": "Ramayya, a 60-year-old village headman with a grey handlebar mustache and deep wrinkles, wearing a traditional white panche and cotton shirt, smiles knowingly as a distant train horn echoes through the stone tunnel.",
+            "motion_prompt": "Ramayya crosses his arms with a wise smile as the echo fades into silence, the lantern glows warmly, loop back to start.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "భూగర్భ సొరంగం ద్వారా ఆ శబ్దం బావిలోకి చేరింది. భయమే నిజం అనుకుంటే ఎలా? మీరైతే ఏం చేసేవారు?"
+          }
+        ],
+        "final_reveal": "The ghostly voice was merely the acoustic echo traveling through an underground rock fissure from a distant railway line.",
+        "theme": "village mystery with a logical twist ending"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-06T13:00:00+05:30",
+      "label": "afternoon",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-06/03_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-06/03_short/short.mp4",
+      "duration": 33.03,
+      "video_id": "kpXSejOvMd0",
+      "url": "https://youtube.com/shorts/kpXSejOvMd0",
+      "publish_at": "2026-12-06T13:00:00+05:30",
+      "uploaded_at": "2026-12-06T01:28:21.022514+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Sage Valmiki's Grief",
+        "youtube_title": "రామాయణం Part 1 | ఆ రామాయణానికి మొదటి శ్లోకం ఎలా పుట్టింది?",
+        "description": "ఆదికావ్యం రామాయణానికి మూలమైన ఆ మొదటి శ్లోకం ఎలా ఉద్భవించిందో చూడండి. ఒక కంటతడి పెట్టించే మహర్షి వేదన ఇది. Watch how the very first verse of Ramayana was born from pure sorrow.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#ramayanam",
+          "#ramayana",
+          "#sriram",
+          "#jaisriram",
+          "#ramayanamtelugu",
+          "#telugustories",
+          "#telugukathalu",
+          "#valmiki",
+          "#epic",
+          "#mythology",
+          "#historical",
+          "#emotional"
+        ],
+        "tags": [
+          "ramayana",
+          "ramayana telugu",
+          "sri rama",
+          "seetha",
+          "hanuman",
+          "ravana",
+          "రామాయణం",
+          "శ్రీరాముడు",
+          "సీతమ్మ",
+          "హనుమంతుడు",
+          "telugu stories",
+          "telugu kathalu",
+          "ramayanam",
+          "valmiki maharshi",
+          "ramayana part 1",
+          "telugu mythologies",
+          "adi kavya",
+          "first sloka",
+          "itihasa",
+          "telugu shorts",
+          "maharshi valmiki",
+          "ramayanam in telugu",
+          "indian epics",
+          "sage valmiki story",
+          "spiritual stories",
+          "emotional telugu stories"
+        ],
+        "cover_top": "ఆదికావ్యానికి",
+        "cover_big": "కన్నీటి మూలం!",
+        "cover_tag": "RAMAYANA • PART 1",
+        "on_screen_hook": "కన్నీటి మూలం!",
+        "thumbnail_prompt": "Close-up of a venerable elderly sage with a flowing white beard showing deep grief and sorrow, soft golden sunlight filtering through a dense ancient forest, simple dark tree canopy in the top third for text, vertical 9:16 photorealistic cinematic frame.",
+        "hook": "ఆదికావ్యం రామాయణానికి తొలి శ్లోకం ఒక మహర్షి కన్నీటి నుంచి పుట్టిందని మీకు తెలుసా?",
+        "story": "Sage Valmiki witnesses a hunter kill one of a mating pair of birds, sparking profound grief that spontaneously transforms into the very first Shloka of Sanskrit poetry.",
+        "visual_style": "Cinematic, photorealistic, warm golden hour forest lighting, dramatic lens flare, deep emotional tones, vertical 9:16 aspect ratio.",
+        "main_character": "Venerable elderly sage with a serene and poetic face, wheatish skin, long white hair and flowing white beard, wearing simple white cotton robes and a rudraksha mala, seated with palm-leaf manuscripts.",
+        "main_subject": "Venerable elderly sage with a serene and poetic face, wheatish skin, long white hair and flowing white beard, wearing simple white cotton robes and a rudraksha mala, seated with palm-leaf manuscripts.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Venerable elderly sage with a serene and poetic face, wheatish skin, long white hair and flowing white beard, wearing simple white cotton robes and a rudraksha mala, seated with palm-leaf manuscripts, meditating near a serene forest stream under golden morning light.",
+            "motion_prompt": "Leaves gently rustle in the breeze, the sage slowly opens his eyes, soft cinematic push-in.",
+            "framing": "Medium close-up shot",
+            "camera_movement": "zoom_in",
+            "narration": "తమసా నది ఒడ్డున ప్రశాంతంగా కూర్చున్న వాల్మీకి మహర్షి మనసులో ఒక్కసారిగా అలజడి రేగింది..."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Venerable elderly sage with a serene and poetic face, wheatish skin, long white hair and flowing white beard, wearing simple white cotton robes and a rudraksha mala, seated with palm-leaf manuscripts, looking up in shock as a pair of beautiful birds sing happily on a branch.",
+            "motion_prompt": "The colorful birds flutter their wings happily on the tree branch, soft camera pan-up.",
+            "framing": "Wide angle shot",
+            "camera_movement": "pan_up",
+            "narration": "చెట్టు కొమ్మ మీద హాయిగా విహరిస్తున్న రెండు క్రంచ పక్షుల జంటను ఆయన ఆప్యాయంగా చూస్తున్నారు."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Venerable elderly sage with a serene and poetic face, wheatish skin, long white hair and flowing white beard, wearing simple white cotton robes and a rudraksha mala, seated with palm-leaf manuscripts, reacting with horror as an arrow strikes suddenly.",
+            "motion_prompt": "An invisible arrow strikes the frame, feathers scatter in slow motion, rapid zoom-in on the sage's shocked face.",
+            "framing": "Extreme close-up",
+            "camera_movement": "zoom_in",
+            "narration": "క్షణంలో ఒక క్రూరమైన బాణం ఆ జంటలో మగ పక్షిని నేలకూల్చింది..."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Venerable elderly sage with a serene and poetic face, wheatish skin, long white hair and flowing white beard, wearing simple white cotton robes and a rudraksha mala, seated with palm-leaf manuscripts, watching the surviving bird mourn its mate with deep anguish.",
+            "motion_prompt": "The surviving bird circles the fallen mate with pitiful cries, dust particles float in the shafts of light, slow pan-left.",
+            "framing": "Medium shot",
+            "camera_movement": "pan_left",
+            "narration": "జీవిత భాగస్వామిని కోల్పోయి ఆ ఆడ పక్షి చేసే రోదన మహర్షి హృదయాన్ని ముక్కలు చేసింది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Venerable elderly sage with a serene and poetic face, wheatish skin, long white hair and flowing white beard, wearing simple white cotton robes and a rudraksha mala, seated with palm-leaf manuscripts, closing his eyes with tears rolling down his cheeks as divine light surrounds him.",
+            "motion_prompt": "Warm golden light intensifies around the sage, a single tear glistens on his cheek, slow camera zoom-out.",
+            "framing": "Close-up portrait",
+            "camera_movement": "zoom_out",
+            "narration": "ఆ అంతులేని దుఃఖం నుంచే ఆయన పెదవుల నుండి ఒక శ్లోకం అప్రయత్నంగా బయటకు వచ్చింది."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Venerable elderly sage with a serene and poetic face, wheatish skin, long white hair and flowing white beard, wearing simple white cotton robes and a rudraksha mala, seated with palm-leaf manuscripts, writing the first letters on a palm leaf with a stylus as divine glow illuminates the script.",
+            "motion_prompt": "The stylus writes glowing Sanskrit letters on the leaf, divine breeze rustles the trees, dramatic slow push-in.",
+            "framing": "Medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "అదే మానవజాతి చరిత్రలో మొదటి కావ్యానికి అంకురార్పణ అయింది! తర్వాత ఏం జరిగిందో Part 2 లో... Follow అవ్వండి!"
+          }
+        ],
+        "final_reveal": "The immense grief of a sage at a bird's death births the very first Shloka of Sanskrit poetry, launching the Ramayana.",
+        "series": {
+          "id": "ramayana",
+          "name_te": "రామాయణం",
+          "name_en": "Ramayana",
+          "part": 1,
+          "total": 40,
+          "season": 1,
+          "next_title": "పుత్రకామేష్టి యాగం"
+        },
+        "theme": "series:ramayana"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-06T19:00:00+05:30",
+      "label": "evening",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-06/04_part_1",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-06/04_part_1/short.mp4",
+      "duration": 37.78,
+      "video_id": "YFa_OrMa2dk",
+      "url": "https://youtube.com/shorts/YFa_OrMa2dk",
+      "publish_at": "2026-12-06T19:00:00+05:30",
+      "uploaded_at": "2026-12-06T01:30:42.302205+05:30"
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Putrakameshti Yagna",
+        "youtube_title": "రామాయణం Part 2 | అయోధ్య రాజుకు దేవుడిచ్చిన వరం! 👑",
+        "description": "అయోధ్య రాజు దశరథుడు సంతానం కోసం నిర్వహించిన మహా యజ్ఞం. అగ్నిదేవుడు స్వయంగా ప్రత్యక్షమై పాయసం అందించిన దివ్య క్షణం. Watch how divine blessings change the destiny of Ayodhya.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#ramayanam",
+          "#ramayana",
+          "#sriram",
+          "#jaisriram",
+          "#ramayanamtelugu",
+          "#telugustories",
+          "#telugukathalu",
+          "#mythology",
+          "#lordrama",
+          "#ancientindia",
+          "#spiritual",
+          "#epic"
+        ],
+        "tags": [
+          "ramayanam",
+          "ramayana",
+          "ramayanam in telugu",
+          "sri rama",
+          "seetha",
+          "hanuman",
+          "ravana",
+          "రామాయణం",
+          "శ్రీరాముడు",
+          "సీతమ్మ",
+          "హనుమంతుడు",
+          "telugu stories",
+          "telugu kathalu",
+          "ramayana telugu",
+          "putrakameshti yagna",
+          "dasharatha story",
+          "lord rama birth",
+          "ayodhya history",
+          "mythology telugu shorts",
+          "telugu devotional",
+          "hindu epics",
+          "valmiki ramayanam",
+          "telugu youtube shorts",
+          "rishyashringa",
+          "epic tales telugu"
+        ],
+        "cover_top": "అగ్నిగుండం నుండి",
+        "cover_big": "వచ్చిన దేవుడు!",
+        "cover_tag": "RAMAYANA • PART 2",
+        "on_screen_hook": "వచ్చిన దేవుడు!",
+        "thumbnail_prompt": "Close-up of Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces, staring in awe at towering divine flames; simple dark smoky top third for text; cinematic warm lighting, vertical 9:16.",
+        "hook": "సంతానం లేని బెంగతో అయోధ్య రాజు దశరథుడి మనస్సు రోజూ అగ్నిలా మండుతోంది...",
+        "story": "King Dasharatha performs the grand Putrakameshti Yagna under Sage Rishyashringa, and the fire god emerges from the flames to bless him with sacred payasam.",
+        "visual_style": "Cinematic photorealism, warm golden hour lighting, dramatic fire glow, deep shadows, rich textures of silk and gold, epic ancient Indian palace atmosphere.",
+        "main_character": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces.",
+        "main_subject": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces stands alone on a massive palace balcony, looking down with deep sorrow at the quiet city of Ayodhya under a twilight sky, warm lantern light casting long dramatic shadows.",
+            "motion_prompt": "The king slowly grips the stone railing, his face showing quiet grief, camera pans slowly across the majestic palace terrace, wind gently rustling his silk robes.",
+            "framing": "medium wide shot",
+            "camera_movement": "pan_left",
+            "narration": "సంతానం లేని బెంగతో అయోధ్య రాజు దశరథుడి మనస్సు రోజూ అగ్నిలా మండుతోంది..."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces sits in deep meditation beside a massive sacred altar, surrounded by Vedic sages chanting mantras in a grand open courtyard filled with holy smoke.",
+            "motion_prompt": "Sacred fire flickers intensely on the altar, holy smoke billows upward, slow camera push-in towards the king's focused, hopeful eyes.",
+            "framing": "medium close-up",
+            "camera_movement": "zoom_in",
+            "narration": "ఋష్యశృంగ మహర్షి మార్గదర్శనంలో, రాజ్యంలో అత్యంత పవిత్రమైన పుత్రకామేష్టి యజ్ఞం అంగరంగ వైభవంగా మొదలైంది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces pours sacred ghee into roaring holy flames, with hundreds of glowing oil lamps lighting up the grand stone pavilion at night.",
+            "motion_prompt": "The golden ghee hits the fire, sending bright sparks flying into the air, camera slowly tilts up tracking the rising embers against the dark night sky.",
+            "framing": "low angle shot",
+            "camera_movement": "pan_up",
+            "narration": "రోజులు గడుస్తున్న కొద్దీ యజ్ఞగుండం నుండి వచ్చే వేడి కాంతులు ఆకాశాన్ని తాకుతున్నాయి."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces kneels in utter reverence as the sacred fire suddenly parts with a blinding divine flash and deep rumbling thunder in a mystical glow.",
+            "motion_prompt": "Intense divine golden light pulses from within the firepit, shadows dance rapidly on the stone pillars, slow camera zoom-in on the awe-struck king.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "అకస్మాత్తుగా యజ్ఞగుండం మధ్యలో నుంచి ఒక దివ్యమైన అద్భుత శక్తి ఉద్భవించింది..."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces stretches out trembling hands with pure devotion to receive a golden vessel containing sacred divine sweet from the glowing flames.",
+            "motion_prompt": "The king's hands gently steady as he accepts the vessel, warm divine light washes over his face, slow camera push-in highlighting his tear-filled eyes of gratitude.",
+            "framing": "close-up",
+            "camera_movement": "zoom_in",
+            "narration": "సాక్షాత్తు అగ్నిదేవుడే ప్రత్యక్షమై, రాజవంశాన్ని నిలబెట్టే దివ్య పాయస పాత్రను మహారాజుకు అందించాడు!"
+          },
+          {
+            "scene": 6,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces holds the glowing golden vessel to his forehead with supreme reverence, smiling through tears inside a brilliant halo of divine light.",
+            "motion_prompt": "The golden vessel glows softly, the king closes his eyes in profound relief, slow camera zoom-out as golden divine particles fill the entire frame.",
+            "framing": "medium close-up",
+            "camera_movement": "zoom_out",
+            "narration": "ఈ దివ్య ప్రసాదంతో అయోధ్య చరిత్ర ఎలా మారబోతోంది? తర్వాత ఏం జరిగిందో Part 3 లో... Follow అవ్వండి!"
+          }
+        ],
+        "final_reveal": "The divine payasam from the sacred fire promises the birth of the legendary princes who will change the world.",
+        "series": {
+          "id": "ramayana",
+          "name_te": "రామాయణం",
+          "name_en": "Ramayana",
+          "part": 2,
+          "total": 40,
+          "season": 1,
+          "next_title": "శ్రీరామ జననం"
+        },
+        "theme": "series:ramayana"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-06T21:30:00+05:30",
+      "label": "night",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-06/05_part_2",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-06/05_part_2/short.mp4",
+      "duration": 39.49,
+      "video_id": "atsF4ALjOrw",
+      "url": "https://youtube.com/shorts/atsF4ALjOrw",
+      "publish_at": "2026-12-06T21:30:00+05:30",
+      "uploaded_at": "2026-12-06T01:33:12.519219+05:30"
+    }
+  ]
+}
