@@ -296,7 +296,8 @@ def daily(
                 folder = day_dir(target) / f"{index:02d}_{slugify(title)}"
                 entry["folder"] = str(folder)
                 result = produce_short(entry["concept"], folder, seed=random.randint(0, 10**9))
-                entry.update(status="rendered", video_path=result["video_path"], duration=result.get("duration"))
+                entry.update(status="rendered", video_path=result["video_path"], duration=result.get("duration"),
+                             thumbnail_path=result.get("thumbnail_path"))
                 entry.pop("error", None)
             except Exception as error:
                 entry["attempts"] = entry.get("attempts", 0) + 1
@@ -355,6 +356,25 @@ def daily(
             entry["error"] = str(error)
             print(f"[red]Upload failed: {error}[/red]")
         save_state(target, state)
+
+    # 3b. Custom thumbnails for the Shorts (YouTube accepts them once processing has finished)
+    if not no_upload and settings()["production"].get("set_short_thumbnails", True):
+        from woww_autopilot.youtube.uploader import set_thumbnail, wait_until_processed
+        for entry in state["slots"]:
+            thumb = entry.get("thumbnail_path")
+            if entry.get("status") != "uploaded" or entry.get("thumbnail_set") or not thumb or not Path(thumb).exists():
+                continue
+            try:
+                print(f"Setting thumbnail for {entry.get('url')} ...")
+                if not wait_until_processed(entry["video_id"], timeout=900):
+                    print("[yellow]  Still processing; thumbnail skipped.[/yellow]")
+                    continue
+                set_thumbnail(entry["video_id"], Path(thumb))
+                entry["thumbnail_set"] = True
+                print("[green]  ✔ Thumbnail set[/green]")
+            except Exception as error:
+                print(f"[yellow]  Thumbnail not set: {error}[/yellow]")
+            save_state(target, state)
 
     # 4. Daily long video (after the Shorts, so it can never block them)
     if cfg.get("long_video", {}).get("enabled", False):

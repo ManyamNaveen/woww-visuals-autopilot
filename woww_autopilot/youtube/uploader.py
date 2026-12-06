@@ -111,6 +111,23 @@ def video_status(video_id: str) -> dict:
     return {"title": item["snippet"]["title"], **item["status"]}
 
 
+def wait_until_processed(video_id: str, timeout: int = 900, poll: int = 20) -> bool:
+    """YouTube applies a Short's custom thumbnail only after processing has finished."""
+    service = youtube_service()
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        items = service.videos().list(part="processingDetails,status", id=video_id).execute().get("items") or []
+        if items:
+            details = items[0].get("processingDetails", {})
+            status = details.get("processingStatus")
+            if status == "succeeded" or items[0].get("status", {}).get("uploadStatus") == "processed":
+                return True
+            if status in ("failed", "terminated"):
+                return False
+        time.sleep(poll)
+    return False
+
+
 def set_thumbnail(video_id: str, image_path: Path, max_retries: int = 3) -> None:
     """Upload a custom thumbnail (channel must be phone-verified). Costs 50 quota units."""
     service = youtube_service()

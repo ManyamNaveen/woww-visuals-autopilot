@@ -13,6 +13,7 @@ from woww_autopilot.ai.cloudflare_image_client import get_cloudflare_image_clien
 from woww_autopilot.config import settings
 from woww_autopilot.ffmpeg_tools import probe_duration, run_ffmpeg, subtitles_filter
 from woww_autopilot.media.captions import build_captions, build_cover
+from woww_autopilot.media.text_render import render_cover_png
 from woww_autopilot.media.music import build_music, build_sfx
 from woww_autopilot.media.renderer import (
     LONG_SPEC, SHORT_SPEC, Scene, compose_blurfill, render_video, scene_starts, total_duration,
@@ -307,12 +308,12 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
             hook_text=concept.get("on_screen_hook", ""), hook_duration=1.8,
             font=caption_font(), size=int(production.get("caption_font_size", 86)), layout="short",
         )
-    elif cover_on:
+    overlay = None
+    if cover_on and not captions:
         # No subtitles: only the thumbnail-style title on the opening title card (the Short's cover).
-        captions = build_cover(
-            video_dir / "cover.ass", concept.get("cover_top", ""), concept.get("cover_big", ""),
-            tag_text=concept.get("cover_tag", ""),
-            **cover_font(), duration=card_seconds + spec.transition * 0.5 if card_seconds else 1.7,
+        overlay = render_cover_png(
+            video_dir / "cover.png", concept.get("cover_top", ""), concept.get("cover_big", ""),
+            concept.get("cover_tag", ""), font=cover_font()["font"], font_scale=cover_font()["font_scale"],
         )
 
     # 5. Render
@@ -320,6 +321,7 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
     render_video(
         scenes, music, captions, work_dir, final_path, spec, sfx,
         music_volume=float(cfg.get("music", {}).get("volume", 0.2)), seed=rng.randint(0, 10**9),
+        overlay=overlay, overlay_until=(card_seconds + spec.transition * 0.5) if card_seconds else 1.7,
     )
     shutil.rmtree(work_dir, ignore_errors=True)
 
@@ -369,37 +371,32 @@ def _ts_label(seconds: float) -> str:
         else f"{seconds // 60}:{seconds % 60:02d}"
 
 
+def _compose_thumbnail(hero: Path, overlay: Path, output: Path, width: int, height: int) -> Path:
+    vf = (
+        f"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,crop={width}:{height},"
+        "eq=contrast=1.14:saturation=1.38:brightness=0.02,unsharp=5:5:0.9,vignette=PI/6[bg];[bg][1:v]overlay=0:0"
+    )
+    run_ffmpeg(["-i", str(hero.resolve()), "-i", str(overlay.resolve()), "-filter_complex", vf,
+                "-frames:v", "1", "-q:v", "2", str(output.resolve())])
+    return output
+
+
 def build_thumbnail(hero: Path, text: str, output: Path) -> Path:
-    """1280x720 JPEG in the bold Telugu-thumbnail style: a white line above one huge yellow phrase,
-    thick black outline, red drop shadow, on a punchy, high-contrast image."""
+    """1280x720 long-video thumbnail: white line + big yellow line (the last 1-2 words)."""
     words = (text or "").split()
     top, big = (" ".join(words[:-2]), " ".join(words[-2:])) if len(words) > 2 else ("", " ".join(words))
-    ass = build_cover(output.parent / "thumbnail.ass", top, big, layout="long", still=True, **cover_font())
-    vf = (
-        "scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720,"
-        "eq=contrast=1.16:saturation=1.45:brightness=0.02,unsharp=5:5:1.0,vignette=PI/5,"
-        "drawbox=x=0:y=0:w=iw:h=ih*0.42:color=black@0.25:t=fill"
-    )
-    if text:
-        vf += "," + subtitles_filter(ass.name, output.parent)
-    run_ffmpeg(["-i", str(hero.resolve()), "-vf", vf, "-frames:v", "1", "-q:v", "2", str(output.resolve())],
-               cwd=output.parent)
-    return output
+    font = cover_font()
+    overlay = render_cover_png(output.with_name("thumbnail_text.png"), top, big, font=font["font"],
+                               layout="long", font_scale=font["font_scale"])
+    return _compose_thumbnail(hero, overlay, output, 1280, 720)
 
 
 def build_short_thumbnail(hero: Path, top: str, big: str, output: Path, tag: str = "") -> Path:
-    """1080x1920 JPEG thumbnail for a Short: punchy grade, darker top, big Telugu cover text."""
+    """1080x1920 Short thumbnail (set as the custom thumbnail after upload)."""
     font = cover_font()
-    ass = build_cover(output.parent / "thumbnail_text.ass", top, big, still=True, tag_text=tag, **font)
-    dim = "" if font["style"] == "clean" else "drawbox=x=0:y=0:w=iw:h=ih*0.36:color=black@0.30:t=fill,"
-    vf = (
-        "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,"
-        "eq=contrast=1.15:saturation=1.4:brightness=0.02,unsharp=5:5:1.0,vignette=PI/5,"
-        + dim + subtitles_filter(ass.name, output.parent)
-    )
-    run_ffmpeg(["-i", str(hero.resolve()), "-vf", vf, "-frames:v", "1", "-q:v", "2", str(output.resolve())],
-               cwd=output.parent)
-    return output
+    overlay = render_cover_png(output.with_name("thumbnail_text.png"), top, big, tag, font=font["font"],
+                               font_scale=font["font_scale"])
+    return _compose_thumbnail(hero, overlay, output, 1080, 1920)
 
 
 def produce_long_video(items: list[tuple[dict, Path | None]], video_dir: Path, seed: int | None = None) -> dict:

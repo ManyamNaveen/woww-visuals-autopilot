@@ -145,6 +145,8 @@ def render_video(
     sfx: Path | None = None,
     music_volume: float = 0.2,
     seed: int | None = None,
+    overlay: Path | None = None,
+    overlay_until: float = 0.0,
 ) -> Path:
     rng = random.Random(seed)
     work_dir.mkdir(parents=True, exist_ok=True)
@@ -157,17 +159,22 @@ def render_video(
     inputs: list[str] = []
     for clip in clips:
         inputs += ["-i", str(clip)]
-    music_index = len(inputs) // 2
+    music_index = inputs.count("-i")
     inputs += ["-i", str(music)]
     sfx_index = None
     if sfx:
-        sfx_index = len(inputs) // 2
+        sfx_index = inputs.count("-i")
         inputs += ["-i", str(sfx)]
+
+    overlay_index = None
+    if overlay and overlay_until > 0:
+        overlay_index = inputs.count("-i")
+        inputs += ["-loop", "1", "-t", f"{overlay_until:.3f}", "-i", str(overlay)]
 
     narration_inputs = []
     for scene, start in zip(scenes, starts):
         if scene.narration:
-            narration_inputs.append((len(inputs) // 2, start + scene.narration_offset))
+            narration_inputs.append((inputs.count("-i"), start + scene.narration_offset))
             inputs += ["-i", str(scene.narration)]
 
     graph = []
@@ -179,6 +186,13 @@ def render_video(
             f":offset={starts[i]:.3f}[{out}]"
         )
         label = out
+
+    if overlay_index is not None:
+        # Title card text (rendered with correct Telugu shaping) on the opening seconds, fading out.
+        fade_start = max(overlay_until - 0.25, 0)
+        graph.append(f"[{overlay_index}:v]format=rgba,fade=t=out:st={fade_start:.3f}:d=0.25:alpha=1[ovl]")
+        graph.append(f"[{label}][ovl]overlay=0:0:eof_action=pass[vov]")
+        label = "vov"
 
     video_tail = "format=yuv420p"
     if captions and has_filter("subtitles"):
