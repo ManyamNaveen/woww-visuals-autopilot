@@ -226,8 +226,15 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
         clips_dir = video_dir / "clips"
         video_client = get_video_client()
         seconds = float(production.get("clip_seconds", 5))
+        # The free Hugging Face quota covers only 1-3 clips a day: spend it on the chosen scenes
+        # (default: the opening scene, which decides whether viewers keep watching). Clips made
+        # elsewhere (e.g. a Kaggle batch in clips/) are used for every scene that has one.
+        wanted = production.get("free_video_scenes", [1])
+        free_scenes = {s["scene"] for s in concept["scenes"]} if wanted == "all" else set(wanted or [])
         for i, scene in enumerate(concept["scenes"]):
             clip = clips_dir / f"scene_{scene['scene']:02d}.mp4"
+            if not clip.exists() and scene["scene"] not in free_scenes:
+                continue
             if not clip.exists():
                 print(f"  Animating scene {scene['scene']}/{total} ...")
                 try:

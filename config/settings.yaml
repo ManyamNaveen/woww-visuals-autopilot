@@ -41,7 +41,8 @@ production:
   #          Wan 2.2, then LTX-Video). A scene whose clip fails falls back to a moving still.
   # stills = old behaviour: zoom/pan over still images
   visual_mode: "video"
-  clip_seconds: 5
+  clip_seconds: 4          # shorter clips use less of the free GPU quota (5 s clip ~ 105 s of GPU)
+  free_video_scenes: [1]   # scenes animated with the free Hugging Face quota ("all" = every scene)
   min_video_clips: 0       # >0 = fail (and retry later) instead of uploading with too few real clips
   cover_text: true         # thumbnail-style title on the first 1.7 s (no subtitles)
   # Thumbnail / title-card text. Fonts are bundled in assets/fonts (free, OFL licence).

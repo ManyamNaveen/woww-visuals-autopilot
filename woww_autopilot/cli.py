@@ -278,7 +278,10 @@ def daily(
     quota_hit = False
     failures = 0
 
-    for index, (slot, entry) in enumerate(zip(slot_list, state["slots"]), start=1):
+    # Produce series parts first: they get the scarce free AI video clips (slot times don't change).
+    order = sorted(enumerate(zip(slot_list, state["slots"]), start=1),
+                   key=lambda item: 0 if item[1][1]["concept"].get("series") else 1)
+    for index, (slot, entry) in order:
         entry["slot_time"] = slot["time"].isoformat()
         entry["label"] = slot["label"]
         if entry["status"] == "uploaded":
