@@ -13,3 +13,5 @@ tzdata>=2024.1
 fonttools>=4.50
 uharfbuzz>=0.40
 pillow>=10.0
+kaggle>=1.7
+six>=1.16

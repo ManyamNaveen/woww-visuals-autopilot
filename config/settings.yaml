@@ -41,6 +41,7 @@ production:
   #          Wan 2.2, then LTX-Video). A scene whose clip fails falls back to a moving still.
   # stills = old behaviour: zoom/pan over still images
   visual_mode: "video"
+  video_provider: "kaggle" # "kaggle" = every scene animated on Kaggle's free GPU (KAGGLE_USERNAME/KAGGLE_KEY); "hf" = only Hugging Face
   clip_seconds: 4          # shorter clips use less of the free GPU quota (5 s clip ~ 105 s of GPU)
   free_video_scenes: [1]   # scenes animated with the free Hugging Face quota ("all" = every scene)
   min_video_clips: 0       # >0 = fail (and retry later) instead of uploading with too few real clips

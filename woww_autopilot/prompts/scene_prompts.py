@@ -92,7 +92,8 @@ def build_motion_prompt(concept: dict, scene: dict) -> str:
     """Short prompt for the image-to-video model: what moves, in the established style."""
     motion = scene.get("motion_prompt") or "subtle natural movement, slow cinematic camera push-in"
     style = concept.get("visual_style", "cinematic, photorealistic")
-    return f"{motion}. {style}. Smooth realistic motion, consistent character, no text."
+    return (f"{motion}. {style}. Smooth realistic motion, steady gentle camera, all characters and objects "
+            f"stay in frame, consistent character, no text.")
 
 
 def build_thumbnail_image_prompt(prompt: str) -> str:

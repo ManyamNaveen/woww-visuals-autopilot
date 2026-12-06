@@ -84,6 +84,8 @@ VISUALS (each scene = one still image that a video model then animates for ~5 se
 - "motion_prompt": what MOVES during the 5 seconds, in one sentence: the subject's action plus
   one camera move (e.g. "the boy slowly turns his head toward the glowing well, his lantern
   flickers, mist rolls in, slow camera push-in"). Simple, physical, continuous motion.
+  Only gentle camera moves (slow push-in, slow pan, subtle orbit); never "camera follows" or fast
+  tracking: every character and object in the image must stay in frame for the whole clip.
 - Keep the same environment, palette and time-of-day flow so it feels like one film.
 - No text, captions, typography, logos, gore, sexual content, real celebrities, brands or
   copyrighted (film/cartoon) characters.

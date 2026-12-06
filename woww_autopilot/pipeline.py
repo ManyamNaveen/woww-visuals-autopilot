@@ -170,6 +170,52 @@ def _narrate(
 
 # =============================================================================== Shorts
 
+def generate_scene_images(concept: dict, video_dir: Path) -> list[Path]:
+    """Create (or reuse) images/scene_XX.png for every scene of the concept."""
+    production = settings()["production"]
+    image_client = get_cloudflare_image_client()
+    width, height = production.get("image_width", 720), production.get("image_height", 1280)
+    images_dir = Path(video_dir).resolve() / "images"
+    images_dir.mkdir(parents=True, exist_ok=True)
+    total = len(concept["scenes"])
+    image_paths, previous_scene = [], None
+    for scene in concept["scenes"]:
+        path = images_dir / f"scene_{scene['scene']:02d}.png"
+        if not path.exists():
+            print(f"  Generating image {scene['scene']}/{total} ...")
+            prompt = build_scene_image_prompt(concept, scene, previous_scene=previous_scene)
+            image_client.generate_image(prompt, path, width, height)
+        image_paths.append(path)
+        previous_scene = scene
+    return image_paths
+
+
+def kaggle_video_batch(items: list[tuple[dict, Path]]) -> int:
+    """Animate every scene of every (concept, folder) in ONE free Kaggle GPU run.
+    Clips land in <folder>/clips/scene_XX.mp4, which produce_short then uses. Returns clips made."""
+    from woww_autopilot.ai import kaggle_video
+
+    if not kaggle_video.available():
+        print("  [yellow]Kaggle credentials missing: skipping the Kaggle video batch[/yellow]")
+        return 0
+    jobs = []
+    for n, (concept, folder) in enumerate(items):
+        try:
+            images = generate_scene_images(concept, folder)
+        except Exception as error:
+            print(f"  [yellow]Images failed for {folder.name}: {error}[/yellow]")
+            continue
+        for scene, image in zip(concept["scenes"], images):
+            clip = Path(folder).resolve() / "clips" / f"scene_{scene['scene']:02d}.mp4"
+            if not clip.exists():
+                jobs.append({"id": f"s{n:02d}_{scene['scene']:02d}", "image": image,
+                             "prompt": build_motion_prompt(concept, scene), "output": clip})
+    if not jobs:
+        return 0
+    print(f"[bold]Kaggle video: {len(jobs)} scene clips for {len(items)} Shorts[/bold]")
+    return len(kaggle_video.KaggleVideoBatch().run(jobs))
+
+
 def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> dict:
     """Create the Short for a concept. Re-running resumes from existing files."""
 
@@ -200,23 +246,7 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
     image_client = get_cloudflare_image_client()
     width, height = production.get("image_width", 720), production.get("image_height", 1280)
     total = len(concept["scenes"])
-    image_paths = []
-    previous_scene = None
-
-    for scene in concept["scenes"]:
-        path = images_dir / f"scene_{scene['scene']:02d}.png"
-
-        if not path.exists():
-            print(f"  Generating image {scene['scene']}/{total} ...")
-            prompt = build_scene_image_prompt(
-                concept,
-                scene,
-                previous_scene=previous_scene,
-            )
-            image_client.generate_image(prompt, path, width, height)
-
-        image_paths.append(path)
-        previous_scene = scene
+    image_paths = generate_scene_images(concept, video_dir)
 
     # 1b. Animate each still into a real video clip (free Hugging Face Spaces).
     video_paths: list[Path | None] = [None] * total

@@ -34,6 +34,8 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}   # free Kaggle GPU for the video clips
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
       PYTHONIOENCODING: utf-8
       PYTHONUTF8: "1"
       COLUMNS: "160"

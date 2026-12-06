@@ -180,6 +180,12 @@ The terminal should print: `Authorised: Woww Visuals AI (@woww-visuals)`
 | `CLOUDFLARE_API_TOKEN` | the value after `CLOUDFLARE_API_TOKEN=` in your `.env` file |
 | `YOUTUBE_CLIENT_SECRET_JSON` | the full text of `C:\Personal\woww-visuals-source\secrets\client_secret.json` (open it in Notepad, Ctrl+A, Ctrl+C) |
 | `YOUTUBE_TOKEN_JSON` | the full text of `C:\Personal\woww-visuals-source\secrets\youtube_token.json` (open it in Notepad, Ctrl+A, Ctrl+C). **Do Part 4 first.** |
+| `HF_TOKEN` *(optional)* | a free Hugging Face read token: more free AI video when Kaggle is unavailable |
+| `KAGGLE_USERNAME` *(optional)* | the `username` value in `secrets\kaggle.json`: free Kaggle GPU animates every scene |
+| `KAGGLE_KEY` *(optional)* | the `key` value in `secrets\kaggle.json` |
+
+Without the Kaggle secrets, only the opening scene becomes AI video (free Hugging Face quota), and the
+other scenes are animated stills.
 
 ---
 

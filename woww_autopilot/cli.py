@@ -278,6 +278,23 @@ def daily(
     quota_hit = False
     failures = 0
 
+    # 1b. Free Kaggle GPU: animate every scene of every Short still to be made, in one notebook run.
+    production_cfg = cfg["production"]
+    if production_cfg.get("visual_mode") == "video" and production_cfg.get("video_provider") == "kaggle":
+        from woww_autopilot.pipeline import kaggle_video_batch
+
+        pending = []
+        for index, (slot, entry) in enumerate(zip(slot_list, state["slots"]), start=1):
+            if entry["status"] in ("uploaded", "rendered"):
+                continue
+            folder = day_dir(target) / f"{index:02d}_{slugify(entry['concept']['youtube_title'])}"
+            pending.append((entry["concept"], folder))
+        try:
+            made = kaggle_video_batch(pending)
+            print(f"Kaggle video clips ready: {made}")
+        except Exception as error:  # never block the daily posts
+            print(f"[yellow]Kaggle video batch failed: {error}[/yellow]")
+
     # Produce series parts first: they get the scarce free AI video clips (slot times don't change).
     order = sorted(enumerate(zip(slot_list, state["slots"]), start=1),
                    key=lambda item: 0 if item[1][1]["concept"].get("series") else 1)
