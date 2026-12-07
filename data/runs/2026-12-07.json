@@ -1,0 +1,601 @@
+{
+  "date": "2026-12-07",
+  "slots": [
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "The Forest Storm Shelter",
+        "youtube_title": "అడవిలో చిక్కుకున్న రాత్రి 🌧️",
+        "description": "భయంకరమైన తుఫానులో దారి తప్పిన ఒక వ్యక్తికి అడవిలో వింత అనుభవం ఎదురవుతుంది. చివరికి అక్కడ జరిగిన అద్భుతం చూసి అతను ఆశ్చర్యపోతాడు.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugustories",
+          "#telugukathalu",
+          "#forest",
+          "#survival",
+          "#storm",
+          "#mystery",
+          "#emotional",
+          "#wowwvisuals"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "telugu shorts",
+          "forest storm story",
+          "survival story",
+          "emotional telugu stories",
+          "mysterious forest",
+          "woww visual stories",
+          "cinematic shorts",
+          "telugu folk tales"
+        ],
+        "cover_top": "భయంకర తుఫానులో",
+        "cover_big": "ఎవరు కాపాడారు?",
+        "cover_tag": "THE FOREST STORM",
+        "on_screen_hook": "ఎవరు కాపాడారు?",
+        "thumbnail_prompt": "Close-up of a middle-aged Indian man with worried eyes holding a glowing old lantern in a dense dark forest during a heavy rainstorm, dramatic lighting, simple dark sky in the top third.",
+        "hook": "ఆ పెద్ద తుఫానులో అడవి మధ్యలో ఒంటరిగా ఉన్న ఆ వ్యక్తికి ఆ దెబ్బ తగిలింది...",
+        "story": "A man trapped in a dangerous forest storm finds shelter inside a mysterious ancient tree that seemingly protects him and leaves him a gift.",
+        "visual_style": "Cinematic photorealism, deep moody greens and earthy tones, dramatic rainy lighting, warm lantern glow.",
+        "main_character": "Ramu, a 35-year-old Indian man with short black hair, wearing a faded olive green cotton shirt and brown trousers.",
+        "main_subject": "Ramu, a 35-year-old Indian man with short black hair, wearing a faded olive green cotton shirt and brown trousers.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Vertical 9:16 cinematic frame of Ramu, a 35-year-old Indian man with short black hair, wearing a faded olive green cotton shirt, standing lost in a dark dense Indian forest during a torrential downpour, holding a flickering brass lantern, lightning flashing in the background.",
+            "motion_prompt": "Rain streaks fall heavily, Ramu slowly turns his head looking for a path, lantern light flickers against the wind, slow push-in camera.",
+            "framing": "Medium wide shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఆ భయంకరమైన తుఫానులో దారి తప్పి, ఎటూ పోలేక ఆ అడవిలోనే ఆగిపోయాడు."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Vertical 9:16 cinematic frame of Ramu, a 35-year-old Indian man with short black hair, wearing a faded olive green cotton shirt, shining his lantern at an unusually massive ancient banyan tree with glowing roots deep inside the dark forest.",
+            "motion_prompt": "Mist rolls slowly across the ground, Ramu raises his lantern higher to inspect the giant tree, subtle pan up.",
+            "framing": "Medium shot",
+            "camera_movement": "pan_up",
+            "narration": "చీకటి ముప్పేట కమ్ముకుంటున్న వేళ, అక్కడో పెద్ద ప్రాచీన మర్రిచెట్టు కనిపించింది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Vertical 9:16 cinematic frame of Ramu, a 35-year-old Indian man with short black hair, wearing a faded olive green cotton shirt, pressing his hand against the hollow trunk of the massive tree as warm golden light emanates from inside.",
+            "motion_prompt": "The golden light inside the tree pulses softly like a heartbeat, Ramu steps back in astonishment, slow zoom-in.",
+            "framing": "Close up",
+            "camera_movement": "zoom_in",
+            "narration": "అది సాధారణ చెట్టు కాదు... దాని లోపల నుండి అంతుచిక్కని వెచ్చని కాంతి వస్తోంది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Vertical 9:16 cinematic frame of Ramu, a 35-year-old Indian man with short black hair, wearing a faded olive green cotton shirt, sitting safely inside the dry hollow of the tree while fierce winds and rain rage outside.",
+            "motion_prompt": "Outside the hollow, heavy rain and wind lash the trees violently, inside it is completely calm and still, slow pan right.",
+            "framing": "Medium shot",
+            "camera_movement": "pan_right",
+            "narration": "బయట తుఫాను హోరు గాలి వీస్తున్నా, ఆ చెట్టు లోపల మాత్రం ఒక్క గాలి కూడా తగలలేదు."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Vertical 9:16 cinematic frame of Ramu, a 35-year-old Indian man with short black hair, wearing a faded olive green cotton shirt, staring in awe at a glowing wooden fruit resting on his palm inside the tree trunk.",
+            "motion_prompt": "The fruit glows brightly illuminating Ramu's amazed face, his eyes widen in disbelief, slow push-in.",
+            "framing": "Extreme close up",
+            "camera_movement": "zoom_in",
+            "narration": "ఉదయం అయ్యాక చూస్తే, తన చేతిలో ప్రకృతి ఇచ్చిన ఒక అద్భుతమైన కానుక ఉంది."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Vertical 9:16 cinematic frame of Ramu, a 35-year-old Indian man with short black hair, wearing a faded olive green cotton shirt, walking out of the serene sunlit forest smiling, holding the glowing fruit as birds begin to sing.",
+            "motion_prompt": "Morning sunlight filters through the green canopy, birds fly across the frame, Ramu smiles looking back at the tree, slow zoom-out.",
+            "framing": "Medium wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "ప్రకృతిని నమ్మితే అది ఎప్పుడూ ఒంటరి చేయదు... మీరైతే ఆ చెట్టు దగ్గర ఏం చేసేవారు?"
+          }
+        ],
+        "final_reveal": "The ancient tree wasn't just a shelter, it was a living protector of the forest that rewards those who respect nature.",
+        "theme": "survival at sea, in a forest or a storm"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-07T07:30:00+05:30",
+      "label": "morning-1",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/01_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/01_short/short.mp4",
+      "duration": 34.62,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/01_short/thumbnail.jpg",
+      "video_id": "ln_72tf9rF4",
+      "url": "https://youtube.com/shorts/ln_72tf9rF4",
+      "publish_at": "2026-12-07T14:22:10.190125+05:30",
+      "uploaded_at": "2026-12-07T14:02:13.018954+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "The Old Man's Warm Chai",
+        "youtube_title": "చలికాలంలో ఇచ్చిన ఒక కప్పు చాయ్ ☕",
+        "description": "ఒక పేద వృద్ధుడు తన వద్ద ఉన్న కొద్దిపాటి ఛాయ్ ని ఒక అపరిచితుడికి ఇస్తాడు. ఉదయం అతను చూసిన దృశ్యం అతని జీవితాన్ని మార్చేస్తుంది.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugustories",
+          "#telugukathalu",
+          "#kindness",
+          "#reward",
+          "#village",
+          "#emotional",
+          "#heartwarming",
+          "#wowwvisuals"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "telugu shorts",
+          "kindness story telugu",
+          "emotional stories",
+          "village chai vendor",
+          "heartwarming telugu",
+          "woww visual shorts",
+          "moral stories telugu",
+          "indian village tales"
+        ],
+        "cover_top": "ఇచ్చిన ఒక కప్పు చాయ్",
+        "cover_big": "ఇలా మారుతుందా?!",
+        "cover_tag": "THE WARM CHAI",
+        "on_screen_hook": "ఇలా మారుతుందా?!",
+        "thumbnail_prompt": "Close-up of an elderly Indian man with kind wrinkles smiling warmly while handing over a steaming clay cup of tea in a misty village marketplace, golden hour light, simple dark top third for text.",
+        "hook": "ఆ చలి రాత్రిలో ఆ ముసలివాడు తన దగ్గర ఉన్న ఒక్క కప్పు చాయ్ ఆ దారిపోతున్న వాడికి ఇచ్చాడు...",
+        "story": "A kind-hearted poor tea seller gives his last cup of hot tea to a shivering stranger on a freezing night and receives an unbelievable reward by morning.",
+        "visual_style": "Cinematic photorealism, warm golden highlights against cool blue night shadows, rustic Indian village setting.",
+        "main_character": "Lingiah, a 60-year-old poor Indian man with gentle wrinkles, white stubble, wearing a worn-out brown vest and a grey scarf.",
+        "main_subject": "Lingiah, a 60-year-old poor Indian man with gentle wrinkles, white stubble, wearing a worn-out brown vest and a grey scarf.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Vertical 9:16 cinematic frame of Lingiah, a 60-year-old poor Indian man with gentle wrinkles, white stubble, wearing a worn-out brown vest and a grey scarf, standing near his tiny roadside tea stall in a chilly, misty village at night, steam rising from his kettle.",
+            "motion_prompt": "Steam billows from the kettle into the cold night air, Lingiah rubs his hands for warmth, slow push-in camera.",
+            "framing": "Medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఎముకలు కొరికే ఆ చలి రాత్రిలో, ఆ చిన్న చాయ్ కొట్టు వద్ద ఒక్కరు కూడా లేరు."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Vertical 9:16 cinematic frame of Lingiah, a 60-year-old poor Indian man with gentle wrinkles, white stubble, wearing a worn-out brown vest and a grey scarf, pouring hot tea from a kettle into a small clay cup with a compassionate expression.",
+            "motion_prompt": "Lingiah carefully pours the steaming tea, liquid splashing slightly in the cup, warm light reflecting on his face, slow pan down.",
+            "framing": "Close up",
+            "camera_movement": "pan_down",
+            "narration": "అప్పుడే ఒక వణుకుతున్న అపరిచితుడు వచ్చి తనకు చాలా చలిగా ఉందని సహాయం కోరాడు."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Vertical 9:16 cinematic frame of Lingiah, a 60-year-old poor Indian man with gentle wrinkles, white stubble, wearing a worn-out brown vest and a grey scarf, handing over the hot clay cup of tea with both hands to a shadowy figure in the mist.",
+            "motion_prompt": "Lingiah extends his hands forward warmly, steam rises between them, the stranger's hands accept the cup, slow push-in.",
+            "framing": "Medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "తన దగ్గర ఉన్న చివరి చాయ్ ని, ఎలాంటి ఆలోచన లేకుండా ఆ వ్యక్తికి ఇచ్చేసాడు."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Vertical 9:16 cinematic frame of Lingiah, a 60-year-old poor Indian man with gentle wrinkles, white stubble, wearing a worn-out brown vest and a grey scarf, sleeping soundly inside his small wooden tea stall wrapped in a thin blanket.",
+            "motion_prompt": "Lingiah breathes slowly in his sleep, his chest rising and falling, a gentle breeze rustles the roof, slow pan left.",
+            "framing": "Medium shot",
+            "camera_movement": "pan_left",
+            "narration": "అతని నిస్వార్థ సహాయాన్ని చూసి ప్రకృతి కూడా ఆ రాత్రి నిశ్శబ్దంగా చూస్తూ ఉండిపోయింది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Vertical 9:16 cinematic frame of Lingiah, a 60-year-old poor Indian man with gentle wrinkles, white stubble, wearing a worn-out brown vest and a grey scarf, waking up and opening his eyes wide in absolute shock as morning light breaks.",
+            "motion_prompt": "Lingiah's eyes pop open in disbelief, he sits up abruptly, morning sunlight streams in, slow zoom-in.",
+            "framing": "Close up",
+            "camera_movement": "zoom_in",
+            "narration": "ఉదయం కళ్ళు తెరిచి చూసేసరికి, అతని కొట్టు ముందు ఎవరూ ఊహించని అద్భుతం జరిగింది."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Vertical 9:16 cinematic frame of Lingiah, a 60-year-old poor Indian man with gentle wrinkles, white stubble, wearing a worn-out brown vest and a grey scarf, standing outside his stall smiling with happy tears as bags of gold coins sit on his counter.",
+            "motion_prompt": "Golden morning sunlight glistens on the coins, Lingiah touches his face in joy, a soft breeze blows, slow zoom-out.",
+            "framing": "Medium wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "మనం చేసే చిన్న సహాయం ఎప్పుడో ఒకప్పుడు పెద్ద అదృష్టమై తిరిగొస్తుంది... మీ అభిప్రాయం ఏమిటి?"
+          }
+        ],
+        "final_reveal": "The shivering stranger was a guardian spirit testing human kindness, leaving immense wealth behind for the generous old man.",
+        "theme": "kind-hearted person rewarded in an unexpected way"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-07T09:30:00+05:30",
+      "label": "morning-2",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/02_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/02_short/short.mp4",
+      "duration": 34.21,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/02_short/thumbnail.jpg",
+      "video_id": "jMJ6Q1jm_P8",
+      "url": "https://youtube.com/shorts/jMJ6Q1jm_P8",
+      "publish_at": "2026-12-07T15:24:00.772040+05:30",
+      "uploaded_at": "2026-12-07T14:04:03.298100+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "The Antique Gramophone",
+        "youtube_title": "పాత ఇంట్లో దొరికిన వింత గ్రామఫోన్ 📻",
+        "description": "అరవయ్యేళ్ళ నాటి పాత ఇంట్లో ఒక వింత గ్రామఫోన్ దొరుకుతుంది. దాని నుండి వచ్చే పాట ఆ వ్యక్తి భవిష్యత్తును ఎలా మారుస్తుందో చూడండి.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugustories",
+          "#telugukathalu",
+          "#mystery",
+          "#oldhouse",
+          "#gramophone",
+          "#timetravel",
+          "#suspense",
+          "#wowwvisuals"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "telugu shorts",
+          "mysterious house story",
+          "gramophone mystery",
+          "old house secrets",
+          "suspense telugu stories",
+          "woww visual stories",
+          "cinematic telugu shorts",
+          "time twist stories"
+        ],
+        "cover_top": "పాత ఇంట్లో దొరికిన",
+        "cover_big": "గ్రామఫోన్ రహస్యం?!",
+        "cover_tag": "THE GRAMOPHONE",
+        "on_screen_hook": "గ్రామఫోన్ రహస్యం?!",
+        "thumbnail_prompt": "Close-up of a young Indian man staring in shock at an antique brass gramophone glowing with mysterious light inside a dusty old dark room, dramatic shadows, simple dark top third for text.",
+        "hook": "ఆ పాత ఇంట్లోని దుమ్ముపట్టిన అల్మారాలో ఆ గ్రామఫోన్ అలా మోగడం మొదలైంది...",
+        "story": "A young man finds an antique gramophone in his inherited old house that plays a song predicting events moments before they actually happen.",
+        "visual_style": "Cinematic photorealism, sepia and teal grading, dusty vintage atmosphere, dramatic side lighting.",
+        "main_character": "Kiran, a 28-year-old Indian man with messy black hair, wearing a casual blue checked shirt.",
+        "main_subject": "Kiran, a 28-year-old Indian man with messy black hair, wearing a casual blue checked shirt.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Vertical 9:16 cinematic frame of Kiran, a 28-year-old Indian man with messy black hair, wearing a casual blue checked shirt, brushing dust off an antique brass gramophone sitting on a wooden table in a dimly lit ancestral house.",
+            "motion_prompt": "Dust particles dance in a single beam of light, Kiran wipes the brass horn with his hand, slow push-in camera.",
+            "framing": "Medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "తాత ముత్తాతల నాటి ఆ పాత ఇంట్లో, ఎవరూ ముట్టని ఒక పాత గ్రామఫోన్ దొరికింది."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Vertical 9:16 cinematic frame of Kiran, a 28-year-old Indian man with messy black hair, wearing a casual blue checked shirt, gently placing the needle onto the spinning black vinyl record as it begins to play by itself.",
+            "motion_prompt": "The vinyl record rotates smoothly, the needle rests in the groove, a mysterious soft melody starts playing, slow pan up.",
+            "framing": "Close up",
+            "camera_movement": "pan_up",
+            "narration": "ఎలాంటి కరెంట్ లేకుండానే... అకస్మాత్తుగా ఆ రికార్డు నుండి ఒక మధురమైన పాట వినిపించింది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Vertical 9:16 cinematic frame of Kiran, a 28-year-old Indian man with messy black hair, wearing a casual blue checked shirt, listening intently with wide eyes as the lyrics describe exactly what is happening outside his window.",
+            "motion_prompt": "Kiran turns his head toward the window, his expression shifting from curiosity to shock, slow zoom-in.",
+            "framing": "Medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "కానీ ఆశ్చర్యం ఏమిటంటే, ఆ పాటలో వస్తున్న మాటలు అచ్చం బయట జరుగుతున్న సంఘటనలే."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Vertical 9:16 cinematic frame of Kiran, a 28-year-old Indian man with messy black hair, wearing a casual blue checked shirt, ducking quickly as a heavy ceramic vase crashes down right where he was standing just a second ago.",
+            "motion_prompt": "The vase shatters on the floor into pieces, dust flies up, Kiran reacts with fear and stumbles back, slow pan right.",
+            "framing": "Medium shot",
+            "camera_movement": "pan_right",
+            "narration": "పాటలో రాబోయే ప్రమాదం గురించి హెచ్చరించిన క్షణమే, ఇంట్లోని ఒక వస్తువు కింద పడిపోయింది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Vertical 9:16 cinematic frame of Kiran, a 28-year-old Indian man with messy black hair, wearing a casual blue checked shirt, rushing desperately to the gramophone to lift the needle before the next verse plays.",
+            "motion_prompt": "Kiran's hands frantically grab the arm of the gramophone and lift the needle, the music stops abruptly, slow push-in.",
+            "framing": "Close up",
+            "camera_movement": "zoom_in",
+            "narration": "అది గతాన్ని చెప్పేది కాదు... భవిష్యత్తులో జరగబోయేదాన్ని ముందుగానే హెచ్చరించే అద్భుతం."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Vertical 9:16 cinematic frame of Kiran, a 28-year-old Indian man with messy black hair, wearing a casual blue checked shirt, looking down at the silent gramophone with a calm, knowing smile as golden sunlight touches the brass horn.",
+            "motion_prompt": "Sunlight reflects brightly off the polished brass horn, Kiran smiles faintly at the camera, slow zoom-out.",
+            "framing": "Medium wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "మీకు కూడా ఇలాంటి భవిష్యత్తును చెప్పే యంత్రం దొరికితే ఏం తెలుసుకోవాలనుకుంటారు?"
+          }
+        ],
+        "final_reveal": "The antique gramophone was tuned to future frequencies, acting as an unseen guardian warning him of impending danger.",
+        "theme": "a mysterious object found in an old house changes a life"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-07T13:00:00+05:30",
+      "label": "afternoon",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/03_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/03_short/short.mp4",
+      "duration": 35.67,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/03_short/thumbnail.jpg",
+      "video_id": "NMepDHJ4Mxo",
+      "url": "https://youtube.com/shorts/NMepDHJ4Mxo",
+      "publish_at": "2026-12-07T16:26:18.184010+05:30",
+      "uploaded_at": "2026-12-07T14:06:21.338429+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Birth of Sri Rama",
+        "youtube_title": "రామాయణం Part 3 | అయోధ్యలో దివ్యమైన జననం! 🌟",
+        "description": "అయోధ్య మహానగరంలో పరమాత్ముని జననంతో మహా ఆనందం వెల్లివిరిసింది. This divine moment marks the descent of Lord Vishnu as Sri Rama to restore cosmic order.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#ramayanam",
+          "#ramayana",
+          "#sriram",
+          "#jaisriram",
+          "#ramayanamtelugu",
+          "#telugustories",
+          "#telugukathalu",
+          "#srirama",
+          "#ayodhya",
+          "#mythology",
+          "#devotional",
+          "#epic"
+        ],
+        "tags": [
+          "ramayanam in telugu",
+          "sri rama",
+          "seetha",
+          "hanuman",
+          "ravana",
+          "రామాయణం",
+          "శ్రీరాముడు",
+          "సీతమ్మ",
+          "హనుమంతుడు",
+          "telugu stories",
+          "telugu kathalu",
+          "ramayanam",
+          "ramayana",
+          "sri rama birth",
+          "ayodhya",
+          "dasharatha",
+          "lord vishnu",
+          "mythology stories",
+          "telugu devotional",
+          "epic tales",
+          "hindu mythology",
+          "kausalya",
+          "telugu shorts",
+          "woww visual stories",
+          "puranalu",
+          "ramayana telugu",
+          "divine birth",
+          "ancient kings",
+          "indian epics",
+          "spiritual stories",
+          "ram Navami",
+          "bhakti",
+          "telugu storytelling"
+        ],
+        "cover_top": "అయోధ్యలో ఆకాశం నుండి",
+        "cover_big": "పూల వర్షం?!",
+        "cover_tag": "RAMAYANA • PART 3",
+        "on_screen_hook": "పూల వర్షం?!",
+        "thumbnail_prompt": "Close-up of Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces looking up at a glowing golden sky; simple dark top third for text",
+        "hook": "యజ్ఞ వేదికపై అగ్ని దేవుడి అనుగ్రహం తర్వాత, ఆ క్షణం రానే వచ్చింది...",
+        "story": "Queen Kausalya gives birth to the eldest prince Rama, filling Ayodhya with celestial music and divine joy as Lord Vishnu incarnates on earth.",
+        "visual_style": "Cinematic, photorealistic, warm Indian palace settings, dramatic golden hour and torchlight, rich divine lighting, emotional and majestic.",
+        "main_character": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces.",
+        "main_subject": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces stands anxiously inside the glowing marble palace corridors at night, listening intently.",
+            "motion_prompt": "The king slowly turns his head toward the inner chambers, his silk robes rustling gently, torchlight flickers on the stone walls, slow camera push-in.",
+            "framing": "medium shot, low angle",
+            "camera_movement": "zoom_in",
+            "narration": "ఆ రాజమహల్ అంతఃపురంలో ఒక్కసారిగా దివ్యమైన నిశ్శబ్దం అలుముకుంది... అదేమిటి?"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces gasps in absolute awe as a golden celestial light spills from the royal chambers.",
+            "motion_prompt": "Golden light gently pulses across the stone floor, dust motes dance in the divine beam, the king raises his trembling hands in reverence, slow pan up.",
+            "framing": "wide shot, eye level",
+            "camera_movement": "pan_up",
+            "narration": "చీకటిని చీల్చుకుంటూ ఆకాశం నుండి అకస్మాత్తుగా సువర్ణ కాంతులు రాజభవనాన్ని తాకాయి!"
+          },
+          {
+            "scene": 3,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces smiles with tears of joy as he hears the first divine cry of a newborn child.",
+            "motion_prompt": "A warm tear rolls down the king's cheek, his chest heaves with overwhelming emotion, gentle breeze flutters his silver beard, subtle orbit camera.",
+            "framing": "close-up, dramatic lighting",
+            "camera_movement": "zoom_in",
+            "narration": "దశాబ్దాల వేదన తీరుస్తూ ఆ గుండెల్లో అనూహ్యమైన ఆనందం ఉప్పొంగింది!"
+          },
+          {
+            "scene": 4,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces steps inside the grand royal nursery illuminated by divine golden aura.",
+            "motion_prompt": "The king slowly walks forward with folded hands, soft divine light bathes his face, flags wave on palace towers outside the window, slow push-in.",
+            "framing": "medium wide shot",
+            "camera_movement": "zoom_in",
+            "narration": "అయోధ్యా నగరమంతా దివ్యమైన మంగళ వాయిద్యాలు మిన్నంటాయి!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces gently gazes down with folded hands at the radiant newborn baby boy glowing with celestial light.",
+            "motion_prompt": "The king slowly bends down with infinite reverence, the baby's divine aura pulses gently, flower petals drift down from above, slow pan down.",
+            "framing": "extreme close-up",
+            "camera_movement": "pan_down",
+            "narration": "సాక్షాత్తు ఆ శ్రీమన్నారాయణుడే లోక రక్షణకై బాల రాముడిగా అవతరించాడు!"
+          },
+          {
+            "scene": 6,
+            "visual_description": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces looks up toward the sky with folded hands as divine rays pierce the clouds.",
+            "motion_prompt": "Golden light flares brightly across the sky, palace banners ripple in the celebratory wind, slow camera zoom out into the brilliant light.",
+            "framing": "wide heroic shot",
+            "camera_movement": "zoom_out",
+            "narration": "ధర్మ సంస్థాపనకు వేళైంది... తర్వాత ఏం జరిగిందో Part 4 లో... Follow అవ్వండి!"
+          }
+        ],
+        "final_reveal": "Lord Vishnu incarnates as Sri Rama, bringing boundless joy to Ayodhya and setting the stage for the epic saga of righteousness.",
+        "series": {
+          "id": "ramayana",
+          "name_te": "రామాయణం",
+          "name_en": "Ramayana",
+          "part": 3,
+          "total": 40,
+          "season": 1,
+          "next_title": "విశ్వామిత్రుని రాక"
+        },
+        "theme": "series:ramayana"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-07T19:00:00+05:30",
+      "label": "evening",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/04_part_3",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/04_part_3/short.mp4",
+      "duration": 33.18,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/04_part_3/thumbnail.jpg",
+      "video_id": "8EfzK_qQaoM",
+      "url": "https://youtube.com/shorts/8EfzK_qQaoM",
+      "publish_at": "2026-12-07T19:00:00+05:30",
+      "uploaded_at": "2026-12-07T13:56:14.016570+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Arrival of Sage Vishwamitra",
+        "youtube_title": "రామాయణం Part 4 | అయోధ్య కోటలో ఊహించని అతిథి! 🏹",
+        "description": "అయోధ్యకు మహర్షి విశ్వమిత్రుడు విచ్చేసినప్పుడు ఏం జరిగింది? ఈ అద్భుతమైన రామాయణ గాథను వీక్షించండి. Witness the dramatic arrival of Sage Vishwamitra at Ayodhya's royal court seeking young Rama's help.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#ramayanam",
+          "#ramayana",
+          "#sriram",
+          "#jaisriram",
+          "#ramayanamtelugu",
+          "#telugustories",
+          "#telugukathalu",
+          "#lordrama",
+          "#vishwamitra",
+          "#mythology",
+          "#teluguhistory",
+          "#epics"
+        ],
+        "tags": [
+          "ramayanam",
+          "ramayana",
+          "ramayanam in telugu",
+          "ramayana telugu",
+          "sri rama",
+          "seetha",
+          "hanuman",
+          "ravana",
+          "రామాయణం",
+          "శ్రీరాముడు",
+          "సీతమ్మ",
+          "హనుమంతుడు",
+          "telugu stories",
+          "telugu kathalu",
+          "ramayanam telugu",
+          "rama story telugu",
+          "vishwamitra ramayana",
+          "dasharatha court",
+          "hindu mythology telugu",
+          "telugu mytho shorts",
+          "ayodhya history",
+          "ramayana episodes"
+        ],
+        "cover_top": "అయోధ్యకు",
+        "cover_big": "మహర్షి రాక!",
+        "cover_tag": "RAMAYANA • PART 4",
+        "on_screen_hook": "మహర్షి రాక!",
+        "thumbnail_prompt": "Close-up of a fierce ascetic sage with glowing eyes holding a wooden staff, magnificent royal palace background in warm golden light, simple dark top third for text, vertical 9:16 cinematic film frame.",
+        "hook": "అయోధ్య రాజసభలో అందరూ నిశ్శబ్దంగా ఉన్న ఆ క్షణంలో... ఆ మహర్షి అడుగుపెట్టారు.",
+        "story": "Sage Vishwamitra arrives at Dasharatha's court to request young Rama's help in protecting his sacred forest yagna from demons.",
+        "visual_style": "Cinematic, photorealistic, warm Indian palace settings, dramatic golden hour light, majestic and emotional.",
+        "main_character": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces.",
+        "main_subject": "Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Single cinematic frame showing Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces sitting anxiously on his golden throne inside a grand marble court.",
+            "motion_prompt": "The king slowly leans forward on his throne, torch flames flicker against marble pillars, subtle slow push-in.",
+            "framing": "medium wide shot",
+            "camera_movement": "zoom_in",
+            "narration": "అయోధ్య రాజసభలో అందరూ నిశ్శబ్దంగా ఉన్న ఆ క్షణంలో... ఆ మహర్షి అడుగుపెట్టారు."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Single cinematic frame showing an austere, fierce sage with long matted hair and glowing spiritual aura walking grandly into the majestic golden courtroom.",
+            "motion_prompt": "The sage steps forward with divine grace, his holy staff touches the marble floor, slow pan up.",
+            "framing": "full body shot",
+            "camera_movement": "pan_up",
+            "narration": "మునిశ్రేష్టుడు విశ్వమిత్రుని ఆగమనంతో ఆ రాజభవనం ఒక్కసారిగా దివ్య తేజస్సుతో వెలిగిపోయింది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Single cinematic frame showing Elderly king in his 60s, wise and sorrowful face, fair skin with gentle wrinkles, silver-grey hair and beard, wearing regal purple and gold silk robes, a majestic royal crown, and traditional pearls and gold necklaces rising quickly from his throne with folded hands in deep reverence.",
+            "motion_prompt": "The king rises from his seat with utmost respect, his royal robes sway gently, slow zoom in.",
+            "framing": "medium close-up",
+            "camera_movement": "zoom_in",
+            "narration": "మహారాజు దశరథుడు తన సింహాసనం నుండి లేచి, పరమ భక్తితో ఆ మహర్షికి స్వాగతం పలికాడు."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Single cinematic frame showing Sage Vishwamitra standing firmly with a serious expression, speaking gravely inside the grand ancient hall.",
+            "motion_prompt": "The sage's lips move in speech, divine wind ripples through his beard, subtle slow orbit.",
+            "framing": "medium shot",
+            "camera_movement": "pan_right",
+            "narration": "అడవిలో యాగ రక్షణ కోసం తనకి ఎవరి సహాయం కావాలో ఆ మహర్షి కోరబోతున్నారు."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Single cinematic frame showing Young man in his late 20s, noble and serene face, wheatish skin tone, long dark wavy hair tied in a traditional topknot, wearing royal ascetic ochre and cream silk dhotis, golden armlets, necklaces, and earrings, carrying a celestial bow and quiver of arrows on his back stepping forward bravely into the hall.",
+            "motion_prompt": "The young prince steps forward calmly, his celestial bow strap gleams in the light, slow push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "ధర్మాన్ని నిలపడానికి, ఆ మునివెంట వెళ్లడానికి సాక్షాత్ శ్రీరామచంద్రుడు ముందుకు అడుగువేశాడు."
+          },
+          {
+            "scene": 6,
+            "visual_description": "Single cinematic frame showing Young man in his late 20s, noble and serene face, wheatish skin tone, long dark wavy hair tied in a traditional topknot, wearing royal ascetic ochre and cream silk dhotis, golden armlets, necklaces, and earrings, carrying a celestial bow and quiver of arrows on his back looking directly ahead with divine determination, golden divine light enveloping him.",
+            "motion_prompt": "Divine golden light softly pulses around the prince, his hair gently stirs in a breeze, slow zoom in.",
+            "framing": "close-up",
+            "camera_movement": "zoom_in",
+            "narration": "రాక్షస సంహారానికి తొలి అడుగు పడింది! తర్వాత ఏం జరిగిందో Part 5 లో... Follow అవ్వండి!"
+          }
+        ],
+        "final_reveal": "Rama steps forward to protect Vishwamitra's yagna, beginning his legendary journey.",
+        "series": {
+          "id": "ramayana",
+          "name_te": "రామాయణం",
+          "name_en": "Ramayana",
+          "part": 4,
+          "total": 40,
+          "season": 1,
+          "next_title": "తాటక వధ"
+        },
+        "theme": "series:ramayana"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-07T21:30:00+05:30",
+      "label": "night",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/05_part_4",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/05_part_4/short.mp4",
+      "duration": 38.29,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-07/05_part_4/thumbnail.jpg",
+      "video_id": "NdHEwSaP7g0",
+      "url": "https://youtube.com/shorts/NdHEwSaP7g0",
+      "publish_at": "2026-12-07T21:30:00+05:30",
+      "uploaded_at": "2026-12-07T13:58:39.770450+05:30",
+      "thumbnail_set": true
+    }
+  ]
+}
