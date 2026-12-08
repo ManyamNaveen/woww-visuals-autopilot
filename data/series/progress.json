@@ -1,6 +1,6 @@
 {
   "index": 0,
-  "next_part": 5,
+  "next_part": 7,
   "season": 1,
   "published": [
     {
@@ -22,6 +22,16 @@
       "series": "ramayana",
       "part": 4,
       "video_id": "NdHEwSaP7g0"
+    },
+    {
+      "series": "ramayana",
+      "part": 5,
+      "video_id": "_lru-nXRkQI"
+    },
+    {
+      "series": "ramayana",
+      "part": 6,
+      "video_id": "oUGQWiLm9QI"
     }
   ]
 }
