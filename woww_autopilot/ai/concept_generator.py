@@ -78,14 +78,7 @@ def _normalise(concept: dict) -> dict:
             merged.append(tag)
     concept["hashtags"] = merged[:max(limit, len(required))]
 
-    tags, total = [], 0
-    for tag in concept.get("tags") or []:
-        tag = str(tag).strip().lstrip("#").replace("<", "").replace(">", "")
-        telugu_or_ascii = all(ord(c) < 128 or 0x0C00 <= ord(c) <= 0x0C7F or c in "‌‍" for c in tag)
-        if tag and telugu_or_ascii and total + len(tag) + 3 < 490:
-            tags.append(tag)
-            total += len(tag) + 2
-    concept["tags"] = tags
+    concept["tags"] = _fit_tags(concept.get("tags") or [])
 
     concept["on_screen_hook"] = (concept.get("on_screen_hook") or "").strip()[:40]
     concept["cover_top"] = (concept.get("cover_top") or "").strip()[:40]
@@ -148,13 +141,20 @@ def _series_concept(ep: dict, concept: dict) -> dict:
     return concept
 
 
-def _fit_tags(tags: list) -> list[str]:
+def tag_cost(tag: str) -> int:
+    """Characters YouTube counts for one tag: a tag with spaces is counted with quotes, plus a comma."""
+    return len(tag) + (2 if " " in tag else 0) + 1
+
+
+def _fit_tags(tags: list, budget: int = 470) -> list[str]:
+    """Clean tags and keep as many as fit YouTube's 500-character limit (with a safety margin).
+    One character over makes the whole upload fail with 400 invalidTags (Dec 8)."""
     result, total = [], 0
     for tag in tags:
-        tag = str(tag).strip().lstrip("#")
-        if tag and allowed_tag(tag) and tag not in result and total + len(tag) + 3 < 490:
+        tag = " ".join(str(tag).replace("<", "").replace(">", "").replace(",", " ").split()).lstrip("#")
+        if tag and allowed_tag(tag) and tag not in result and len(tag) <= 100 and total + tag_cost(tag) <= budget:
             result.append(tag)
-            total += len(tag) + 3
+            total += tag_cost(tag)
     return result
 
 

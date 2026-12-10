@@ -73,6 +73,8 @@ def _clean_tags(tags: list) -> list[str]:
 
 
 def build_metadata(concept: dict) -> dict:
+    from woww_autopilot.ai.concept_generator import _fit_tags
+
     yt = settings().get("youtube", {})
     title = concept["youtube_title"]
     if yt.get("add_shorts_tag_to_title", True) and "#shorts" not in title.lower():
@@ -99,7 +101,7 @@ def build_metadata(concept: dict) -> dict:
     return {
         "title": title[:100],
         "description": description,
-        "tags": concept.get("tags", []),
+        "tags": _fit_tags(concept.get("tags", [])),   # final guard: YouTube rejects >500 chars
         "category_id": str(yt.get("category_id", "24")),
     }
 
