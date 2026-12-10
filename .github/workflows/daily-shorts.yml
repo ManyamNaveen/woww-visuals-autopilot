@@ -2,9 +2,13 @@ name: Daily Shorts
 
 on:
   schedule:
-    # 00:10 UTC = 05:40 IST, just after the Cloudflare free-tier daily reset (00:00 UTC).
-    # Shorts are uploaded first (first slot 07:30 IST); the long video follows.
-    - cron: "10 0 * * *"
+    # GitHub starts scheduled runs late (00:10 UTC ran 7-11 h late, Dec 2026) and sometimes drops
+    # them, worst at midnight UTC. So: off-peak odd minutes, plus backups. A run that finds the
+    # day already done exits in seconds (the daily job resumes and skips uploaded slots).
+    - cron: "47 21 * * *"   # 03:17 IST
+    - cron: "23 1 * * *"    # 06:53 IST (backup)
+    - cron: "41 4 * * *"    # 10:11 IST (backup)
+    - cron: "19 7 * * *"    # 12:49 IST (last backup, still before the 18:30 slot)
   workflow_dispatch:
     inputs:
       no_upload:
