@@ -87,6 +87,13 @@ class CloudflareImageClient:
                 break
             except HTTPError as error:
                 details = error.read().decode("utf-8", errors="replace")
+                if "flagged" in details.lower() and attempt < 2:
+                    # The safety filter judges the OUTPUT: a new attempt (new random seed) usually
+                    # passes; the second retry also softens the prompt.
+                    if attempt == 1:
+                        prompt = (prompt + "\nCalm, gentle, reverent, family-friendly devotional art; "
+                                  "peaceful expressions, no violence.")
+                    continue
                 if error.code in RETRYABLE_STATUS and attempt < max_retries:
                     time.sleep(delays[min(attempt, len(delays) - 1)])
                     continue

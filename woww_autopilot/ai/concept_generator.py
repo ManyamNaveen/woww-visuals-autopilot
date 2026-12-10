@@ -190,6 +190,28 @@ def generate_series_concepts(episodes: list[dict]) -> list[dict]:
     return concepts
 
 
+def _title_key(title: str) -> str:
+    """Title without hashtags, emoji, punctuation or the series prefix, for duplicate checks."""
+    import re
+
+    title = re.sub(r"#\S+", "", title.split("|")[-1])
+    return "".join(ch for ch in title if ch.isalnum() or 0x0C00 <= ord(ch) <= 0x0C7F).lower()
+
+
+def _similar_title(title: str, others: list[str], threshold: float = 0.6) -> str | None:
+    """The earlier title this one repeats (near-identical wording), or None."""
+    from difflib import SequenceMatcher
+
+    key = _title_key(title)
+    if not key:
+        return None
+    for other in others:
+        other_key = _title_key(other)
+        if other_key and SequenceMatcher(None, key, other_key).ratio() >= threshold:
+            return other
+    return None
+
+
 def generate_concepts(
     count: int = 3,
     themes: list[str] | None = None,
@@ -225,6 +247,12 @@ def generate_concepts(
             if not isinstance(concepts, list) or len(concepts) < count:
                 raise ValueError(f"Expected {count} concepts in Gemini response")
             concepts = [_normalise(c) for c in concepts[:count]]
+            seen = list(avoid_titles or [])
+            for concept in concepts:
+                clash = _similar_title(concept["youtube_title"], seen)
+                if clash:
+                    raise ValueError(f"'{concept['youtube_title']}' repeats '{clash}'")
+                seen.append(concept["youtube_title"])
             for concept, theme in zip(concepts, themes or []):
                 concept["theme"] = theme
             return concepts

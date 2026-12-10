@@ -4,15 +4,12 @@ channel:
   language: "te"           # YouTube video/audio language (te = Telugu, en = English)
   timezone: "Asia/Kolkata"
 
-# 5 Shorts per day: 2 morning, 1 afternoon, 2 evening/night (channel timezone).
-# 19:00 and 21:30 IST also land in the US/EU morning, which widens global reach.
+# 2 Shorts per day (Dec 2026): 5 a day of similar AI videos got 0 views; fewer, better Shorts get
+# tested properly by YouTube. Evening IST = peak Telugu viewing (and family devotional time).
 schedule:
   slots:
-    - { time: "07:30", label: "morning-1" }
-    - { time: "09:30", label: "morning-2" }
-    - { time: "13:00", label: "afternoon" }
-    - { time: "19:00", label: "evening" }
-    - { time: "21:30", label: "night" }
+    - { time: "18:30", label: "evening" }
+    - { time: "20:30", label: "night" }
   min_lead_minutes: 20     # a slot closer than this is pushed later
   late_gap_minutes: 60     # spacing between pushed (late) uploads
 
@@ -29,14 +26,14 @@ long_video:
   hashtags: ["#telugu", "#surreal", "#aiart", "#imagination"]
 
 production:
-  daily_target: 5
+  daily_target: 2
   aspect_ratio: "9:16"
   resolution: "1080x1920"
   image_width: 720         # Cloudflare FLUX output, upscaled to 1080x1920
   image_height: 1280
-  scenes_per_short: 6      # one story = 6 clips of ~5 s (~30 s total)
-  target_duration_seconds: 30
-  max_duration_seconds: 50
+  scenes_per_short: 5      # one story = 5 clips of ~4-5 s (~20-25 s): short Shorts get watched to the end
+  target_duration_seconds: 20
+  max_duration_seconds: 32
   # video  = each scene image is animated into a real AI video clip (free Hugging Face Spaces:
   #          Wan 2.2, then LTX-Video). A scene whose clip fails falls back to a moving still.
   # stills = old behaviour: zoom/pan over still images
@@ -52,7 +49,8 @@ production:
   thumbnail_style: "clean"
   thumbnail_font: "Noto Sans Telugu Black"
   thumbnail_font_scale: 1.25
-  cover_seconds: 0.9       # opening title card = the thumbnail (also saved as thumbnail.jpg)
+  cover_seconds: 0         # 0 = no static title card: the cover text sits on the moving first scene
+                           # for 1.7 s (a still first second makes viewers swipe); thumbnail.jpg is still set
   sound_effects: true      # whoosh on cuts, boom on the reveal
   captions: false
   caption_font_size: 78
@@ -88,34 +86,36 @@ youtube:
     మన పురాణ గాథలను AI దృశ్యాలతో, భక్తి శ్రద్ధలతో చెప్పే ప్రయత్నం — ప్రతిరోజూ కొత్త భాగం!
     Traditional stories retold with respect, with AI-generated visuals, by WOWW VISUALS. A new part every day.
   description_footer: |
-    AI తో రూపొందించిన కల్పిత కథలు — ప్రతిరోజూ కొత్త కథలు!
-    Fictional stories with AI-generated visuals by WOWW VISUALS. New Telugu stories every day.
+    మన పురాణ గాథలు, దేవుళ్ళ కథలు, ఆలయ రహస్యాలు — AI దృశ్యాలతో, భక్తి శ్రద్ధలతో.
+    Traditional devotional stories and temple legends with AI-generated visuals, by WOWW VISUALS.
 
 content:
   # telugu_bilingual = Telugu narration + captions, "Telugu | English" titles
   # english          = everything in English
   language_mode: "telugu_bilingual"
-  required_hashtags: ["#shorts", "#telugu", "#telugushorts", "#telugustories", "#telugukathalu"]
+  required_hashtags: ["#shorts", "#telugu", "#telugushorts", "#bhakti", "#telugudevotional"]
   max_hashtags: 15         # YouTube ignores ALL hashtags on a video with more than 60; ~15 is the sweet spot
-  niche: "short cinematic Telugu stories with a twist (magical realism, mystery, emotion)"
-  style: "cinematic, photorealistic, warm Indian settings, dramatic light, emotional"
-  themes:                  # story types; one per Short, rotated (epics/legends = channel's best performer)
-    - "a Panchatantra or Telugu folk tale with its moral"
-    - "a legend of an ancient Indian king, warrior or sage"
-    - "village mystery with a logical twist ending"
-    - "kind-hearted person rewarded in an unexpected way"
-    - "clever child outsmarts a big problem"
-    - "friendship between a human and a giant or magical animal"
-    - "legend of a lost ancient kingdom and its hidden treasure"
-    - "sci-fi what-if set in a Telugu town of the future"
-    - "time-travel twist: someone meets their past or future self"
-    - "survival at sea, in a forest or a storm"
-    - "spooky-but-safe night mystery with a surprising reveal"
-    - "a mysterious object found in an old house changes a life"
-    - "an animal's loyalty story with an emotional ending"
-    - "a poor artisan's creation comes alive"
+  # The channel's audience came from devotional / epic content (Ramayana Short = 55.8k views);
+  # generic AI stories got 0 views. Stay in this niche.
+  niche: "short devotional and mythological Telugu stories (epics, gods, temples, great devotees)"
+  style: "cinematic, photorealistic, divine golden light, rich traditional Indian colours, grand and reverent"
+  themes:                  # one per standalone Short, rotated
+    - "a lesser-known, emotional moment from the Ramayana"
+    - "a lesser-known moment from the Mahabharata with a powerful lesson"
+    - "a story of Lord Hanuman's strength, devotion or wisdom"
+    - "a story of Lord Shiva and his devotees"
+    - "a childhood leela of Lord Krishna"
+    - "the legend of Tirumala Sri Venkateswara Swamy"
+    - "a mystery or legend of a famous Telugu temple (Srisailam, Simhachalam, Bhadrachalam, Yadagiri, Srikalahasti, Annavaram)"
+    - "a famous Indian temple's unexplained secret, told as its traditional legend"
+    - "a story of Lord Ganesha and his wisdom"
+    - "the legend of Lord Ayyappa"
+    - "a great devotee's story (Bhakta Prahlada, Dhruva, Markandeya, Annamayya, Pothana, Tyagaraja)"
+    - "the story behind a Hindu festival or ritual and why it is celebrated"
+    - "a wise sage's story from the Puranas with a lesson for today"
   avoid:
     - "generic motivational content"
+    - "invented events presented as scripture, or fear-mongering about curses"
     - "stock-footage compilations"
     - "repetitive near-identical scenes"
     - "copyrighted characters and music"
@@ -129,7 +129,7 @@ content:
 # (season 2). The standalone stories keep running alongside, so posting never stops.
 series:
   enabled: true
-  per_day: 2               # of the daily Shorts, this many are series parts (evening/night slots)
+  per_day: 1               # of the daily Shorts, this many are series parts (the last slot)
   order:
     - id: ramayana
       name_te: "రామాయణం"

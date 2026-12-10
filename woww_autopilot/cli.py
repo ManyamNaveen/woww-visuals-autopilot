@@ -317,7 +317,9 @@ def daily(
                 entry["folder"] = str(folder)
                 result = produce_short(entry["concept"], folder, seed=random.randint(0, 10**9))
                 entry.update(status="rendered", video_path=result["video_path"], duration=result.get("duration"),
-                             thumbnail_path=result.get("thumbnail_path"))
+                             thumbnail_path=result.get("thumbnail_path"),
+                             video_clips=f"{result.get('video_clips', '?')}/{result.get('scenes', '?')}")
+                print(f"  Real AI video clips: {entry['video_clips']}")
                 entry.pop("error", None)
             except Exception as error:
                 entry["attempts"] = entry.get("attempts", 0) + 1

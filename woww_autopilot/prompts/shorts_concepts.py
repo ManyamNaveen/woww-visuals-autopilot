@@ -9,7 +9,7 @@ LANGUAGE RULES (very important — the audience is Telugu speakers):
   Common English words people actually say (e.g. "train", "phone") may stay, in Telugu script.
 - "cover_top" + "cover_big": together ONE short curiosity question for the thumbnail, split in two
   lines of 2-3 words each (max 14 Telugu letters per line, so each fits on one line), e.g.
-  top "మనం నిజంగా", big "ఎక్కడ జీవిస్తున్నాం?" or top "ఆ బావిలో", big "ఏముంది?!".
+  top "హనుమంతుడు", big "ఎందుకు ఆగాడు?" or top "ఆ గుడిలో", big "రహస్యం ఏంటి?!".
 - "youtube_title": ONE short Telugu line (max 45 characters) + optional 1 emoji. No English, no "|".
 - "description": 2 sentences in Telugu, then 1 sentence in English.
 - "tags": mix of Telugu and English keywords (include "telugu stories", "telugu kathalu", "telugu shorts").
@@ -44,8 +44,8 @@ def build_concept_prompt(
 
     return f"""
 You are the head storyteller of WOWW VISUALS, a Telugu YouTube Shorts channel of {niche}.
-Visual style: {style}. Each Short is ONE tiny, complete story told in about 30 seconds, shown as
-{scenes} short AI video clips (about 5 seconds each) with a narrator's voice. There are NO subtitles,
+Visual style: {style}. Each Short is ONE tiny, complete story told in about 20 seconds, shown as
+{scenes} short AI video clips (about 4 seconds each) with a narrator's voice. There are NO subtitles,
 so the narration and the pictures must carry the whole story.
 
 Write exactly {count} original stories.
@@ -53,16 +53,21 @@ Write exactly {count} original stories.
 
 STORY RULES (this is what makes people watch to the end and replay):
 - One main character (a person or an animal) the viewer cares about, with a clear wish or problem.
-- Scene 1 = the HOOK: open in the middle of something strange or tense. The first narration line
-  is a question or a shocking statement, e.g. "ఆ రాత్రి ఆ బావిలోంచి ఎవరో పిలిచారు..."
+- Scene 1 = the HOOK: viewers decide in 1 second whether to swipe. Open on the most dramatic
+  instant. The first narration line is at most 7 words: a shocking fact or a burning question,
+  e.g. "రావణుడు సీతను ఎందుకు ముట్టుకోలేదు?" or "ఈ గుడి తలుపులు రాత్రి ఎందుకు మూయరు?"
 - Scenes 2 to {scenes - 2}: the mystery grows, every scene raises the stakes. Never explain too early.
 - Scene {scenes - 1}: the turning point, when the character discovers or does something brave.
 - Scene {scenes}: the TWIST or emotional payoff. It must surprise, but make sense looking back.
   End with a short line that makes viewers think, feel, or want to comment
   (e.g. "మీరైతే ఏం చేసేవారు?"). The last line should flow back into the first when the Short loops.
-- Story types: moments from the Ramayana and Mahabharata, Panchatantra and Telugu folk tales,
-  legends of ancient kings and sages, village mysteries, kind-hearted twists, clever heroes,
-  animals and humans, sci-fi "what if" in Indian settings, survival, time-travel twists.
+- Story types: devotional and mythological stories Telugu families love: lesser-known moments of
+  the Ramayana, Mahabharata and Bhagavatam, stories of Hanuman, Shiva, Krishna, Ganesha,
+  Venkateswara and Ayyappa, legends and mysteries of famous Telugu and Indian temples, great
+  devotees and sages. Real, traditional stories only, told with devotion.
+- NAME the real characters and the place (e.g. "చ్యవన మహర్షి", "భద్రాచలం రామదాసు") in the first two
+  lines, and include at least one specific, surprising detail from the tradition, so the viewer
+  learns something real and wants to share it. Vague stories ("ఒక రుషి...") are not allowed.
 - EPIC / MYTHOLOGY stories: retell a real episode faithfully (no invented events), with reverence
   and grandeur, like a great storyteller. Pick a lesser-known or emotional moment and open on its
   most dramatic instant. Gods and heroes look divine, dignified and traditional; never comic,
@@ -72,14 +77,16 @@ STORY RULES (this is what makes people watch to the end and replay):
 - Original stories must feel like a story ("ఒక ఊరిలో..."), never like real news or a real event.
 
 NARRATION:
-- Exactly one narration line per scene, 9-16 words, so each one takes about 4-5 seconds to speak.
+- Exactly one narration line per scene, 8-12 words, so each one takes about 4 seconds to speak.
+  Every word must earn its place: no slow introductions, no "ఒకప్పుడు..." openings.
 - Storyteller tone: suspense, pauses ("..."), emotion. Present tense makes it feel live.
 - Never say "subscribe" or "like".
 
 VISUALS (each scene = one still image that a video model then animates for ~5 seconds):
 - "main_character": a precise, reusable description (age, face, clothes, colours) so every image
   shows the SAME character. Repeat that description inside every visual_description.
-- "visual_description": a single photorealistic, cinematic film frame: the character, what they
+- "visual_description": must show EXACTLY what that scene's narration says (if a sage becomes young,
+  show him young). A single photorealistic, cinematic film frame: the character, what they
   do, the setting, the lighting. One clear subject, vertical 9:16, no text.
 - "motion_prompt": what MOVES during the 5 seconds, in one sentence: the subject's action plus
   one camera move (e.g. "the boy slowly turns his head toward the glowing well, his lantern

@@ -184,7 +184,15 @@ def generate_scene_images(concept: dict, video_dir: Path) -> list[Path]:
         if not path.exists():
             print(f"  Generating image {scene['scene']}/{total} ...")
             prompt = build_scene_image_prompt(concept, scene, previous_scene=previous_scene)
-            image_client.generate_image(prompt, path, width, height)
+            try:
+                image_client.generate_image(prompt, path, width, height)
+            except RuntimeError as error:
+                if "flagged" not in str(error).lower() or not image_paths:
+                    raise
+                # The image filter keeps rejecting this scene: reuse the previous picture rather
+                # than losing the whole Short (the clip still animates it differently).
+                print(f"  [yellow]Image {scene['scene']} flagged by the filter; reusing the previous image[/yellow]")
+                shutil.copy(image_paths[-1], path)
         image_paths.append(path)
         previous_scene = scene
     return image_paths
@@ -362,7 +370,8 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
     )
     shutil.rmtree(work_dir, ignore_errors=True)
 
-    result = {"video_path": str(final_path), "metadata": metadata, "duration": round(duration, 2)}
+    result = {"video_path": str(final_path), "metadata": metadata, "duration": round(duration, 2),
+              "video_clips": sum(1 for v in video_paths if v), "scenes": total}
     if thumb_path.exists():
         result["thumbnail_path"] = str(thumb_path)
     return result
