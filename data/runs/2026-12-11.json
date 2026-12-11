@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-11",
+  "slots": [
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Kannappa and Lord Shiva",
+        "youtube_title": "శివుడి కంటికి కన్ను ఇచ్చిన భక్తుడు! 👁️",
+        "description": "కన్నప్ప తన భక్తితో మహాశివుడిని ఎలా పరీక్షించాడో చూడండి. ఈ అద్భుతమైన కథ మన మనసును కదిలిస్తుంది.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#bhakti",
+          "#telugudevotional",
+          "#telugustories",
+          "#telugukathalu",
+          "#lordshiva",
+          "#kannappa",
+          "#devotional",
+          "#mythology",
+          "#hinduism",
+          "#shivabhakt",
+          "#telugubhakti"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "kannappa story",
+          "lord shiva",
+          "shiva bhaktudu",
+          "telugu devotional shorts",
+          "mythology stories",
+          "srikalahasti temple",
+          "hindu mythology",
+          "bhakti kathalu"
+        ],
+        "cover_top": "శివుడి కంటికి",
+        "cover_big": "కన్ను ఇచ్చాడు!",
+        "cover_tag": "THE DEVOTEE EYE",
+        "on_screen_hook": "కన్ను ఇచ్చాడు!",
+        "thumbnail_prompt": "Close-up of a devoted hunter looking up at a glowing stone Shiva lingam with tears of intense love, warm divine golden light emanating from the stone eyes, dark forest background, simple dark top third for text, vertical 9:16 cinematic framing.",
+        "hook": "శివుడి విగ్రహం నుంచి రక్తం ఎందుకు కారింది?",
+        "story": "భక్త కన్నప్ప తన కంటిని శివుడికి సమర్పಿಸಲು ముందుకు వెళ్లిన క్షణమే మహాశివుడు ప్రత్యక్షమై అతనిని ఆపాడు.",
+        "visual_style": "Cinematic, photorealistic, divine golden light, rich traditional Indian forest colours, grand and reverent.",
+        "main_character": "Kannappa, a young South Indian tribal hunter in his mid-20s with wheatish skin, wild unkempt dark hair tied back, wearing simple earth-toned garments made of coarse fabric and beads, expressive eyes filled with raw devotion.",
+        "main_subject": "Kannappa, a young South Indian tribal hunter in his mid-20s with wheatish skin, wild unkempt dark hair tied back, wearing simple earth-toned garments made of coarse fabric and beads, expressive eyes filled with raw devotion.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "శివుడి విగ్రహం నుంచి రక్తం కారడం. శ్రీకాహళీశ్వర అడవిలోని ఒక పురాతన శివలింగం నుండి రక్తం కారుతుండగా, కన్నప్ప ఆశ్చర్యంతో చూస్తున్నాడు. Kannappa, a young South Indian tribal hunter in his mid-20s with wheatish skin, wild unkempt dark hair tied back, wearing simple earth-toned garments made of coarse fabric, gasps in utter shock inside a dense, dark forest as crimson liquid drips from the stone Shiva lingam under eerie moonlight.",
+            "motion_prompt": "The blood slowly drips down the stone lingam while Kannappa's eyes widen in disbelief, mist swirls around them, slow camera push-in.",
+            "framing": "Medium close-up shot",
+            "camera_movement": "zoom_in",
+            "narration": "శివుడి విగ్రహం నుంచి రక్తం కారడం చూశాడు!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "మూలికలతో నయం చేయడానికి ప్రయత్నించడం. కన్నప్ప అడవి మూలికలను తెచ్చి లింగంపై ఉన్న గాయానికి పూయడానికి ప్రయత్నిస్తున్నాడు. Kannappa, a young South Indian tribal hunter in his mid-20s with wheatish skin, wild unkempt dark hair tied back, wearing simple earth-toned garments, frantically applies crushed green herbal leaves onto the bleeding stone Shiva lingam with trembling hands, deep in the silent forest.",
+            "motion_prompt": "Kannappa's hands move quickly pressing herbs onto the stone, leaves rustle in the wind, subtle orbit camera move.",
+            "framing": "Medium shot",
+            "camera_movement": "pan_right",
+            "narration": "ఎన్ని మూలికలు వేసినా రక్తం ఆగలేదు."
+          },
+          {
+            "scene": 3,
+            "visual_description": "తన కంటిని తీయడానికి సిద్ధమవ్వడం. కన్నప్ప తన స్వంత కంటిని బాణంతో తీయడానికి బాణాన్ని కంటి వైపు గురిపెట్టాడు. Kannappa, a young South Indian tribal hunter in his mid-20s with wheatish skin, wild unkempt dark hair tied back, wearing simple earth-toned garments, holds a sharp arrow tip close to his own eye with absolute determination and no fear, a glowing divine light illuminating his face.",
+            "motion_prompt": "Kannappa's hand holds the arrow steady near his eye, tears roll down his cheek reflecting the divine light, slow camera push-in.",
+            "framing": "Extreme close-up shot",
+            "camera_movement": "zoom_in",
+            "narration": "తన కన్నే ఇచ్చేయాలని నిర్ణయించుకున్నాడు ఆ బోయవాడు."
+          },
+          {
+            "scene": 4,
+            "visual_description": "కన్ను తీయబోయే క్షణం. కన్నప్ప తన చేత్తో కంటిని తీయడానికి చేయి పైకెత్తగా, ఆకాశం నుండి దివ్య కాంతి ప్రవహిస్తోంది. Kannappa, a young South Indian tribal hunter in his mid-20s with wheatish skin, wild unkempt dark hair tied back, wearing simple earth-toned garments, raises his finger toward his eye as blinding golden divine light breaks through the dark forest canopy above him.",
+            "motion_prompt": "Golden light rays beam down from the sky onto Kannappa, dust particles float in the light, slow upward pan.",
+            "framing": "Low angle shot",
+            "camera_movement": "pan_up",
+            "narration": "కన్ను తీయబోతుండగా అద్భుతం జరిగింది!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "సాక్షాత్కరించిన మహాశివుడు. మహాశివుడు ప్రత్యక్షమై కన్నప్ప చేతిని ప్రేమగా పట్టుకున్నాడు, చుట్టూ దివ్యమైన వెలుతురు ప్రవహిస్తోంది. Lord Shiva with glowing divine aura, majestic and compassionate, gently catches Kannappa's hand just in time, while Kannappa stares in awe with tears of joy. Kannappa, a young South Indian tribal hunter in his mid-20s with wheatish skin, wild unkempt dark hair tied back, wearing simple earth-toned garments.",
+            "motion_prompt": "Shiva's hand gently grips Kannappa's wrist, divine golden light expands and fills the screen, slow camera pull-out.",
+            "framing": "Wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "భక్తికి కరిగి సాక్షాత్కరించాడు మహాదేవుడు! మీరైతే ఏం చేసేవారు?"
+          }
+        ],
+        "final_reveal": "True devotion needs no rituals, only a pure and selfless heart.",
+        "theme": "a story of Lord Shiva and his devotees"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-11T18:30:00+05:30",
+      "label": "evening",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-11/01_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-11/01_short/short.mp4",
+      "duration": 17.84,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-11/01_short/thumbnail.jpg",
+      "video_clips": "1/5",
+      "video_id": "Q9YDkg9GQOk",
+      "url": "https://youtube.com/shorts/Q9YDkg9GQOk",
+      "publish_at": "2026-12-11T18:30:00+05:30",
+      "uploaded_at": "2026-12-11T06:04:26.053044+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Humble Pride of Parashurama",
+        "youtube_title": "రామాయణం Part 9 | పరశురాముడు శ్రీరాముడిని ఎందుకు నిలదీశాడు... 🏹",
+        "description": "పరశురాముడు శ్రీరాముని పరాక్రమాన్ని పరీక్షించడానికి వచ్చి తన దివ్య ధనుస్సును ఇస్తాడు. రాముడు దానిని సంధించినప్పుడు పరశురాముడికి ఆయన నిజ రూపం అర్థమవుతుంది. Watch the divine encounter between Rama and Parashurama in Ramayana Part 9.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#ramayanam",
+          "#ramayana",
+          "#sriram",
+          "#jaisriram",
+          "#ramayanamtelugu",
+          "#bhakti",
+          "#telugudevotional",
+          "#parashurama",
+          "#lordrama",
+          "#telugustories",
+          "#hindumythology",
+          "#epics"
+        ],
+        "tags": [
+          "ramayana",
+          "ramayanam in telugu",
+          "sri rama",
+          "seetha",
+          "hanuman",
+          "ravana",
+          "రామాయణం",
+          "శ్రీరాముడు",
+          "సీతమ్మ",
+          "హనుమంతుడు",
+          "telugu stories",
+          "telugu kathalu",
+          "ramayanam",
+          "ramayana telugu",
+          "parashurama",
+          "lord rama",
+          "shiva dhanus",
+          "mythology stories",
+          "telugu devotional",
+          "ramayana part 9",
+          "hindu epics",
+          "telugu shorts",
+          "sita rama",
+          "mythology in telugu",
+          "puranalu"
+        ],
+        "cover_top": "పరశురాముడి",
+        "cover_big": "కోపానికి కారణమ్?!",
+        "cover_tag": "RAMAYANA • PART 9",
+        "on_screen_hook": "కోపానికి కారణమ్?!",
+        "thumbnail_prompt": "Cinematic close-up of sage Parashurama with blazing eyes holding a massive axe, standing before Young man in his late 20s, noble and serene face, wheatish skin tone, long dark wavy hair tied in a traditional topknot, wearing royal ascetic ochre and cream silk dhotis, golden armlets, necklaces, and earrings, carrying a celestial bow and quiver of arrows on his back; simple dark moody sky top third for text, divine golden light",
+        "hook": "రాముడిని అడ్డుకున్న ఆ మహా యోధుడు ఎవరు?",
+        "story": "The fierce warrior sage Parashurama confronts Rama, furious about the broken Shiva bow, but upon recognizing Rama's true divine form, he yields his celestial weapon and blesses him.",
+        "visual_style": "Cinematic, photorealistic, divine golden hour sunlight, rich traditional Indian colours of ochre, crimson and gold, grand and reverent atmosphere, 9:16 vertical",
+        "main_character": "Young man in his late 20s, noble and serene face, wheatish skin tone, long dark wavy hair tied in a traditional topknot, wearing royal ascetic ochre and cream silk dhotis, golden armlets, necklaces, and earrings, carrying a celestial bow and quiver of arrows on his back.",
+        "main_subject": "Young man in his late 20s, noble and serene face, wheatish skin tone, long dark wavy hair tied in a traditional topknot, wearing royal ascetic ochre and cream silk dhotis, golden armlets, necklaces, and earrings, carrying a celestial bow and quiver of arrows on his back.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Cinematic wide shot of the royal forest pathway at dusk, dusty winds swirling, as the fierce sage Parashurama with matted hair and carrying a mighty battle axe steps forward to block Young man in his late 20s, noble and serene face, wheatish skin tone, long dark wavy hair tied in a traditional topknot, wearing royal ascetic ochre and cream silk dhotis, golden armlets, necklaces, and earrings, carrying a celestial bow and quiver of arrows on his back.",
+            "motion_prompt": "Dust swirls on the ground, sage Parashurama slowly raises his hand, slow camera push-in towards Rama's calm face.",
+            "framing": "medium wide shot",
+            "camera_movement": "zoom_in",
+            "narration": "మహా యోధుడు పరశురాముడు కోపంతో మార్గాన్ని అడ్డుకుంటాడు!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Close-up cinematic shot of sage Parashurama with glowing angry eyes holding out Vishnu's celestial bow towards Young man in his late 20s, noble and serene face, wheatish skin tone, long dark wavy hair tied in a traditional topknot, wearing royal ascetic ochre and cream silk dhotis, golden armlets, necklaces, and earrings, carrying a celestial bow and quiver of arrows on his back, under dramatic golden sunbeams piercing through dark clouds.",
+            "motion_prompt": "The massive bow hums with subtle divine sparks, camera slowly pans right across Parashurama's intense expression.",
+            "framing": "medium close-up",
+            "camera_movement": "pan_right",
+            "narration": "శివ ధనుస్సు భగ్నమైన కోపంతో రాముడిని పరీక్షిసలు వస్తాడు."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Cinematic medium shot of Young man in his late 20s, noble and serene face, wheatish skin tone, long dark wavy hair tied in a traditional topknot, wearing royal ascetic ochre and cream silk dhotis, golden armlets, necklaces, and earrings, carrying a celestial bow and quiver of arrows on his back, effortlessly lifting the celestial bow and stringing an arrow with supreme grace under glowing golden divine light.",
+            "motion_prompt": "The bow glows brightly as Rama effortlessly pulls the string, dust particles sparkle in the light, slow camera zoom-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "క్షణంలో ఆ దివ్య ధనుస్సును సంధించి అందరిని ఆశ్చర్యపరుస్తాడు రాముడు."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Cinematic low angle shot of sage Parashurama bowing in deep reverence with folded hands before Young man in his late 20s, noble and serene face, wheatish skin tone, long dark wavy hair tied in a traditional topknot, wearing royal ascetic ochre and cream silk dhotis, golden armlets, necklaces, and earrings, carrying a celestial bow and quiver of arrows on his back, as divine golden aura emanates from Rama.",
+            "motion_prompt": "Parashurama slowly lowers his head in respect, golden light intensifies around Rama, subtle orbit camera movement.",
+            "framing": "low angle medium shot",
+            "camera_movement": "pan_up",
+            "narration": "తన ఎదుట ఉన్నది సాక్షాత్ శ్రీమహావిష్ణువే అని గ్రహించి నమ్రతతో తలవంచుతాడు."
+          },
+          {
+            "scene": 5,
+            "visual_description": "Cinematic close-up of Young man in his late 20s, noble and serene face, wheatish skin tone, long dark wavy hair tied in a traditional topknot, wearing royal ascetic ochre and cream silk dhotis, golden armlets, necklaces, and earrings, carrying a celestial bow and quiver of arrows on his back, smiling serenely while bestowing a gentle blessing, framed by golden sunset light.",
+            "motion_prompt": "Rama gently smiles, his eyes warm and compassionate, camera slowly pushes in towards his serene face.",
+            "framing": "close-up",
+            "camera_movement": "zoom_in",
+            "narration": "అహంకారాన్ని వీడిన పరశురాముడు దివ్య తేజస్సుతో వెలుగొందే రాముడిని ఆశీర్వదిస్తాడు. తర్వాత ఏం జరిగిందో Part 10 లో... Follow అవ్వండి!"
+          }
+        ],
+        "final_reveal": "Parashurama realizes Rama is Vishnu incarnate and humbly yields his power.",
+        "series": {
+          "id": "ramayana",
+          "name_te": "రామాయణం",
+          "name_en": "Ramayana",
+          "part": 9,
+          "total": 40,
+          "season": 1,
+          "next_title": "అభిషేక నిశ్చయం"
+        },
+        "theme": "series:ramayana"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-11T20:30:00+05:30",
+      "label": "night",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-11/02_part_9",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-11/02_part_9/short.mp4",
+      "duration": 28.5,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-11/02_part_9/thumbnail.jpg",
+      "video_clips": "1/5",
+      "video_id": "JVp7ZcNPYT4",
+      "url": "https://youtube.com/shorts/JVp7ZcNPYT4",
+      "publish_at": "2026-12-11T20:30:00+05:30",
+      "uploaded_at": "2026-12-11T06:02:46.389569+05:30",
+      "thumbnail_set": true
+    }
+  ]
+}
