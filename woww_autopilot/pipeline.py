@@ -389,7 +389,7 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
             font=caption_font(), size=int(production.get("caption_font_size", 86)), layout="short",
         )
     overlay = None
-    if cover_on and not captions:
+    if cover_on and not captions and production.get("cover_in_video", False):
         # No subtitles: only the thumbnail-style title on the opening title card (the Short's cover).
         overlay = render_cover_png(
             video_dir / "cover.png", concept.get("cover_top", ""), concept.get("cover_big", ""),

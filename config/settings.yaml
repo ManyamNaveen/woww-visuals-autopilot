@@ -44,7 +44,8 @@ production:
   clip_seconds: 4          # shorter clips use less of the free GPU quota (5 s clip ~ 105 s of GPU)
   free_video_scenes: [1]   # scenes animated with the free Hugging Face quota ("all" = every scene)
   min_video_clips: 0       # >0 = fail (and retry later) instead of uploading with too few real clips
-  cover_text: true         # thumbnail-style title on the first 1.7 s (no subtitles)
+  cover_text: true         # big Telugu title on the thumbnail (thumbnail.jpg)
+  cover_in_video: false    # true = also show that title over the first 1.7 s of the video (off: clean video, text only on the thumbnail)
   # Thumbnail / title-card text. Fonts are bundled in assets/fonts (free, OFL licence).
   #   clean = white heavy text, soft shadow, dark fade, gold English tagline (default)
   #   bold  = yellow text, black + red double stroke (use font "Timmana", scale 1.7)
