@@ -433,9 +433,6 @@
     }
   ],
   "kaggle": {
-    "jobs": 20,
-    "made": 0,
-    "status": "not started",
-    "error": "Kaggle GPU queue did not start"
+    "status": "nothing to animate"
   }
 }
