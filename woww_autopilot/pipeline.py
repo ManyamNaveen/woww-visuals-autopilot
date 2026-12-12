@@ -200,14 +200,14 @@ def generate_scene_images(concept: dict, video_dir: Path) -> list[Path]:
     return image_paths
 
 
-def kaggle_video_batch(items: list[tuple[dict, Path]]) -> int:
+def kaggle_video_batch(items: list[tuple[dict, Path]]) -> dict:
     """Animate every scene of every (concept, folder) in ONE free Kaggle GPU run.
-    Clips land in <folder>/clips/scene_XX.mp4, which produce_short then uses. Returns clips made."""
+    Clips land in <folder>/clips/scene_XX.mp4, which produce_short then uses. Returns a summary."""
     from woww_autopilot.ai import kaggle_video
 
     if not kaggle_video.available():
         print("  [yellow]Kaggle credentials missing: skipping the Kaggle video batch[/yellow]")
-        return 0
+        return {"status": "no Kaggle credentials"}
     jobs = []
     for n, (concept, folder) in enumerate(items):
         try:
@@ -221,9 +221,11 @@ def kaggle_video_batch(items: list[tuple[dict, Path]]) -> int:
                 jobs.append({"id": f"s{n:02d}_{scene['scene']:02d}", "image": image,
                              "prompt": build_motion_prompt(concept, scene), "output": clip})
     if not jobs:
-        return 0
+        return {"status": "nothing to animate"}
     print(f"[bold]Kaggle video: {len(jobs)} scene clips for {len(items)} Shorts[/bold]")
-    return len(kaggle_video.KaggleVideoBatch().run(jobs))
+    batch = kaggle_video.KaggleVideoBatch()
+    batch.run(jobs)
+    return batch.summary
 
 
 def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> dict:

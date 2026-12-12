@@ -112,6 +112,7 @@ class KaggleVideoBatch:
     # ------------------------------------------------------------------ public
     def run(self, jobs: list[dict]) -> dict[str, Path]:
         """jobs: [{"id", "image": Path, "prompt", "output": Path}] -> {id: clip path} for clips made."""
+        self.summary = {"jobs": len(jobs), "made": 0, "status": "not started"}
         if not jobs:
             return {}
         work = Path(tempfile.mkdtemp(prefix="kaggle_video_"))
@@ -154,6 +155,7 @@ class KaggleVideoBatch:
             self.log(f"  Kaggle: running ({ref}) ...")
             status = self._wait_for_end(ref)
             self.log(f"  Kaggle: {status}")
+            self.summary["status"] = status
 
             out = work / "out"
             out.mkdir()
@@ -174,11 +176,14 @@ class KaggleVideoBatch:
                     Path(job["output"]).parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy(clip, job["output"])
                     made[job["id"]] = Path(job["output"])
+            self.summary.update(made=len(made), gpu_seconds=report.get("total_seconds"),
+                                failed={k: v.get("error", "")[:160] for k, v in report.get("jobs", {}).items() if not v.get("ok")})
             self.log(f"  Kaggle: {len(made)}/{len(jobs)} clips "
                      f"(total {report.get('total_seconds', '?')} s on GPU)")
             return made
         except Exception as error:
             self.log(f"  [yellow]Kaggle video failed: {error}[/yellow]")
+            self.summary["error"] = str(error)[:300]
             return {}
         finally:
             for ref in getattr(self, "_pushed", []):   # keep the Kaggle account tidy

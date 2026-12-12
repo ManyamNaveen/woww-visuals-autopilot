@@ -290,10 +290,12 @@ def daily(
             folder = day_dir(target) / f"{index:02d}_{slugify(entry['concept']['youtube_title'])}"
             pending.append((entry["concept"], folder))
         try:
-            made = kaggle_video_batch(pending)
-            print(f"Kaggle video clips ready: {made}")
+            state["kaggle"] = kaggle_video_batch(pending)   # kept in data/runs/ for troubleshooting
+            print(f"Kaggle video: {state['kaggle']}")
+            save_state(target, state)
         except Exception as error:  # never block the daily posts
             print(f"[yellow]Kaggle video batch failed: {error}[/yellow]")
+            state["kaggle"] = {"error": str(error)[:300]}
 
     # Produce series parts first: they get the scarce free AI video clips (slot times don't change).
     order = sorted(enumerate(zip(slot_list, state["slots"]), start=1),
