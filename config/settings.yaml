@@ -51,7 +51,7 @@ production:
   thumbnail_font_scale: 1.25
   cover_seconds: 0         # 0 = no static title card: the cover text sits on the moving first scene
                            # for 1.7 s (a still first second makes viewers swipe); thumbnail.jpg is still set
-  sound_effects: true      # whoosh on cuts, boom on the reveal
+  sound_effects: false     # whoosh on cuts, boom on the reveal (off: the whoosh sounded like "shh" on every cut)
   captions: false
   caption_font_size: 78
   caption_fonts:           # must contain Telugu glyphs

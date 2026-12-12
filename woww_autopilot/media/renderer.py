@@ -19,7 +19,8 @@ class RenderSpec:
     transitions: tuple = ("fade", "smoothup", "smoothleft", "circleopen", "slideup", "zoomin", "fadeblack", "radial")
 
 
-SHORT_SPEC = RenderSpec(1080, 1920, transition=0.3)
+# Soft dissolves only: wipes (circle, radial, slide) between scenes felt jumpy.
+SHORT_SPEC = RenderSpec(1080, 1920, transition=0.4, transitions=("fade", "dissolve"))
 LONG_SPEC = RenderSpec(1920, 1080, transition=0.6, prescale=1.5, crf=21,
                        transitions=("fade", "dissolve", "smoothleft", "fadeblack"))
 

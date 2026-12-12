@@ -3,6 +3,7 @@
 import json
 import os
 import random
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -172,6 +173,34 @@ def _narrate(
 
 # =============================================================================== Shorts
 
+def _speakable(text: str) -> str:
+    """Narration as one flowing phrase. Edge TTS stops ~0.9 s at every "." / "!" / "...", which
+    sounded like the voice breaking; a comma gives a natural ~0.35 s breath instead ("?" is kept
+    for the question tone)."""
+    text = re.sub(r"\s*(\.\s*){2,}|\s*…\s*", ", ", text or "")
+    text = re.sub(r"\s*[.!।]+(?=\s|$)", ",", text)
+    return re.sub(r"\s+", " ", text).strip(" ,")
+
+
+def _line_starts(lines: list[str], boundaries: list[dict], seconds: float) -> list[float]:
+    """When each line starts inside the single narration take, from Edge's word timings.
+    Falls back to splitting the take by character count if the word counts don't line up."""
+    counts = [len([w for w in line.split() if re.search(r"\w", w)]) for line in lines]
+    if boundaries and sum(counts) == len(boundaries):
+        starts, index = [], 0
+        for count in counts:
+            starts.append(boundaries[min(index, len(boundaries) - 1)]["start"] if index else 0.0)
+            index += count
+        return starts
+    print(f"  [yellow]Word timings ({len(boundaries)}) don't match the script ({sum(counts)} words);"
+          " estimating scene cuts[/yellow]")
+    sizes = [max(len(line), 1) for line in lines]
+    starts, done = [], 0
+    for size in sizes:
+        starts.append(seconds * done / sum(sizes))
+        done += size
+    return starts
+
 def generate_scene_images(concept: dict, video_dir: Path) -> list[Path]:
     """Create (or reuse) images/scene_XX.png for every scene of the concept."""
     production = settings()["production"]
@@ -306,26 +335,34 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
         build_short_thumbnail(hero_source, concept.get("cover_top", ""), concept.get("cover_big", ""), thumb_path,
                               tag=concept.get("cover_tag", ""))
 
-    # 2. Voiceover (fast, energetic)
+    # 2. Voiceover: the whole story in ONE continuous take (no gaps or restarts between lines)
     voice = _voice_name(rng)
-    narrations = [
-        _narrate(scene.get("narration", ""), audio_dir / f"narration_{scene['scene']:02d}.mp3",
-                 voice, voice_cfg.get("rate", "+12%"))
-        for scene in concept["scenes"]
-    ]
+    lines = [_speakable(scene.get("narration", "")) for scene in concept["scenes"]]
+    narration_path, narration_seconds, boundaries = _narrate(
+        ", ".join(line for line in lines if line).replace("?,", "?"), audio_dir / "narration_full.mp3",
+        voice, voice_cfg.get("rate", "+12%"))
+    line_starts = _line_starts(lines, boundaries, narration_seconds) if narration_path else []
 
-    # 3. Fast pacing driven by narration length; first scene gets the punch-in "hook" motion
+    # 3. Scene cuts follow the voice: each scene starts just before its own line is spoken
     scenes: list[Scene] = []
     card_seconds = float(production.get("cover_seconds", 0.9)) if cover_on else 0.0
     if card_seconds:
         scenes.append(Scene(hero_source, "hook", card_seconds + spec.transition))
     lead = len(scenes)  # 1 when the title card opens the video
+    voice_offset = 0.15
+    if narration_path:
+        # Cut points on the narration's timeline; a cut sits mid-dissolve, a beat before the line.
+        cuts = [0.0] + [max(t + voice_offset - 0.2, 0.0) for t in line_starts[1:]]
+        ends = cuts[1:] + [narration_seconds + voice_offset + 0.8]
+        bodies = [max(end - start, 1.0) for start, end in zip(cuts, ends)]
+    else:
+        bodies = [SILENT_SCENE_SECONDS] * total
     for i, scene in enumerate(concept["scenes"]):
-        path, seconds, _boundaries = narrations[i]
-        body = max(MIN_SCENE_SECONDS, seconds + 0.25) if path else SILENT_SCENE_SECONDS
-        body += 0.8 if i == total - 1 else spec.transition
+        body = bodies[i] + (0 if i == total - 1 else spec.transition)
         motion = "hook" if i == 0 and not lead else scene["camera_movement"]
-        scenes.append(Scene(image_paths[i], motion, body, path, video=video_paths[i]))
+        audio = narration_path if i == 0 else None
+        scenes.append(Scene(image_paths[i], motion, body, audio, narration_offset=voice_offset,
+                            video=video_paths[i]))
     last = len(scenes) - 1
 
     duration = total_duration(scenes, spec)
@@ -342,16 +379,8 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
 
     captions = None
     if production.get("captions", True):
-        segments = [
-            (
-                starts[i + lead] + sc.narration_offset,
-                narrations[i][1],
-                concept["scenes"][i]["narration"],
-                narrations[i][2],
-            )
-            for i, sc in enumerate(scenes[lead:])
-            if sc.narration and narrations[i][0]
-        ]
+        segments = [(starts[lead] + voice_offset, narration_seconds, " ".join(lines), boundaries)] \
+            if narration_path else []
         captions = build_captions(
             segments, video_dir / "captions.ass",
             hook_text=concept.get("on_screen_hook", ""), hook_duration=1.8,
