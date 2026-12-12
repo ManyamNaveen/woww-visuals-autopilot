@@ -1,0 +1,441 @@
+{
+  "date": "2026-12-13",
+  "slots": [
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Ganesha's Missing Laddoos",
+        "youtube_title": "లడ్డూలు ఎక్కడ దాచాడు చిన్ని గణేశుడు! 🐘",
+        "description": "అమ్మకు దొరకకుండా లడ్డూలు ఎక్కడ దాచాడో చూడండి. ఈ బుజ్జి గణేశుడి చిలిపి లీల చూడటానికి రెండు కళ్ళు చాలవు! Watch this cute 3D animated moment of little Ganesha hiding his favorite sweets.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#bhakti",
+          "#3danimation",
+          "#ganesha",
+          "#telugustories",
+          "#telugukathalu",
+          "#balganesha",
+          "#animation",
+          "#cute",
+          "#devotional",
+          "#fun",
+          "#indianmythology"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "little ganesha",
+          "bal ganesha",
+          "ganesha shorts",
+          "telugu animation",
+          "cute cartoon",
+          "modak",
+          "mooshika",
+          "funny ganesha",
+          "kids stories telugu",
+          "animated stories",
+          "telugu devotional",
+          "pixar style animation",
+          "baby god stories"
+        ],
+        "cover_top": "లడ్డూలు ఎక్కడ",
+        "cover_big": "దాచాడు?",
+        "cover_tag": "THE HIDDEN LADDOOS",
+        "on_screen_hook": "దాచాడు?",
+        "thumbnail_prompt": "Close-up of little Ganesha with big shining dark eyes looking mischievously while holding a sweet laddo behind his back, warm golden temple courtyard background, 3D Pixar style, simple dark top third for text",
+        "hook": "చిన్ని గణేశుడు లడ్డూలు ఎక్కడ దాచాడో చూడండి!",
+        "story": "Little Ganesha hides all the laddoos inside his own large belly to keep them safe from Mooshika, but his tummy starts glowing and giggling.",
+        "visual_style": "3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home, temple courtyard or Gokulam village. 3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home temple courtyard",
+        "main_character": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a pot belly.",
+        "main_subject": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a pot belly.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a pot belly, standing in a sunny golden temple courtyard holding a tray of laddoos with a mischievous grin.",
+            "motion_prompt": "Little Ganesha looks around slyly while holding the tray, dust motes sparkle in the sunbeams, slow camera push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "చిన్ని గణేశుడు లడ్డూలు ఎక్కడ దాచాడో చూడండి!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a pot belly, hurriedly stuffing round yellow laddoos into his mouth inside a cosy stone kitchen.",
+            "motion_prompt": "Little Ganesha happily munches and stuffs his cheeks, a small round grey mouse with big ears watches from a corner, slow pan right.",
+            "framing": "medium close-up",
+            "camera_movement": "pan_right",
+            "narration": "అమ్మ కంట్లో పడకుండా అన్నీ టకటకా తినేస్తున్నాడు."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a pot belly, trying to hide behind a thin temple pillar with his massive round belly sticking out.",
+            "motion_prompt": "Little Ganesha tries to pull his belly in, his little trunk wiggles in concentration, subtle orbit camera move.",
+            "framing": "wide shot",
+            "camera_movement": "pan_left",
+            "narration": "ఎన్ని దాచినా ఆ బొజ్జ దాచలేకపోతున్నాడు బాబోయ్!"
+          },
+          {
+            "scene": 4,
+            "visual_description": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a pot belly, sitting on the floor as his round tummy suddenly starts glowing with a warm yellow light and making musical giggling sounds.",
+            "motion_prompt": "Little Ganesha's belly glows brightly and vibrates gently, his eyes go wide in surprise, slow push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "అచానకగా ఆ బుజ్జి బొజ్జలోంచి పెద్ద లడ్డూల శబ్దం వస్తోంది!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a pot belly, laughing out loud while holding his glowing tummy as a shower of glittering gold confetti pops out, with Mooshika cheering beside him.",
+            "motion_prompt": "Gold confetti bursts into the air around laughing Ganesha, Mooshika dances happily, slow camera pull-back.",
+            "framing": "medium close-up",
+            "camera_movement": "zoom_out",
+            "narration": "లడ్డూలే కాదు, తన నవ్వులే బయటపడ్డాయి! జై గణేశా!"
+          }
+        ],
+        "final_reveal": "Ganesha's tummy starts glowing and laughing because he ate too many laddoos all at once.",
+        "format": "cute_devotional",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), adorable stylised characters with big expressive eyes, soft global illumination, bright saturated colours, subsurface skin, detailed set, shallow depth of field.",
+        "theme": "little Ganesha and his mouse Mooshika"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-13T07:30:00+05:30",
+      "label": "morning",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/01_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/01_short/short.mp4",
+      "duration": 17.39,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/01_short/thumbnail.jpg",
+      "video_clips": "1/5",
+      "video_id": "icNKIo1FAIM",
+      "url": "https://youtube.com/shorts/icNKIo1FAIM",
+      "publish_at": "2026-12-13T07:30:00+05:30",
+      "uploaded_at": "2026-12-13T02:11:34.836144+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Village Cricket Match Power Cut",
+        "youtube_title": "కరెంట్ పోయిందని సిక్స్ కొట్టలేదా! 🏏",
+        "description": "గ్రామంలో క్రికెట్ మ్యాచ్ జరుగుతుండగా సడన్ గా కరెంట్ పోయింది. చివరకు ఆవు చేసిన అల్లరితో మ్యాచ్ ఎలా ముగిసింది చూడండి. A funny Telugu village cricket match short.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugucomedy",
+          "#3danimation",
+          "#telugustories",
+          "#villagecomedy",
+          "#cricketfunny",
+          "#animatedstories",
+          "#cartoonfunny",
+          "#wowwvisuals",
+          "#funnyanimals"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "telugu comedy",
+          "village cricket",
+          "funny cow",
+          "telugu shorts",
+          "woww visual stories",
+          "animated comedy",
+          "telugu cartoons",
+          "bujji buffalo",
+          "lakshmi cow",
+          "village family"
+        ],
+        "cover_top": "కరెంట్ పోయింది",
+        "cover_big": "మ్యాచ్ ఏమైంది!",
+        "cover_tag": "CRICKET POWER CUT",
+        "on_screen_hook": "మ్యాచ్ ఏమైంది!",
+        "thumbnail_prompt": "Close-up of Ramu in white lungi looking shocked with wide eyes at a glowing cricket bat; bright sunny colours, Pixar 3D style, simple dark top third for text",
+        "hook": "కరెంట్ పోయింది... మ్యాచ్ లాస్ట్ ఓవర్!",
+        "story": "During a village cricket match, a sudden power cut plunges the pitch into darkness, but Lakshmi the cow steps up with a glowing neon bat to finish the game.",
+        "visual_style": "3D animated movie style like a Pixar film, cute cartoon animals and villagers with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village. Bright 3D animated movie style like Pixar, vibrant sunny village colours, cute characters with big expressive eyes",
+        "main_character": "Ramu, a middle-aged farmer with a white lungi, white banian, and a checked towel on his shoulder, big black eyes and an eager funny expression",
+        "main_subject": "Ramu, a middle-aged farmer with a white lungi, white banian, and a checked towel on his shoulder, big black eyes and an eager funny expression",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A bright 3D animated frame of Ramu, a middle-aged farmer with a white lungi, white banian, and a checked towel on his shoulder, holding a cricket bat nervously in a dusty Telugu village playground under a bright blue sky.",
+            "motion_prompt": "Ramu nervously taps the bat on the ground, dust particles float in the bright sunlight, slow camera push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "కరెంట్ పోయింది... మ్యాచ్ లాస్ట్ ఓవర్!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "A bright 3D animated frame of Ramu, a middle-aged farmer with a white lungi, white banian, and a checked towel on his shoulder, standing in pitch darkness as the village lights suddenly turn off during the cricket match.",
+            "motion_prompt": "The village lights blink off into darkness, Ramu gasps with wide exaggerated eyes, slow camera pan-left.",
+            "framing": "medium close-up",
+            "camera_movement": "pan_left",
+            "narration": "అకస్మాత్తుగా ఊళ్లో కరెంట్ మొత్తం కట్ అయింది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "A bright 3D animated frame of Lakshmi the cow with a red tilak and a bell on a red rope, standing near the wicket with a glowing neon cricket bat in her mouth.",
+            "motion_prompt": "Lakshmi the cow wiggles her ears and softly shakes her head, the neon bat glows brightly, slow camera orbit.",
+            "framing": "medium shot",
+            "camera_movement": "pan_right",
+            "narration": "అదే సమయంలో ఆవు బ్యాట్ పట్టుకుని క్రీజులోకి వచ్చింది!"
+          },
+          {
+            "scene": 4,
+            "visual_description": "A bright 3D animated frame of Lakshmi the cow swinging the glowing bat with her mouth, hitting a massive tennis ball high into the village sky.",
+            "motion_prompt": "Lakshmi swings her head, the ball flies up into the bright sky trailing sparks, slow camera push-in.",
+            "framing": "low angle shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఒక్క ఊపు ఊపి బాల్ ని బోర్డు అవతల పడేసింది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "A bright 3D animated frame of Ramu and cheering village kids clapping happily as Lakshmi the cow happily munches on grass with a trophy.",
+            "motion_prompt": "Ramu claps and laughs cheerfully, Lakshmi winks at the camera, slow camera pull-back.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "ఆవు దెబ్బకి మ్యాచ్ మనదే! మీ ఇంట్లో ఆవు ఇలా చేస్తుందా?"
+          }
+        ],
+        "final_reveal": "Lakshmi the cow hit a six with a glowing neon bat to win the cricket match.",
+        "format": "village_comedy",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), cute stylised cartoon characters with big expressive eyes and exaggerated funny expressions, soft global illumination, bright saturated sunny colours, detailed Telugu village set.",
+        "theme": "a village cricket match or school day gone funny"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-13T12:30:00+05:30",
+      "label": "afternoon",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/02_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/02_short/short.mp4",
+      "duration": 15.76,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/02_short/thumbnail.jpg",
+      "video_clips": "1/5",
+      "video_id": "w7BYMy7jkZ8",
+      "url": "https://youtube.com/shorts/w7BYMy7jkZ8",
+      "publish_at": "2026-12-13T12:30:00+05:30",
+      "uploaded_at": "2026-12-13T02:13:24.517190+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Hanuman's Mango Sun",
+        "youtube_title": "హనుమంతుడు పట్టుకున్న ఆ పండు ఏంటి! 🥭",
+        "description": "ఆకాశంలో ఉన్న ఆ పెద్ద పండును అందుకోవడానికి చిన్న హనుమంతుడు ఏం చేశాడో చూడండి. ఈ అల్లరి చిన్నారి కథ మీ మనసు దోచుకుంటుంది! Watch this adorable 3D animated story of little Hanuman's childhood mischief.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#bhakti",
+          "#3danimation",
+          "#hanuman",
+          "#telugustories",
+          "#telugukathalu",
+          "#hanumanji",
+          "#animation",
+          "#cute",
+          "#devotional",
+          "#kids",
+          "#indianmythology"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "little hanuman",
+          "bal hanuman",
+          "hanuman shorts",
+          "telugu animation",
+          "cute cartoon",
+          "mango sun",
+          "mischief stories",
+          "funny hanuman",
+          "kids stories telugu",
+          "animated stories",
+          "telugu devotional",
+          "pixar style animation",
+          "baby god stories"
+        ],
+        "cover_top": "ఆకాశంలో ఆ",
+        "cover_big": "పెద్ద పండు?!",
+        "cover_tag": "THE MANGO SUN",
+        "on_screen_hook": "పెద్ద పండు?!",
+        "thumbnail_prompt": "Close-up of cute little baby Hanuman with big shining eyes reaching up towards a glowing golden sun shaped like a ripe mango, fluffy clouds, 3D Pixar style, simple dark top third for text",
+        "hook": "ఆకాశంలో ఆ పెద్ద పండును చూశావా!",
+        "story": "Little Hanuman mistakes the bright glowing sun for a giant sweet mango and leaps right up into the clouds to grab it.",
+        "visual_style": "3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home, temple courtyard or Gokulam village. 3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy rural Indian village setting",
+        "main_character": "Little Hanuman is an adorable chubby toddler monkey with soft golden fur, big shining dark eyes, a tiny playful tail, a small silk waist cloth, and an innocent cheerful smile.",
+        "main_subject": "Little Hanuman is an adorable chubby toddler monkey with soft golden fur, big shining dark eyes, a tiny playful tail, a small silk waist cloth, and an innocent cheerful smile.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Little Hanuman is an adorable chubby toddler monkey with soft golden fur, big shining dark eyes, a tiny playful tail, a small silk waist cloth, and an innocent cheerful smile, sitting on a rooftop in a green Indian village, pointing excitedly at the bright orange sun.",
+            "motion_prompt": "Little Hanuman points eagerly at the sky while his little tail wags, birds fly past in the background, slow camera push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఆకాశంలో ఆ పెద్ద పండును చూశావా!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Little Hanuman is an adorable chubby toddler monkey with soft golden fur, big shining dark eyes, a tiny playful tail, a small silk waist cloth, and an innocent cheerful smile, licking his lips while looking up at the glowing sun as if it is a juicy ripe mango.",
+            "motion_prompt": "Little Hanuman rubs his tummy hungrily and licks his lips, sun rays glint in his big shining eyes, slow pan up.",
+            "framing": "medium close-up",
+            "camera_movement": "pan_up",
+            "narration": "అది సూర్యుడు కాదండోయ్, భలే తియ్యటి మామిడిపండులా ఉందంటున్నాడు!"
+          },
+          {
+            "scene": 3,
+            "visual_description": "Little Hanuman is an adorable chubby toddler monkey with soft golden fur, big shining dark eyes, a tiny playful tail, a small silk waist cloth, and an innocent cheerful smile, bending his knees and getting ready to jump from a hilltop surrounded by fluffy white clouds.",
+            "motion_prompt": "Little Hanuman bounces up and down on his little feet, wind blows his golden fur softly, slow orbit camera move.",
+            "framing": "wide shot",
+            "camera_movement": "pan_right",
+            "narration": "ఇంకేముంది, ఒక్క ఉరకతో ఆకాశం వైపు దూకిపోయాడు!"
+          },
+          {
+            "scene": 4,
+            "visual_description": "Little Hanuman is an adorable chubby toddler monkey with soft golden fur, big shining dark eyes, a tiny playful tail, a small silk waist cloth, and an innocent cheerful smile, floating playfully among fluffy pink clouds right next to the warm glowing sun.",
+            "motion_prompt": "Little Hanuman reaches out his tiny hands toward the warm glowing sun, clouds drift past slowly, slow push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "మేఘాలన్నీ దాటి సరిగ్గా సూర్యుడి దగ్గరికే వెళ్ళిపోయాడు!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "Little Hanuman is an adorable chubby toddler monkey with soft golden fur, big shining dark eyes, a tiny playful tail, a small silk waist cloth, and an innocent cheerful smile, giggling and holding a real giant sweet mango instead of the sun, sitting happily on a cloud.",
+            "motion_prompt": "Little Hanuman takes a big joyful bite of the giant mango as sweet juice sparkles, camera pulls back gently into the warm sky.",
+            "framing": "medium close-up",
+            "camera_movement": "zoom_out",
+            "narration": "అది పండు కాదని తెలిసి, నవ్వుకుంటూ ఒక మంచినీటి మామిడి పట్టుకొచ్చాడు!"
+          }
+        ],
+        "final_reveal": "Little Hanuman realizes the sun isn't a mango, so he happily grabs a real giant mango from the sky instead.",
+        "format": "cute_devotional",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), adorable stylised characters with big expressive eyes, soft global illumination, bright saturated colours, subsurface skin, detailed set, shallow depth of field.",
+        "theme": "little Hanuman's cute childhood mischief"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-13T18:30:00+05:30",
+      "label": "evening",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/03_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/03_short/short.mp4",
+      "duration": 18.23,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/03_short/thumbnail.jpg",
+      "video_clips": "1/5",
+      "video_id": "ZfOQzqrWxsw",
+      "url": "https://youtube.com/shorts/ZfOQzqrWxsw",
+      "publish_at": "2026-12-13T18:30:00+05:30",
+      "uploaded_at": "2026-12-13T02:15:13.238734+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Village Monsoon Rain Chaos",
+        "youtube_title": "వర్షం వస్తే దున్నపోతు ఏం చేస్తుందో చూడండి! 🐃",
+        "description": "గ్రామంలో సడన్ గా పెద్ద వర్షం కురిసింది. నీళ్ల ట్యాంక్ దగ్గర విచిత్రంగా నిలబడ్డ దున్నపోతును చూసి అందరూ షాక్ అయ్యారు. A funny Telugu village monsoon comedy short.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugucomedy",
+          "#3danimation",
+          "#telugustories",
+          "#villagecomedy",
+          "#buffalo",
+          "#animatedstories",
+          "#cartoonfunny",
+          "#wowwvisuals",
+          "#rainfunny"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "telugu comedy",
+          "village rain",
+          "funny buffalo",
+          "telugu shorts",
+          "woww visual stories",
+          "animated comedy",
+          "telugu cartoons",
+          "bujji buffalo",
+          "bamma",
+          "village family"
+        ],
+        "cover_top": "భారీ వర్షం",
+        "cover_big": "ట్యాంక్ లో ఏముంది!",
+        "cover_tag": "MONSOON BUFFALO",
+        "on_screen_hook": "ట్యాంక్ లో ఏముంది!",
+        "thumbnail_prompt": "Close-up of Bujji the buffalo with a towel on her head holding an umbrella with a funny expression; bright colourful style, simple dark top third for text",
+        "hook": "పెద్ద వర్షం... ఊరంతా నీళ్లే నీళ్లు!",
+        "story": "During a heavy village downpour, Bujji the lazy buffalo refuses to leave the village water tank and instead holds an umbrella for bathing kids.",
+        "visual_style": "3D animated movie style like a Pixar film, cute cartoon animals and villagers with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village. Bright 3D animated movie style like Pixar, vibrant sunny village colours, cute characters with big expressive eyes",
+        "main_character": "Bujji, a lazy black buffalo with a pink towel on her head, big gentle eyes, and a very relaxed funny expression",
+        "main_subject": "Bujji, a lazy black buffalo with a pink towel on her head, big gentle eyes, and a very relaxed funny expression",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A bright 3D animated frame of Bujji, a lazy black buffalo with a pink towel on her head, sitting comfortably inside a large village water tank while heavy rain pours down.",
+            "motion_prompt": "Bujji lazily blinks her big eyes, rain splashes around the tank, slow camera push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "పెద్ద వర్షం పడితే ఊరంతా నీళ్లతో నిండిపోయింది."
+          },
+          {
+            "scene": 2,
+            "visual_description": "A bright 3D animated frame of Bamma in a colourful cotton saree with glasses, holding a wooden stick and looking angrily at the water tank.",
+            "motion_prompt": "Bamma shakes her stick in annoyance, rain drops hit her glasses, slow camera pan-left.",
+            "framing": "medium close-up",
+            "camera_movement": "pan_left",
+            "narration": "బామ్మ ట్యాంక్ దగ్గరికి వచ్చి కోపంగా చూసింది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "A bright 3D animated frame of Bujji the buffalo holding a bright yellow umbrella with her mouth over splashing village children inside the tank.",
+            "motion_prompt": "Bujji tilts the umbrella to block the rain, children splash water happily, slow camera orbit.",
+            "framing": "medium shot",
+            "camera_movement": "pan_right",
+            "narration": "కానీ ఈ దున్నపోతు పిల్లలకు గొడుగు పట్టింది!"
+          },
+          {
+            "scene": 4,
+            "visual_description": "A bright 3D animated frame of Bujji taking a sip of hot tea from a small steel glass held in her hoof while sitting in the water tank.",
+            "motion_prompt": "Bujji happily blows on the hot tea steam, bubbles float in the water, slow camera push-in.",
+            "framing": "low angle shot",
+            "camera_movement": "zoom_in",
+            "narration": "అదే ట్యాంక్ లో కూర్చుని వేడి వేడి చాయ్ తాగుతోంది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "A bright 3D animated frame of Bamma smiling and drinking tea next to Bujji, with village kids laughing under the yellow umbrella.",
+            "motion_prompt": "Bamma laughs and pats Bujji's head, steam rises from the tea glasses, slow camera pull-back.",
+            "framing": "wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "ఇది చూసి బామ్మ కూడా నవ్వేసింది. మీరైతే ఏం చేసేవారు?"
+          }
+        ],
+        "final_reveal": "Bujji the buffalo was relaxing in the village water tank and drinking hot tea with the kids.",
+        "format": "village_comedy",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), cute stylised cartoon characters with big expressive eyes and exaggerated funny expressions, soft global illumination, bright saturated sunny colours, detailed Telugu village set.",
+        "theme": "a power cut, rain or festival chaos in the village"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-13T21:00:00+05:30",
+      "label": "night",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/04_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/04_short/short.mp4",
+      "duration": 15.9,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-13/04_short/thumbnail.jpg",
+      "video_clips": "1/5",
+      "video_id": "7HqV0V9in24",
+      "url": "https://youtube.com/shorts/7HqV0V9in24",
+      "publish_at": "2026-12-13T21:00:00+05:30",
+      "uploaded_at": "2026-12-13T02:16:58.824536+05:30",
+      "thumbnail_set": true
+    }
+  ],
+  "kaggle": {
+    "jobs": 20,
+    "made": 0,
+    "status": "not started",
+    "error": "Kaggle GPU queue did not start"
+  }
+}
