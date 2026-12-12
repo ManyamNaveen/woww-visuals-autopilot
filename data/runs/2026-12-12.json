@@ -104,8 +104,8 @@
         "theme": "a famous Indian temple's unexplained secret, told as its traditional legend"
       },
       "attempts": 0,
-      "slot_time": "2026-12-12T18:30:00+05:30",
-      "label": "evening",
+      "slot_time": "2026-12-12T07:30:00+05:30",
+      "label": "morning",
       "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-12/01_short",
       "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-12/01_short/short.mp4",
       "duration": 19.38,
@@ -229,8 +229,8 @@
         "theme": "series:ramayana"
       },
       "attempts": 0,
-      "slot_time": "2026-12-12T20:30:00+05:30",
-      "label": "night",
+      "slot_time": "2026-12-12T12:30:00+05:30",
+      "label": "afternoon",
       "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-12/02_part_10",
       "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-12/02_part_10/short.mp4",
       "duration": 26.43,
@@ -241,6 +241,240 @@
       "publish_at": "2026-12-12T20:30:00+05:30",
       "uploaded_at": "2026-12-12T03:14:37.612072+05:30",
       "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Ganesha and the Missing Laddu",
+        "youtube_title": "చిన్ని గణేశుడు మోదకాలు ఎక్కడ దాచాడు! 🐘",
+        "description": "అమ్మకు దొరకకుండా మోదకాలను ఎక్కడ దాచాడో చూడండి. ఈ చిన్ని లీల చూసి మీరు నవ్వుకోకుండా ఉండలేరు! A cute and funny 3D animated moment of little Ganesha hiding his favourite sweets.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#bhakti",
+          "#3danimation",
+          "#ganesha",
+          "#balganesha",
+          "#telugustories",
+          "#telugukathalu",
+          "#animation",
+          "#cute",
+          "#devotional",
+          "#trending"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "bal ganesha",
+          "ganesh leela",
+          "telugu shorts",
+          "cute animation",
+          "3d cartoon",
+          "lord ganesha",
+          "parvati amma",
+          "funny stories",
+          "telugu devotional",
+          "animated shorts",
+          "kids stories",
+          "indian mythology",
+          "sweet moments",
+          "animated videos",
+          "viral shorts",
+          "popular stories",
+          "latest shorts",
+          "best telugu shorts",
+          "devotional shorts",
+          "mythology shorts",
+          "animated tales",
+          "fun stories",
+          "telugu entertainment",
+          "family shorts",
+          "short stories"
+        ],
+        "cover_top": "మోదకాలు",
+        "cover_big": "ఎక్కడ దాచాడు?",
+        "cover_tag": "THE HIDDEN LADDU",
+        "on_screen_hook": "ఎక్కడ దాచాడు?",
+        "thumbnail_prompt": "Close-up of little Ganesha with a cute chubby elephant head, tiny curled trunk, big shining dark eyes, and a mischievous smile holding a glowing modaka; bright warm colors, Pixar style 3D animation, simple dark top third for text.",
+        "hook": "చిన్ని గణేశుడు మోదకాలు ఎక్కడ దాచాడో చూడండి!",
+        "story": "Little Ganesha hides all the delicious modaks behind his back, but his big round belly gives him away instantly when Parvati Amma arrives.",
+        "visual_style": "3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home, temple courtyard or Gokulam village. Pixar style 3D animation, bright warm colors, soft golden light, cozy Indian heavenly courtyard, highly detailed textures, vibrant and cute",
+        "main_character": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, a small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a soft pot belly.",
+        "main_subject": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, a small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a soft pot belly.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A bright 3D animated cozy temple courtyard where little Ganesha, a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, a small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a soft pot belly, sneaks around with a plate of sweet modaks.",
+            "motion_prompt": "Little Ganesha tiptoes across the courtyard holding a glowing golden plate of sweets, camera slowly pushes in on his mischievous face.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "అమ్మ తినొద్దన్న మోదకాలపై చిన్ని గణేశుడి కన్ను పడింది!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Inside a sunlit pillared hall, little Ganesha, a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, a small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a soft pot belly, quickly tries to hide a sweet behind his back.",
+            "motion_prompt": "Little Ganesha hurriedly stuffs a sweet behind his back, his trunk twitching in excitement, subtle pan left as he looks around.",
+            "framing": "medium close-up",
+            "camera_movement": "pan_left",
+            "narration": "ఎవరికీ తెలియకుండా అన్ని మోదకాలను వెనక్కి దాచేస్తున్నాడు బాబు."
+          },
+          {
+            "scene": 3,
+            "visual_description": "In the golden temple courtyard, little Ganesha, a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, a small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a soft pot belly, stands totally still pretending to be an innocent statue.",
+            "motion_prompt": "Little Ganesha freezes completely still like a statue while holding his breath, camera slowly pans right across the sunny courtyard.",
+            "framing": "wide shot",
+            "camera_movement": "pan_right",
+            "narration": "అమ్మ వచ్చేసరికి అమాయకంగా నిలబడి పోయాడు మన దేవుడు."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Parvati Amma enters the sunny courtyard with a loving smile, looking at little Ganesha, a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, a small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a soft pot belly.",
+            "motion_prompt": "Parvati Amma gently walks into the frame with a warm smile, looking directly at Ganesha, slow push-in on her smiling face.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "అమ్మ దగ్గరకు రాగానే గణేశుడి గుండెల్లో రైళ్లు పరిగెడుతున్నాయి!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "In the bright golden courtyard, little Ganesha, a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, a small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a soft pot belly, laughs nervously as a sweet drops right out of his big round belly.",
+            "motion_prompt": "A sweet rolls out from behind his pot belly onto the floor, Ganesha giggles covering his mouth, slow zoom out on the cute moment.",
+            "framing": "close-up",
+            "camera_movement": "zoom_out",
+            "narration": "కానీ పెద్ద పొట్టలో దాచిన మోదకం కింద పడిపోయింది! మీ ఇంట్లో ఇలాంటి అల్లరి చిన్ని గణేశుడు ఎవరు?"
+          }
+        ],
+        "final_reveal": "A sweet rolls out from behind his pot belly onto the floor, giving away his hiding spot.",
+        "format": "cute_devotional",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), adorable stylised characters with big expressive eyes, soft global illumination, bright saturated colours, subsurface skin, detailed set, shallow depth of field.",
+        "theme": "little Ganesha with Parvati Amma and Shiva"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-12T18:30:00+05:30",
+      "label": "evening",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-12/03_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-12/03_short/short.mp4",
+      "duration": 21.06,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-12/03_short/thumbnail.jpg",
+      "video_clips": "5/5",
+      "video_id": "yB2bj6plxu8",
+      "url": "https://youtube.com/shorts/yB2bj6plxu8",
+      "publish_at": "2026-12-12T19:50:53.804108+05:30",
+      "uploaded_at": "2026-12-12T17:30:57.907676+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Bujji Buffalo Blocks The Bath",
+        "youtube_title": "నీళ్ల ట్యాంక్ లో బుజ్జి దున్నపోతు స్నానం! 🐃",
+        "description": "గ్రామంలో నీళ్ల ట్యాంక్ లో కూర్చున్న దున్నపోతును బయటికి తీయడానికి రైతులు నానా తంటాలు పడ్డారు. చివరికి బమ్మ చెప్పిన చిన్న ఐడియాతో అది ఎలా బయటికి వచ్చింది చూడండి! Watch this funny Telugu village comedy short.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugucomedy",
+          "#3danimation",
+          "#telugustories",
+          "#funny",
+          "#villagecomedy",
+          "#cartoon",
+          "#animatedshorts",
+          "#bujji",
+          "#comedy"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "telugu comedy",
+          "village comedy",
+          "bujji buffalo",
+          "telugu cartoon shorts",
+          "funny animals",
+          "bamma comedy",
+          "animated telugu stories",
+          "woww visuals"
+        ],
+        "cover_top": "నీళ్ల ట్యాంకులో",
+        "cover_big": "దున్నపోతు!",
+        "cover_tag": "THE BUFFALO BATH",
+        "on_screen_hook": "దున్నపోతు!",
+        "thumbnail_prompt": "Close-up of Bujji the lazy black buffalo with a towel on her head soaking happily in a bright blue village water tank, wide funny grin, big expressive eyes, bright sunny colours, vibrant Telugu village background, Pixar 3D style; simple dark top third for text",
+        "hook": "నీళ్ల ట్యాంకులో దిగి కూర్చుంది మన బుజ్జి దున్నపోతు!",
+        "story": "Bujji the lazy buffalo refuses to leave the village water tank, blocking everyone's water supply until Bamma brings out her favorite thing.",
+        "visual_style": "3D animated movie style like a Pixar film, cute cartoon animals and villagers with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village. Pixar-style 3D animation, bright sunny colors, vibrant Telugu village atmosphere, high contrast, cute and expressive characters with big eyes",
+        "main_character": "Bujji the buffalo: a lazy, chubby black buffalo with big expressive round eyes, wearing a small folded white towel on her head.",
+        "main_subject": "Bujji the buffalo sitting happily inside a big village water tank.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A 3D animated Pixar-style wide shot of a bright sunny Telugu village courtyard. Bujji the buffalo, a lazy black buffalo with a folded white towel on her head, sits comfortably inside a large concrete water tank, splashing water happily with a huge grin.",
+            "motion_prompt": "Bujji splashes water with her front hoof, droplets sparkle in the sunlight, slow camera push-in.",
+            "framing": "medium wide shot",
+            "camera_movement": "zoom_in",
+            "narration": "నీళ్ల ట్యాంకులో దిగి కూర్చుంది మన బుజ్జి దున్నపోతు!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "A 3D animated medium shot of Ramu the farmer, wearing a white lungi and banian with a towel on his shoulder, standing by the water tank with big exaggerated angry eyes, waving his hands and shouting at Bujji.",
+            "motion_prompt": "Ramu waves his hands angrily and taps his foot, Bujji ignores him and closes her eyes lazily, slow pan right.",
+            "framing": "medium shot",
+            "camera_movement": "pan_right",
+            "narration": "బయటికి రా అంటే ఎంతకూ కదలదు మహా మొండిఘటం!"
+          },
+          {
+            "scene": 3,
+            "visual_description": "A 3D animated close-up of Kodi Rani the hen and Lakshmi the cow standing near the water tank, looking bewildered with wide eyes and open beaks and mouths.",
+            "motion_prompt": "Kodi Rani flaps her wings in frustration while Lakshmi the cow shakes her head slowly, subtle orbit camera.",
+            "framing": "close-up",
+            "camera_movement": "zoom_out",
+            "narration": "గ్రామం మొత్తానికి నీళ్లు బంద్‌ కావడంతో అందరూ టెన్షన్‌ పడ్డారు."
+          },
+          {
+            "scene": 4,
+            "visual_description": "A 3D animated medium shot of Bamma, a sweet strict grandma in a colourful cotton saree and glasses, walking firmly towards the water tank carrying a small wooden bucket with a knowing smile.",
+            "motion_prompt": "Bamma walks forward with a determined stride, adjusting her glasses, slow camera push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఇక లాభం లేదంటూ రంగంలోకి దిగింది మన బామ్మ!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "A 3D animated wide shot of Bujji the buffalo instantly jumping out of the water tank with wide sparkling eyes, eagerly following Bamma who is holding up a fresh bunch of green grass.",
+            "motion_prompt": "Bujji leaps out of the water tank with a joyful splash, following the grass in Bamma's hand, slow pan up.",
+            "framing": "wide shot",
+            "camera_movement": "pan_up",
+            "narration": "బామ్మ పచ్చని గడ్డి చూపించగానే చిటికెలో బయటికి వచ్చేసింది! మీరైతే ఏం చేసేవారు?"
+          }
+        ],
+        "final_reveal": "Bujji jumped out instantly the moment Bamma showed her a fresh bundle of green grass.",
+        "format": "village_comedy",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), cute stylised cartoon characters with big expressive eyes and exaggerated funny expressions, soft global illumination, bright saturated sunny colours, detailed Telugu village set.",
+        "theme": "the village animals reacting to a very Telugu-home situation"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-12T21:00:00+05:30",
+      "label": "night",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-12/04_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-12/04_short/short.mp4",
+      "duration": 19.07,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-12/04_short/thumbnail.jpg",
+      "video_clips": "3/5",
+      "video_id": "YnYpjPuw3Rs",
+      "url": "https://youtube.com/shorts/YnYpjPuw3Rs",
+      "publish_at": "2026-12-12T21:00:00+05:30",
+      "uploaded_at": "2026-12-12T17:32:55.511241+05:30",
+      "thumbnail_set": true
     }
-  ]
+  ],
+  "kaggle": {
+    "jobs": 10,
+    "made": 8,
+    "status": "COMPLETE",
+    "gpu_seconds": 774,
+    "failed": {
+      "s01_04": "384x672: CUDA out of memory. Tried to allocate 414.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 230.81 MiB is free. Including non-PyTorch memory, th",
+      "s01_05": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this "
+    }
+  }
 }
