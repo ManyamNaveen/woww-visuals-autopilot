@@ -83,7 +83,9 @@ def build_metadata(concept: dict) -> dict:
             title = f"{title} #shorts"
 
     meta = concept.get("series") or {}
-    footer = (yt.get("description_footer_series") if meta else None) or yt.get("description_footer", "")
+    fmt_footer = next((f.get("description_footer") for f in settings()["content"].get("formats") or []
+                       if f.get("id") == concept.get("format")), None)
+    footer = (yt.get("description_footer_series") if meta else None) or fmt_footer or yt.get("description_footer", "")
     footer = footer.strip()
     series_line = ""
     if meta:

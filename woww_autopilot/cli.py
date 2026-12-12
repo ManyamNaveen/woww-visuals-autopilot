@@ -105,7 +105,7 @@ def make(
     concept_file: Path = typer.Option(None, help="Reuse a concepts JSON instead of calling Gemini"),
 ):
     """Produce finished Shorts locally (no upload) into outputs/test/."""
-    from woww_autopilot.ai.concept_generator import generate_concepts
+    from woww_autopilot.ai.concept_generator import generate_daily_concepts
     from woww_autopilot.pipeline import produce_short, slugify
     from woww_autopilot.scheduler import recent_titles
 
@@ -116,7 +116,7 @@ def make(
         concepts = data[:count]
     else:
         print("[cyan]Generating concepts with Gemini...[/cyan]")
-        concepts = generate_concepts(count, avoid_titles=recent_titles())
+        concepts = generate_daily_concepts(count, avoid_titles=recent_titles())
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     for index, concept in enumerate(concepts, start=1):
@@ -236,7 +236,9 @@ def daily(
     no_upload: bool = typer.Option(False, "--no-upload", help="Produce videos but skip uploading"),
 ):
     """Full daily run: concepts → 5 Shorts → upload & schedule at the best slots. Safe to re-run."""
-    from woww_autopilot.ai.concept_generator import generate_concepts, pick_themes
+    from woww_autopilot.ai.concept_generator import (
+        format_by_id, generate_concepts, generate_daily_concepts, pick_themes,
+    )
     from woww_autopilot.pipeline import produce_short, slugify
     from woww_autopilot.scheduler import (
         add_history, channel_tz, cleanup_old_runs, day_dir, load_state,
@@ -267,7 +269,7 @@ def daily(
         n_series = max(min(series.per_day() - planned_series, needed), 0)
         n_single = needed - n_series
         print(f"Generating {n_single} stories + {n_series} series parts...")
-        concepts = generate_concepts(n_single, avoid_titles=recent_titles()) if n_single else []
+        concepts = generate_daily_concepts(n_single, avoid_titles=recent_titles()) if n_single else []
         if n_series:
             # Series parts go last = evening / night prime-time slots.
             concepts += generate_series_concepts(series.next_episodes(n_series))
@@ -334,7 +336,9 @@ def daily(
                     print("[yellow]Series part kept; it will be retried on the next run.[/yellow]")
                 elif entry["attempts"] < 2:
                     try:
-                        entry["concept"] = generate_concepts(1, themes=pick_themes(1), avoid_titles=recent_titles())[0]
+                        fmt = format_by_id(entry["concept"].get("format"))
+                        entry["concept"] = generate_concepts(1, themes=pick_themes(1, fmt), avoid_titles=recent_titles(),
+                                                             fmt=fmt)[0]
                         entry["status"] = "planned"
                         print("[yellow]Replaced the concept; it will be retried on the next run.[/yellow]")
                     except Exception as concept_error:

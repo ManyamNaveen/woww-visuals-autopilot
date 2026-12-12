@@ -4,12 +4,14 @@ channel:
   language: "te"           # YouTube video/audio language (te = Telugu, en = English)
   timezone: "Asia/Kolkata"
 
-# 2 Shorts per day (Dec 2026): 5 a day of similar AI videos got 0 views; fewer, better Shorts get
-# tested properly by YouTube. Evening IST = peak Telugu viewing (and family devotional time).
+# 4 Shorts per day (Dec 13 2026): 2 cute devotional cartoons (A) + 2 village comedies (B),
+# interleaved A, B, A, B in this slot order (morning = devotional time, night = comedy).
 schedule:
   slots:
+    - { time: "07:30", label: "morning" }
+    - { time: "12:30", label: "afternoon" }
     - { time: "18:30", label: "evening" }
-    - { time: "20:30", label: "night" }
+    - { time: "21:00", label: "night" }
   min_lead_minutes: 20     # a slot closer than this is pushed later
   late_gap_minutes: 60     # spacing between pushed (late) uploads
 
@@ -26,7 +28,7 @@ long_video:
   hashtags: ["#telugu", "#surreal", "#aiart", "#imagination"]
 
 production:
-  daily_target: 2
+  daily_target: 4
   aspect_ratio: "9:16"
   resolution: "1080x1920"
   image_width: 720         # Cloudflare FLUX output, upscaled to 1080x1920
@@ -95,6 +97,61 @@ content:
   language_mode: "telugu_bilingual"
   required_hashtags: ["#shorts", "#telugu", "#telugushorts", "#bhakti", "#telugudevotional"]
   max_hashtags: 15         # YouTube ignores ALL hashtags on a video with more than 60; ~15 is the sweet spot
+  # Content formats for the standalone Shorts (Dec 13 2026, modelled on Telugu AI Shorts with
+  # millions of views: cute 3D cartoon characters, one funny/sweet idea, bright colours).
+  # Each format overrides niche/style/themes/avoid/hashtags/footer below; rules = story rules in
+  # woww_autopilot/prompts/shorts_concepts.py (FORMAT_RULES).
+  formats:
+    - id: cute_devotional
+      per_day: 2
+      rules: cute_devotional
+      niche: "cute, funny and heart-warming 3D cartoon moments of little Bal Ganesha and baby Krishna"
+      style: "3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home, temple courtyard or Gokulam village"
+      render_style: "High-quality 3D animated movie frame (Pixar-like CGI), adorable stylised characters with big expressive eyes, soft global illumination, bright saturated colours, subsurface skin, detailed set, shallow depth of field."
+      required_hashtags: ["#shorts", "#telugu", "#telugushorts", "#bhakti", "#3danimation"]
+      themes:
+        - "little Ganesha and his love for modakas / laddus"
+        - "little Ganesha and his mouse Mooshika"
+        - "little Ganesha with Parvati Amma and Shiva"
+        - "little Ganesha and brother Kartikeya"
+        - "baby Krishna stealing butter (vennela donga) and mother Yashoda"
+        - "baby Krishna with his cows, calves and the Gokulam gopalas"
+        - "baby Krishna's flute and the animals of Gokulam"
+        - "little Hanuman's cute childhood mischief"
+        - "a festival morning (Vinayaka Chavithi, Krishnashtami, Sankranti, Diwali) with little Ganesha or Krishna"
+      avoid:
+        - "mocking, vulgar or disrespectful portrayals of gods (playful and loving is fine)"
+        - "presenting the cute moment as real scripture"
+        - "scary scenes, curses or fear"
+        - "copyrighted characters and music"
+        - "caste or communal themes"
+      description_footer: |
+        చిన్ని గణేశుడు, చిన్ని కృష్ణుడి ముద్దు ముద్దు కథలు — ప్రతిరోజూ! మీ కుటుంబంతో షేర్ చేయండి 🙏
+        Cute 3D AI animated moments of little Ganesha and baby Krishna, by WOWW VISUALS.
+    - id: village_comedy
+      per_day: 2
+      rules: village_comedy
+      niche: "funny 3D cartoon Telugu village comedy with talking animals and a village family"
+      style: "3D animated movie style like a Pixar film, cute cartoon animals and villagers with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village"
+      render_style: "High-quality 3D animated movie frame (Pixar-like CGI), cute stylised cartoon characters with big expressive eyes and exaggerated funny expressions, soft global illumination, bright saturated sunny colours, detailed Telugu village set."
+      required_hashtags: ["#shorts", "#telugu", "#telugushorts", "#telugucomedy", "#3danimation"]
+      themes:
+        - "a role reversal between village animals and people"
+        - "the village animals reacting to a very Telugu-home situation"
+        - "Bamma (grandma) and the naughty kids"
+        - "a lazy or clever animal outsmarting the farmer"
+        - "a power cut, rain or festival chaos in the village"
+        - "the animals copying what the humans do"
+        - "a village cricket match or school day gone funny"
+        - "a talking animal's funny problem (diet, beauty, job, phone)"
+      avoid:
+        - "insults, body shaming or vulgar jokes"
+        - "politics, caste or religion jokes"
+        - "cruelty to animals"
+        - "copyrighted characters and music"
+      description_footer: |
+        మన పల్లెటూరి సరదా కథలు — మాట్లాడే జంతువులతో! నవ్వొస్తే షేర్ చేయండి 😂
+        Funny 3D AI animated Telugu village comedy, by WOWW VISUALS.
   # The channel's audience came from devotional / epic content (Ramayana Short = 55.8k views);
   # generic AI stories got 0 views. Stay in this niche.
   niche: "short devotional and mythological Telugu stories (epics, gods, temples, great devotees)"
@@ -128,7 +185,7 @@ content:
 # When a series ends, the next one starts; after the last, it starts again from the first
 # (season 2). The standalone stories keep running alongside, so posting never stops.
 series:
-  enabled: true
+  enabled: false           # paused Dec 13 2026 for the cartoon formats (progress is kept)
   per_day: 1               # of the daily Shorts, this many are series parts (the last slot)
   order:
     - id: ramayana

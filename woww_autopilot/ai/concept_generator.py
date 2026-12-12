@@ -7,14 +7,39 @@ from woww_autopilot.config import settings
 from woww_autopilot.prompts.shorts_concepts import CAMERA_MOTIONS, build_concept_prompt
 
 
-def pick_themes(count: int) -> list[str]:
-    themes = list(settings()["content"].get("themes") or [])
+def pick_themes(count: int, fmt: dict | None = None) -> list[str]:
+    themes = list((fmt or settings()["content"]).get("themes") or [])
     if not themes:
         return []
     random.shuffle(themes)
     while len(themes) < count:
         themes += themes
     return themes[:count]
+
+
+def content_formats() -> list[dict]:
+    """The channel's content formats (content.formats in settings); empty = one default format."""
+    return [f for f in settings()["content"].get("formats") or [] if f.get("per_day", 1) > 0]
+
+
+def format_by_id(format_id: str | None) -> dict | None:
+    return next((f for f in content_formats() if f.get("id") == format_id), None)
+
+
+def daily_formats(count: int) -> list[dict | None]:
+    """Which format each of the day's standalone Shorts uses, interleaved (A, B, A, B)."""
+    formats = content_formats()
+    if not formats:
+        return [None] * count
+    queues = [[f] * int(f.get("per_day", 1)) for f in formats]
+    order = []
+    while any(queues):
+        for queue in queues:
+            if queue:
+                order.append(queue.pop())
+    while len(order) < count:
+        order += order
+    return order[:count]
 
 
 def _clean_json(text: str) -> dict:
@@ -45,7 +70,7 @@ def to_telugu_script(text: str) -> str:
     return "".join(out)
 
 
-def _normalise(concept: dict) -> dict:
+def _normalise(concept: dict, fmt: dict | None = None) -> dict:
     for key in ("youtube_title", "description", "cover_top", "cover_big", "on_screen_hook"):
         if isinstance(concept.get(key), str):
             concept[key] = to_telugu_script(concept[key])
@@ -66,7 +91,7 @@ def _normalise(concept: dict) -> dict:
         for tag in concept.get("hashtags") or []
         if tag and tag.strip().lstrip("#")
     ]
-    required = settings()["content"].get("required_hashtags") or ["#shorts"]
+    required = (fmt or {}).get("required_hashtags") or settings()["content"].get("required_hashtags") or ["#shorts"]
     required_lower = {r.lower() for r in required}
     extra = [h for h in hashtags if h.lower() not in required_lower]
     # YouTube ignores ALL hashtags on a video that has more than 60; 15 is the useful maximum.
@@ -86,12 +111,21 @@ def _normalise(concept: dict) -> dict:
     concept["cover_tag"] = "".join(c for c in (concept.get("cover_tag") or "") if ord(c) < 128).strip().upper()[:32]
     if concept.get("main_character") and not concept.get("main_subject"):
         concept["main_subject"] = concept["main_character"]
+    if fmt:
+        concept["format"] = fmt.get("id")
+        concept["render_style"] = fmt.get("render_style", "")
+        # The format's look always wins over whatever style wording Gemini wrote.
+        concept["visual_style"] = f"{fmt.get('style', '')}. {concept.get('visual_style', '')}".strip(" .")
 
     wanted = int(settings()["production"].get("scenes_per_short", 7))
     scenes = concept.get("scenes")
     if not isinstance(scenes, list) or len(scenes) < min(5, wanted):
         raise ValueError(f"Concept '{title}' must contain {wanted} scenes")
     scenes = concept["scenes"] = scenes[:wanted]
+
+    words = sum(len((s.get("narration") or "").split()) for s in scenes if isinstance(s, dict))
+    if words < 6 * len(scenes):   # ~14 s thin stories with vague lines; aim is 8-12 words a line
+        raise ValueError(f"Concept '{title}' narration too thin ({words} words)")
 
     for index, scene in enumerate(scenes, start=1):
         scene["scene"] = index
@@ -216,25 +250,28 @@ def generate_concepts(
     count: int = 3,
     themes: list[str] | None = None,
     avoid_titles: list[str] | None = None,
+    fmt: dict | None = None,
 ) -> list[dict]:
-    """Generate and validate original WOWW VISUALS concepts."""
+    """Generate and validate original WOWW VISUALS concepts (all in one format, if given)."""
 
     if count < 1:
         raise ValueError("Concept count must be at least 1")
 
     content = settings()["content"]
+    source = {**content, **(fmt or {})}
     if themes is None:
-        themes = pick_themes(count)
+        themes = pick_themes(count, fmt)
 
     prompt = build_concept_prompt(
         count,
         themes=themes,
         avoid_titles=avoid_titles,
-        niche=content.get("niche", ""),
-        style=content.get("style", ""),
-        avoid=content.get("avoid"),
+        niche=source.get("niche", ""),
+        style=source.get("style", ""),
+        avoid=source.get("avoid"),
         language_mode=content.get("language_mode", "english"),
         scenes=int(settings()["production"].get("scenes_per_short", 7)),
+        rules=source.get("rules", "devotional"),
     )
 
     client = get_gemini_client()
@@ -246,7 +283,7 @@ def generate_concepts(
             concepts = data.get("concepts") if isinstance(data, dict) else data
             if not isinstance(concepts, list) or len(concepts) < count:
                 raise ValueError(f"Expected {count} concepts in Gemini response")
-            concepts = [_normalise(c) for c in concepts[:count]]
+            concepts = [_normalise(c, fmt) for c in concepts[:count]]
             seen = list(avoid_titles or [])
             for concept in concepts:
                 clash = _similar_title(concept["youtube_title"], seen)
@@ -261,3 +298,17 @@ def generate_concepts(
             print(f"Concept validation failed, regenerating: {error}")
 
     raise RuntimeError(f"Could not get valid concepts from Gemini: {last_error}")
+
+
+def generate_daily_concepts(count: int, avoid_titles: list[str] | None = None) -> list[dict]:
+    """The day's standalone Shorts, format by format, in interleaved slot order (A, B, A, B)."""
+    plan = daily_formats(count)
+    seen = list(avoid_titles or [])
+    by_format: dict = {}
+    for fmt in plan:
+        key = (fmt or {}).get("id")
+        if key not in by_format:
+            wanted = sum(1 for f in plan if (f or {}).get("id") == key)
+            by_format[key] = generate_concepts(wanted, avoid_titles=seen, fmt=fmt)
+            seen += [c["youtube_title"] for c in by_format[key]]
+    return [by_format[(fmt or {}).get("id")].pop(0) for fmt in plan]

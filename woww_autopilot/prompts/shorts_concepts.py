@@ -19,6 +19,72 @@ LANGUAGE RULES (very important — the audience is Telugu speakers):
 }
 
 
+# Story rules per content format (config: content.formats[].rules). "devotional" is the default
+# (used by the epic series too).
+FORMAT_RULES = {
+    "devotional": """
+- Story types: devotional and mythological stories Telugu families love: lesser-known moments of
+  the Ramayana, Mahabharata and Bhagavatam, stories of Hanuman, Shiva, Krishna, Ganesha,
+  Venkateswara and Ayyappa, legends and mysteries of famous Telugu and Indian temples, great
+  devotees and sages. Real, traditional stories only, told with devotion.
+- Hook examples: "రావణుడు సీతను ఎందుకు ముట్టుకోలేదు?" or "ఈ గుడి తలుపులు రాత్రి ఎందుకు మూయరు?"
+- NAME the real characters and the place (e.g. "చ్యవన మహర్షి", "భద్రాచలం రామదాసు") in the first two
+  lines, and include at least one specific, surprising detail from the tradition, so the viewer
+  learns something real and wants to share it. Vague stories ("ఒక రుషి...") are not allowed.
+- EPIC / MYTHOLOGY stories: retell a real episode faithfully (no invented events), with reverence
+  and grandeur, like a great storyteller. Pick a lesser-known or emotional moment and open on its
+  most dramatic instant. Gods and heroes look divine, dignified and traditional; never comic,
+  never altered. The final line gives the episode's meaning or a thought-provoking question.
+- visual_description: a photorealistic, cinematic film frame.
+""",
+    # Format A: cute 3D cartoon devotional (little Ganesha / little Krishna). Sweet, funny, shareable.
+    "cute_devotional": """
+- FORMAT: a cute, funny, heart-warming 3D-animated moment of LITTLE Bal Ganesha or LITTLE baby
+  Krishna (bal leela), the kind of Short a Telugu family forwards on WhatsApp with "చూడండి ఎంత ముద్దుగా ఉందో".
+  Audience: everyone (families, adults, devotees), NOT a toddler/nursery video.
+- One simple, instantly understood situation with a sweet or funny twist, e.g. little Ganesha
+  hiding modakas from Parvati Amma and getting caught by his own big belly; Mooshika trying to
+  carry chubby Ganesha; baby Krishna stealing butter while Yashoda watches; Krishna's flute
+  making the cows dance; Ganesha and Kartikeya racing; little Hanuman trying to grab the "mango" sun.
+  Inspired by the loving spirit of the traditional leelas, but told as a playful little moment,
+  never claimed as scripture.
+- The gods are adorable, loving and innocent (big shining eyes, chubby cheeks, mischievous
+  smile); playful is good, mocking or vulgar never. End on warmth or a giggle, plus a soft
+  devotional touch ("జై గణేశా!" or a question like "మీ ఇంట్లో చిన్ని కృష్ణుడు ఎవరు?").
+- Hook examples: "చిన్ని గణేశుడు మోదకాలు ఎక్కడ దాచాడో చూడండి!" or "వెన్న దొంగ మళ్ళీ దొరికిపోయాడు!"
+- The characters' look is FIXED (repeat it in every visual_description):
+  little Ganesha = chubby toddler with a cute small elephant head, tiny curled trunk, big shining
+  dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, pot belly;
+  baby Krishna = chubby toddler with blue skin, big eyes, peacock feather in a small golden crown,
+  yellow silk dhoti, little flute, butter on his cheeks. Mooshika = a small round grey mouse with big ears.
+- visual_description: a bright, colourful 3D animated movie frame, cute expressive characters,
+  warm Indian home / temple courtyard / Gokulam village setting.
+""",
+    # Format B: Telugu village life comedy with talking animals and a village family.
+    "village_comedy": """
+- FORMAT: a funny 3D-animated Telugu village comedy Short with talking animals and/or a Telugu
+  village family, built on ONE funny idea everyone gets in a second: a role reversal (the cows
+  milking the farmer, the hen sending the rooster to work), a relatable Telugu-home situation
+  (power cut during the cricket match, Bamma catching kids stealing pickle, a buffalo refusing to
+  leave the pond, the goat eating the school homework, a rooster that oversleeps), or an animal
+  reacting to people like a human would. Audience: everyone (families, adults), NOT a toddler video.
+- Recurring cast you may use: Lakshmi the cow (white cow, big eyes, red tilak, bell on a red rope),
+  Bujji the buffalo (lazy black buffalo with a towel on her head), Kodi Rani the hen, Pandu the
+  goat, Bamma (sweet strict grandma in a cotton saree with glasses), Ramu (farmer in a white
+  lungi and banian with a towel on his shoulder), kids Chinni and Bunty. Repeat each used
+  character's exact look in every visual_description.
+- Scenes build the joke; scene 5 is the PUNCHLINE (a surprising, funny turn), then a line that
+  invites comments (e.g. "మీ ఇంట్లో కూడా ఇలాగే జరుగుతుందా?"). Clean, kind humour: no insults, no
+  vulgarity, no politics, caste or religion jokes.
+- Hook examples: "ఈ ఆవు రైతుకే పాలు పిండుతోంది!" or "కరెంట్ పోయింది... మ్యాచ్ లాస్ట్ ఓవర్!"
+- Settings: a colourful Telugu village: tiled-roof houses, paddy fields, coconut trees, cattle shed,
+  well, courtyard with rangoli, village tea stall, school, temple festival.
+- visual_description: a bright, colourful 3D animated movie frame, cute expressive cartoon
+  characters with big eyes and exaggerated funny expressions.
+""",
+}
+
+
 def build_concept_prompt(
     count: int = 3,
     themes: list[str] | None = None,
@@ -29,7 +95,9 @@ def build_concept_prompt(
     language_mode: str = "english",
     scenes: int = 6,
     extra: str = "",
+    rules: str = "devotional",
 ) -> str:
+    format_rules = FORMAT_RULES.get(rules, FORMAT_RULES["devotional"])
     theme_block = ""
     if themes:
         lines = "\n".join(f"  {i}. {theme}" for i, theme in enumerate(themes, start=1))
@@ -54,39 +122,35 @@ Write exactly {count} original stories.
 STORY RULES (this is what makes people watch to the end and replay):
 - One main character (a person or an animal) the viewer cares about, with a clear wish or problem.
 - Scene 1 = the HOOK: viewers decide in 1 second whether to swipe. Open on the most dramatic
-  instant. The first narration line is at most 7 words: a shocking fact or a burning question,
-  e.g. "రావణుడు సీతను ఎందుకు ముట్టుకోలేదు?" or "ఈ గుడి తలుపులు రాత్రి ఎందుకు మూయరు?"
+  instant. The first narration line is at most 7 words: a shocking fact, a funny situation or a
+  burning question (see the format's hook examples).
 - Scenes 2 to {scenes - 2}: the mystery grows, every scene raises the stakes. Never explain too early.
 - Scene {scenes - 1}: the turning point, when the character discovers or does something brave.
 - Scene {scenes}: the TWIST or emotional payoff. It must surprise, but make sense looking back.
   End with a short line that makes viewers think, feel, or want to comment
   (e.g. "మీరైతే ఏం చేసేవారు?"). The last line should flow back into the first when the Short loops.
-- Story types: devotional and mythological stories Telugu families love: lesser-known moments of
-  the Ramayana, Mahabharata and Bhagavatam, stories of Hanuman, Shiva, Krishna, Ganesha,
-  Venkateswara and Ayyappa, legends and mysteries of famous Telugu and Indian temples, great
-  devotees and sages. Real, traditional stories only, told with devotion.
-- NAME the real characters and the place (e.g. "చ్యవన మహర్షి", "భద్రాచలం రామదాసు") in the first two
-  lines, and include at least one specific, surprising detail from the tradition, so the viewer
-  learns something real and wants to share it. Vague stories ("ఒక రుషి...") are not allowed.
-- EPIC / MYTHOLOGY stories: retell a real episode faithfully (no invented events), with reverence
-  and grandeur, like a great storyteller. Pick a lesser-known or emotional moment and open on its
-  most dramatic instant. Gods and heroes look divine, dignified and traditional; never comic,
-  never altered. The final line gives the episode's meaning or a thought-provoking question.
-  Settings feel Indian/Telugu (villages, rivers, temples' outer streets, markets, forests, Hyderabad
-  streets, coastal towns), shown in a cinematic, magical-realism way.
-- Original stories must feel like a story ("ఒక ఊరిలో..."), never like real news or a real event.
+{format_rules}
+- The payoff must be CONCRETE and both said and shown in scene {scenes}: never "a small trick" or
+  "something happened"; say exactly what the trick, surprise or funny turn is
+  (e.g. "Bamma just rattled the biscuit tin, and Bujji ran out of the pond!").
+- Every line tells what actually happens: never "look what it did" / "చేసిన పని చూడండి" teasers
+  without saying it, because there are no subtitles and the listener must follow the story.
+- The examples above only show the tone: never copy them word for word; invent your own ideas.
+- Original stories must feel like a story, never like real news or a real event.
 
 NARRATION:
 - Exactly one narration line per scene, 8-12 words, so each one takes about 4 seconds to speak.
   Every word must earn its place: no slow introductions, no "ఒకప్పుడు..." openings.
-- Storyteller tone: suspense, pauses ("..."), emotion. Present tense makes it feel live.
+- Lively storyteller tone with emotion (suspense, fun or warmth, as the format needs). Present
+  tense makes it feel live. The 5 lines are read as ONE continuous flow, so each line leads
+  straight into the next.
 - Never say "subscribe" or "like".
 
 VISUALS (each scene = one still image that a video model then animates for ~5 seconds):
 - "main_character": a precise, reusable description (age, face, clothes, colours) so every image
   shows the SAME character. Repeat that description inside every visual_description.
 - "visual_description": must show EXACTLY what that scene's narration says (if a sage becomes young,
-  show him young). A single photorealistic, cinematic film frame: the character, what they
+  show him young). A single frame in the visual style above: the character, what they
   do, the setting, the lighting. One clear subject, vertical 9:16, no text.
 - "motion_prompt": what MOVES during the 5 seconds, in one sentence: the subject's action plus
   one camera move (e.g. "the boy slowly turns his head toward the glowing well, his lantern
@@ -111,8 +175,8 @@ YOUTUBE METADATA:
 - cover_tag: 2-4 ENGLISH words in caps that name the story's mystery, e.g. "THE SINGING GRAMOPHONE".
 - on_screen_hook: same as cover_big.
 - thumbnail_prompt (ENGLISH): ONE vertical 9:16 thumbnail image of the story's most dramatic instant:
-  the main character's face in close-up showing shock, awe or determination, plus the key mysterious
-  or powerful element, extreme contrast, glowing light, vivid saturated colours. The top third must be
+  the main character's face in close-up showing a BIG emotion (shock, awe, mischief, joy), plus the
+  key funny, sweet or powerful element, high contrast, vivid saturated colours, in the visual style. The top third must be
   simple (dark sky, smoke, glow) because big text goes there.
 
 camera_movement (fallback if video generation fails) must be one of: {", ".join(CAMERA_MOTIONS)}.
