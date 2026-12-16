@@ -486,10 +486,6 @@
     }
   ],
   "kaggle": {
-    "jobs": 20,
-    "made": 0,
-    "status": "ERROR",
-    "gpu_seconds": null,
-    "failed": {}
+    "status": "nothing to animate"
   }
 }
