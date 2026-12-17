@@ -459,23 +459,6 @@
     }
   ],
   "kaggle": {
-    "jobs": 20,
-    "made": 8,
-    "status": "COMPLETE",
-    "gpu_seconds": 820,
-    "failed": {
-      "s01_04": "384x672: CUDA out of memory. Tried to allocate 414.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 230.81 MiB is free. Including non-PyTorch memory, th",
-      "s01_05": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this ",
-      "s02_01": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this ",
-      "s02_02": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this ",
-      "s02_03": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this ",
-      "s02_04": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this ",
-      "s02_05": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this ",
-      "s03_01": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this ",
-      "s03_02": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this ",
-      "s03_03": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this ",
-      "s03_04": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this ",
-      "s03_05": "384x672: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this "
-    }
+    "status": "nothing to animate"
   }
 }
