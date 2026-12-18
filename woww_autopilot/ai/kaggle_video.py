@@ -136,33 +136,43 @@ class KaggleVideoBatch:
             # delete it afterwards.
             # A queued run can stay stuck for hours, while deleting it and pushing a fresh one
             # usually starts at once: retry a few times.
-            ref, status, pushed = None, "QUEUED", []
-            for attempt in range(4):
-                slug = f"{KERNEL}-{time.strftime('%Y%m%d-%H%M%S')}"
-                ref = self._push(slug, work / f"kernel{attempt}")
-                pushed.append(ref)
-                self.log(f"  Kaggle: pushed {ref}, waiting for a GPU ...")
-                status = self._wait_for_start(ref)
-                if status != "QUEUED":
-                    break
-                self.log("  Kaggle: still queued; deleting it and trying a fresh notebook ...")
-                try:
-                    self.api.kernels_delete(ref, no_confirm=True)
-                except Exception:
-                    pass
+            # A notebook pushed right after a new dataset version can start before the data is
+            # mounted and die at once (Dec 14, 16, 18): give Kaggle a minute first.
+            time.sleep(60)
+            pushed: list[str] = []
             self._pushed = pushed
-            if status == "QUEUED":
-                raise RuntimeError("Kaggle GPU queue did not start")
-            self.log(f"  Kaggle: running ({ref}) ...")
-            status = self._wait_for_end(ref)
-            self.log(f"  Kaggle: {status}")
-            self.summary["status"] = status
+            for run_no in range(2):   # a second, fresh run if the first died without any result
+                ref, status = None, "QUEUED"
+                for attempt in range(4):
+                    slug = f"{KERNEL}-{time.strftime('%Y%m%d-%H%M%S')}"
+                    ref = self._push(slug, work / f"kernel{run_no}{attempt}")
+                    pushed.append(ref)
+                    self.log(f"  Kaggle: pushed {ref}, waiting for a GPU ...")
+                    status = self._wait_for_start(ref)
+                    if status != "QUEUED":
+                        break
+                    self.log("  Kaggle: still queued; deleting it and trying a fresh notebook ...")
+                    try:
+                        self.api.kernels_delete(ref, no_confirm=True)
+                    except Exception:
+                        pass
+                if status == "QUEUED":
+                    raise RuntimeError("Kaggle GPU queue did not start")
+                self.log(f"  Kaggle: running ({ref}) ...")
+                status = self._wait_for_end(ref)
+                self.log(f"  Kaggle: {status}")
+                self.summary["status"] = status
 
-            out = work / "out"
-            out.mkdir()
-            self.api.kernels_output(ref, str(out), quiet=True)
-            report_file = next(out.rglob("report.json"), None)
-            report = json.loads(report_file.read_text()) if report_file else {}
+                out = work / f"out{run_no}"
+                out.mkdir()
+                self.api.kernels_output(ref, str(out), quiet=True)
+                report_file = next(out.rglob("report.json"), None)
+                report = json.loads(report_file.read_text()) if report_file else {}
+                if report.get("jobs") or "ERROR" not in status or run_no:
+                    break
+                self.log("  [yellow]Kaggle: the notebook died before making any clip; trying once more ...[/yellow]")
+                self.summary["first_run_log"] = "".join(
+                    f.read_text(encoding="utf-8", errors="replace") for f in out.rglob("*.log"))[-800:]
             log_dir = ROOT / "outputs" / "kaggle_logs"          # kept for debugging (git-ignored)
             log_dir.mkdir(parents=True, exist_ok=True)
             for f in out.rglob("*.log"):

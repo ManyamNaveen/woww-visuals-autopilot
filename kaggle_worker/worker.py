@@ -26,7 +26,22 @@ def log(*a):
 
 
 os.makedirs(OUT, exist_ok=True)
-DATA = sorted(glob.glob("/kaggle/input/**/jobs.json", recursive=True))[0]
+def find_jobs(wait_seconds=600):
+    """The job dataset can be mounted a little after the notebook starts (it crashed here on
+    Dec 14, 16 and 18 with no jobs.json): wait for it instead of failing at once."""
+    deadline = time.time() + wait_seconds
+    while True:
+        found = sorted(glob.glob("/kaggle/input/**/jobs.json", recursive=True))
+        if found:
+            return found[0]
+        if time.time() > deadline:
+            sh("ls -laR /kaggle/input | head -50")
+            raise SystemExit("jobs.json never appeared in /kaggle/input")
+        log("waiting for the job dataset to be mounted ...")
+        time.sleep(15)
+
+
+DATA = find_jobs()
 CHILD = os.environ.get("WORKER_IDS")   # set = this process makes only these clips
 
 if not CHILD:
