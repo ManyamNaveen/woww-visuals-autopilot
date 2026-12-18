@@ -127,6 +127,7 @@ class KaggleVideoBatch:
                              "width": job.get("width", 480), "height": job.get("height", 832),
                              "frames": job.get("frames", 97)})
             (data / "jobs.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
+            shutil.copy(WORKER, data / "worker.py")   # the notebook runs each Short's clips in a fresh process of it
             self.log(f"  Kaggle: uploading {len(jobs)} jobs ...")
             self._upload_dataset(data)
 
@@ -166,6 +167,8 @@ class KaggleVideoBatch:
             log_dir.mkdir(parents=True, exist_ok=True)
             for f in out.rglob("*.log"):
                 shutil.copy(f, log_dir / f"{ref.split('/')[-1]}.log")
+                # The runner's files are lost after the job: keep the end of the log in the day's state.
+                self.summary["log_tail"] = f.read_text(encoding="utf-8", errors="replace")[-1500:]
             for job_id, info in report.get("jobs", {}).items():
                 if not info.get("ok"):
                     self.log(f"  [yellow]Kaggle job {job_id} failed: {info.get('error', '')[:300]}[/yellow]")

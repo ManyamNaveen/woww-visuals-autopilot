@@ -50,6 +50,15 @@ def _clean_json(text: str) -> dict:
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError as error:
+        # Flash-lite sometimes writes slightly broken JSON (a stray comma or quote): repair it.
+        try:
+            from json_repair import repair_json
+
+            repaired = repair_json(cleaned, return_objects=True)
+            if isinstance(repaired, (dict, list)) and repaired:
+                return repaired
+        except ImportError:
+            pass
         raise ValueError(f"Gemini returned invalid JSON: {error}") from error
 
 
@@ -262,8 +271,13 @@ def generate_concepts(
     if themes is None:
         themes = pick_themes(count, fmt)
 
+    # Ask for 2 spare stories: Gemini often repeats a popular idea, and one repeat used to fail the
+    # whole batch 3 times in a row and so the whole day (Dec 18).
+    spare = 2
+    if themes:
+        themes = list(themes) + pick_themes(spare, fmt)
     prompt = build_concept_prompt(
-        count,
+        count + spare,
         themes=themes,
         avoid_titles=avoid_titles,
         niche=source.get("niche", ""),
@@ -276,27 +290,40 @@ def generate_concepts(
 
     client = get_gemini_client()
     last_error: Exception | None = None
+    repeats: list[dict] = []   # valid but repeated ideas: better to post one than to post nothing
 
-    for _ in range(3):
+    for attempt in range(4):
         try:
             data = _clean_json(client.generate_text(prompt, json_mode=True, temperature=1.0))
-            concepts = data.get("concepts") if isinstance(data, dict) else data
-            if not isinstance(concepts, list) or len(concepts) < count:
-                raise ValueError(f"Expected {count} concepts in Gemini response")
-            concepts = [_normalise(c, fmt) for c in concepts[:count]]
-            seen = list(avoid_titles or [])
-            for concept in concepts:
+            items = data.get("concepts") if isinstance(data, dict) else data
+            if not isinstance(items, list) or not items:
+                raise ValueError("No concepts in Gemini response")
+            fresh, seen = [], list(avoid_titles or [])
+            for item, theme in zip(items, (themes or []) + [None] * len(items)):
+                try:
+                    concept = _normalise(item, fmt)
+                except (ValueError, AttributeError, TypeError) as error:
+                    print(f"Concept skipped: {error}")
+                    continue
+                if theme:
+                    concept["theme"] = theme
                 clash = _similar_title(concept["youtube_title"], seen)
                 if clash:
-                    raise ValueError(f"'{concept['youtube_title']}' repeats '{clash}'")
+                    print(f"Concept skipped: '{concept['youtube_title']}' repeats '{clash}'")
+                    repeats.append(concept)
+                    continue
                 seen.append(concept["youtube_title"])
-            for concept, theme in zip(concepts, themes or []):
-                concept["theme"] = theme
-            return concepts
+                fresh.append(concept)
+                if len(fresh) == count:
+                    return fresh
+            raise ValueError(f"only {len(fresh)}/{count} new concepts")
         except ValueError as error:
             last_error = error
-            print(f"Concept validation failed, regenerating: {error}")
+            print(f"Concept generation attempt {attempt + 1} failed, regenerating: {error}")
 
+    if len(repeats) >= count:
+        print(f"[yellow]Using {count} repeated idea(s): no fresh concept after 4 attempts[/yellow]")
+        return repeats[:count]
     raise RuntimeError(f"Could not get valid concepts from Gemini: {last_error}")
 
 

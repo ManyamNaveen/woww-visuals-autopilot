@@ -26,12 +26,41 @@ def log(*a):
 
 
 os.makedirs(OUT, exist_ok=True)
-sh("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader")
-if not os.path.isdir(REPO):
-    sh(f"git clone -q --depth 1 https://github.com/Lightricks/LTX-Video.git {REPO}")
-sh(f"pip install -q -e '{REPO}[inference]' av imageio imageio-ffmpeg sentencepiece 2>&1 | grep -v 'requires\\|incompatible' | tail -2")
+DATA = sorted(glob.glob("/kaggle/input/**/jobs.json", recursive=True))[0]
+CHILD = os.environ.get("WORKER_IDS")   # set = this process makes only these clips
+
+if not CHILD:
+    sh("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader")
+    if not os.path.isdir(REPO):
+        sh(f"git clone -q --depth 1 https://github.com/Lightricks/LTX-Video.git {REPO}")
+    sh(f"pip install -q -e '{REPO}[inference]' av imageio imageio-ffmpeg sentencepiece 2>&1 | grep -v 'requires\\|incompatible' | tail -2")
+    log("setup done")
+
+    # GPU memory leaks from clip to clip: one process used to die with "CUDA out of memory" after
+    # ~8 clips (Dec 12 and 17). Each Short's clips now run in a FRESH process (models reload from
+    # the disk cache in ~1 min), so memory always starts clean and a crash costs one Short only.
+    all_jobs = json.load(open(DATA))
+    groups = {}
+    for job in all_jobs:
+        groups.setdefault(job["id"].split("_")[0], []).append(job["id"])
+    merged = {"jobs": {}, "groups": len(groups)}
+    for n, (key, ids) in enumerate(groups.items()):
+        part = f"/kaggle/working/report_{n}.json"
+        log(f"group {key}: {len(ids)} clips")
+        # The client ships this same file inside the job dataset (Kaggle may not set __file__).
+        code = subprocess.run([sys.executable, os.path.join(os.path.dirname(DATA), "worker.py")],
+                              env={**os.environ, "WORKER_IDS": ",".join(ids), "WORKER_REPORT": part}).returncode
+        result = json.load(open(part)) if os.path.exists(part) else {"jobs": {}}
+        merged["gpus"] = result.get("gpus", merged.get("gpus"))
+        for job_id in ids:
+            merged["jobs"][job_id] = result["jobs"].get(job_id) or {"ok": False, "error": f"worker exited with code {code}"}
+        json.dump(merged, open(f"{OUT}/report.json", "w"))
+    merged["total_seconds"] = round(time.time() - T0)
+    json.dump(merged, open(f"{OUT}/report.json", "w"))
+    log("done", merged)
+    sys.exit(0)
+
 sys.path.insert(0, REPO)
-log("setup done")
 
 import imageio  # noqa: E402
 import torch  # noqa: E402
@@ -76,9 +105,10 @@ log("models loaded", {i: round(torch.cuda.memory_allocated(i) / 2**30, 1) for i 
 
 run_kwargs = {k: v for k, v in cfg.items() if k in ("downscale_factor", "first_pass", "second_pass", "decode_timestep",
                                                       "decode_noise_scale", "stochastic_sampling")}
-data = sorted(glob.glob("/kaggle/input/**/jobs.json", recursive=True))[0]
-src = os.path.dirname(data)
-jobs = json.load(open(data))
+src = os.path.dirname(DATA)
+wanted = set(CHILD.split(","))
+jobs = [job for job in json.load(open(DATA)) if job["id"] in wanted]
+REPORT = os.environ["WORKER_REPORT"]
 report = {"jobs": {}, "gpus": gpus}
 
 
@@ -126,6 +156,7 @@ _pl.vae_decode = _decode_elsewhere
 
 def generate(job, h, w):
     """One clip; returns uint8 frames (F, H, W, 3). Raises if the result is not a real video."""
+    gc.collect()
     torch.cuda.empty_cache()
     frames = int(job.get("frames", 97))
     hp, wp = ((h - 1) // 32 + 1) * 32, ((w - 1) // 32 + 1) * 32
@@ -172,12 +203,17 @@ for job in jobs:
         except Exception as error:
             traceback.print_exc()
             entry = {"ok": False, "error": f"{w}x{h}: {str(error)[:200]}"}
-            torch.cuda.empty_cache()
+        # Free the failed attempt's tensors (outside the except block, so the traceback is gone).
+        video = None
+        gc.collect()
+        torch.cuda.empty_cache()
+        if entry["ok"]:
+            break
     entry["seconds"] = round(time.time() - t)
     report["jobs"][job["id"]] = entry
     log(job["id"], entry)
-    json.dump(report, open(f"{OUT}/report.json", "w"))
+    json.dump(report, open(REPORT, "w"))
 
 report["total_seconds"] = round(time.time() - T0)
-json.dump(report, open(f"{OUT}/report.json", "w"))
-log("done", report)
+json.dump(report, open(REPORT, "w"))
+log("group done", {k: v["ok"] for k, v in report["jobs"].items()})

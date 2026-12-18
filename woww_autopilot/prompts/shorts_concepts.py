@@ -42,16 +42,14 @@ FORMAT_RULES = {
 - FORMAT: a cute, funny, heart-warming 3D-animated moment of LITTLE Bal Ganesha or LITTLE baby
   Krishna (bal leela), the kind of Short a Telugu family forwards on WhatsApp with "చూడండి ఎంత ముద్దుగా ఉందో".
   Audience: everyone (families, adults, devotees), NOT a toddler/nursery video.
-- One simple, instantly understood situation with a sweet or funny twist, e.g. little Ganesha
-  hiding modakas from Parvati Amma and getting caught by his own big belly; Mooshika trying to
-  carry chubby Ganesha; baby Krishna stealing butter while Yashoda watches; Krishna's flute
-  making the cows dance; Ganesha and Kartikeya racing; little Hanuman trying to grab the "mango" sun.
-  Inspired by the loving spirit of the traditional leelas, but told as a playful little moment,
-  never claimed as scripture.
+- One simple, instantly understood situation with a sweet or funny twist, built around the given
+  story type. Inspired by the loving spirit of the traditional leelas, but told as a playful little
+  moment, never claimed as scripture. Pick a FRESH situation: the most obvious ideas (hiding
+  modakas/laddus, stealing butter, the sun as a mango) have already been posted many times.
 - The gods are adorable, loving and innocent (big shining eyes, chubby cheeks, mischievous
   smile); playful is good, mocking or vulgar never. End on warmth or a giggle, plus a soft
   devotional touch ("జై గణేశా!" or a question like "మీ ఇంట్లో చిన్ని కృష్ణుడు ఎవరు?").
-- Hook examples: "చిన్ని గణేశుడు మోదకాలు ఎక్కడ దాచాడో చూడండి!" or "వెన్న దొంగ మళ్ళీ దొరికిపోయాడు!"
+- Hook pattern: name the little god + the funny/sweet situation in one breath (7 words max).
 - The characters' look is FIXED (repeat it in every visual_description):
   little Ganesha = chubby toddler with a cute small elephant head, tiny curled trunk, big shining
   dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, pot belly;
@@ -63,11 +61,10 @@ FORMAT_RULES = {
     # Format B: Telugu village life comedy with talking animals and a village family.
     "village_comedy": """
 - FORMAT: a funny 3D-animated Telugu village comedy Short with talking animals and/or a Telugu
-  village family, built on ONE funny idea everyone gets in a second: a role reversal (the cows
-  milking the farmer, the hen sending the rooster to work), a relatable Telugu-home situation
-  (power cut during the cricket match, Bamma catching kids stealing pickle, a buffalo refusing to
-  leave the pond, the goat eating the school homework, a rooster that oversleeps), or an animal
-  reacting to people like a human would. Audience: everyone (families, adults), NOT a toddler video.
+  village family, built on ONE funny idea everyone gets in a second, around the given story type.
+  Pick a FRESH idea: cows milking the farmer, the power cut during cricket, the goat eating the
+  homework and the buffalo in the pond have already been posted. Audience: everyone (families,
+  adults), NOT a toddler video.
 - Recurring cast you may use: Lakshmi the cow (white cow, big eyes, red tilak, bell on a red rope),
   Bujji the buffalo (lazy black buffalo with a towel on her head), Kodi Rani the hen, Pandu the
   goat, Bamma (sweet strict grandma in a cotton saree with glasses), Ramu (farmer in a white
@@ -76,7 +73,7 @@ FORMAT_RULES = {
 - Scenes build the joke; scene 5 is the PUNCHLINE (a surprising, funny turn), then a line that
   invites comments (e.g. "మీ ఇంట్లో కూడా ఇలాగే జరుగుతుందా?"). Clean, kind humour: no insults, no
   vulgarity, no politics, caste or religion jokes.
-- Hook examples: "ఈ ఆవు రైతుకే పాలు పిండుతోంది!" or "కరెంట్ పోయింది... మ్యాచ్ లాస్ట్ ఓవర్!"
+- Hook pattern: the funny situation itself, said in one breath (7 words max).
 - Settings: a colourful Telugu village: tiled-roof houses, paddy fields, coconut trees, cattle shed,
   well, courtyard with rangoli, village tea stall, school, temple festival.
 - visual_description: a bright, colourful 3D animated movie frame, cute expressive cartoon

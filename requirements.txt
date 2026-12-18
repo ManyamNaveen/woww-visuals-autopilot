@@ -15,3 +15,4 @@ uharfbuzz>=0.40
 pillow>=10.0
 kaggle>=1.7
 six>=1.16
+json-repair>=0.30
