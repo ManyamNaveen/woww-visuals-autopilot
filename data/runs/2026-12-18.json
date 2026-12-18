@@ -1,0 +1,436 @@
+{
+  "date": "2026-12-18",
+  "slots": [
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Ganesha and the Red Umbrella",
+        "youtube_title": "వర్షంలో చిన్న గణేశుడి కొత్త గొడుగు! ☂️",
+        "description": "చిన్ని గణేశుడు వర్షంలో గొడుగుతో ఆడుకునే అందమైన కథ. Little Ganesha tries out a modern umbrella in the rain.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#bhakti",
+          "#3danimation",
+          "#ganesha",
+          "#telugustories",
+          "#balaganesha",
+          "#cute",
+          "#animation",
+          "#rain",
+          "#telugukathalu",
+          "#devotional",
+          "#fun",
+          "#viral"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "little ganesha",
+          "balaganesha",
+          "ganesha umbrella",
+          "telugu shorts",
+          "animated stories",
+          "cute animation",
+          "pixar style",
+          "elephant god",
+          "telugu devotional",
+          "funny ganesha"
+        ],
+        "cover_top": "వర్షంలో",
+        "cover_big": "పెద్ద గొడుగు!",
+        "cover_tag": "THE RED UMBRELLA",
+        "on_screen_hook": "పెద్ద గొడుగు!",
+        "thumbnail_prompt": "Close-up of little Ganesha with cute small elephant head, big shining dark eyes, holding a bright red modern umbrella in heavy rain, warm lighting, Pixar 3D style, top third dark plain sky for text",
+        "hook": "వర్షం పడుతుంటే గణేశుడు ఏం చేశాడో చూడండి!",
+        "story": "Little Ganesha uses a massive modern umbrella in a funny way during a sudden downpour.",
+        "visual_style": "3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home, temple courtyard or Gokulam village. 3D animated movie style like Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home courtyard",
+        "main_character": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a pot belly.",
+        "main_subject": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a pot belly.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Little Ganesha, chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, pot belly, stares up at grey rain clouds in an open courtyard.",
+            "motion_prompt": "Raindrops splash around little Ganesha's feet, his trunk twitches curiously, slow camera push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "వర్షం కురుస్తుంటే గణేశుడికి ఒక కొత్త ఆలోచన వచ్చింది!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Little Ganesha, chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, pot belly, lifts a giant bright red modern umbrella with both tiny hands.",
+            "motion_prompt": "Little Ganesha struggles slightly under the heavy umbrella, wobbling his pot belly, slow pan right.",
+            "framing": "wide shot",
+            "camera_movement": "pan_right",
+            "narration": "అతను ఎక్కడి నుంచో తెచ్చిన పెద్ద ఎరుపు గొడుగును పట్టుకున్నాడు."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Little Ganesha, chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, pot belly, opens the big umbrella upside down by mistake.",
+            "motion_prompt": "The umbrella opens and catches rainwater like a bucket, little Ganesha blinks in surprise, subtle zoom in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "కానీ గొడుగు తప్పుగా తెరిచి నీళ్లు పట్టుకోవడం మొదలుపెట్టాడు."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Little Ganesha, chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, pot belly, happily floats paper boats in the umbrella-pool.",
+            "motion_prompt": "Mooshika the mouse places a tiny paper boat inside the rainwater-filled umbrella, slow camera orbit.",
+            "framing": "close-up",
+            "camera_movement": "pan_left",
+            "narration": "దాన్ని చూసి చిన్న మూషికం వెంటనే పడవ ఆట మొదలుపెట్టింది!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "Little Ganesha, chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, pot belly, laughs joyfully splashing water from the red umbrella.",
+            "motion_prompt": "Little Ganesha claps his hands and splashes water, warm sunlight breaks through rain, loop back start.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_out",
+            "narration": "మీరైతే వర్షంలో ఇలాగే ఆడుకుంటారా?"
+          }
+        ],
+        "final_reveal": "Little Ganesha uses the open umbrella upside down as a mini swimming pool for paper boats.",
+        "format": "cute_devotional",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), adorable stylised characters with big expressive eyes, soft global illumination, bright saturated colours, subsurface skin, detailed set, shallow depth of field.",
+        "theme": "little Ganesha with a modern everyday thing (umbrella in the rain, a bicycle, a swing)"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-18T07:30:00+05:30",
+      "label": "morning",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/01_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/01_short/short.mp4",
+      "duration": 17.01,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/01_short/thumbnail.jpg",
+      "video_clips": "1/5",
+      "video_id": "brLaElaWak8",
+      "url": "https://youtube.com/shorts/brLaElaWak8",
+      "publish_at": "2026-12-18T11:54:13.877725+05:30",
+      "uploaded_at": "2026-12-18T11:34:15.419517+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Bamma and the Bicycle",
+        "youtube_title": "సైకిల్ తొక్కిన బామ్మ! 🚲",
+        "description": "గ్రామంలో అందరినీ ఆశ్చర్యపరుస్తూ బామ్మ ఒక కొత్త సాహసం చేసింది. ఈ వినోదకరమైన కథ చివరి వరకు చూడండి.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugucomedy",
+          "#3danimation",
+          "#telugustories",
+          "#villagecomedy",
+          "#grandma",
+          "#animation",
+          "#funny",
+          "#cute",
+          "#wowwvisuals"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "telugu shorts",
+          "bamma comedy",
+          "village comedy",
+          "animated stories",
+          "funny grandma",
+          "telugu funny shorts",
+          "cartoon comedy",
+          "woww visuals"
+        ],
+        "cover_top": "సైకిల్ ఎక్కిన",
+        "cover_big": "బామ్మ సాహసం!",
+        "cover_tag": "BAMMA BICYCLE",
+        "on_screen_hook": "బామ్మ సాహసం!",
+        "thumbnail_prompt": "Close-up of a sweet strict grandma with big cartoon eyes riding a bicycle with a shocked funny expression, bright sunny Telugu village background, high contrast, vivid saturated colors, Pixar style 3D animation, simple top third for text",
+        "hook": "సైకిల్ ఎక్కిన బామ్మ పరుగులు పెట్టింది!",
+        "story": "Bamma tries to ride the kids' bicycle in the courtyard, zooms past everyone out of control, and stops by crashing right into the tea stall bench.",
+        "visual_style": "3D animated movie style like a Pixar film, cute cartoon animals and villagers with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village. Pixar style 3D animation, bright sunny colors, warm golden hour lighting, colourful Telugu village courtyard",
+        "main_character": "Bamma, a sweet strict grandma with white hair in a neat bun, big expressive eyes, round glasses, and a bright blue and pink cotton saree",
+        "main_subject": "Bamma riding a small red children's bicycle",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A bright colourful 3D animated movie frame showing Bamma, a sweet strict grandma with white hair in a neat bun, big expressive eyes, round glasses, and a bright blue and pink cotton saree, looking determined as she puts her foot on a small red children's bicycle pedal in the courtyard.",
+            "motion_prompt": "Bamma wobbles slightly on the bicycle, her saree flutters, slow camera push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "సైకిల్ ఎక్కిన బామ్మ పరుగులు పెట్టింది!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "A bright colourful 3D animated movie frame showing Bamma, a sweet strict grandma with white hair in a neat bun, big expressive eyes, round glasses, and a bright blue and pink cotton saree, speeding down the mud lane on the small red children's bicycle with eyes wide open in panic.",
+            "motion_prompt": "The bicycle speeds forward past a mud house, dust kicks up, subtle pan right.",
+            "framing": "wide shot",
+            "camera_movement": "pan_right",
+            "narration": "పిల్లల సైకిల్ మీద ఊరంతా రయ్‌రయ్‌ మంటూ తిరుగుతోంది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "A bright colourful 3D animated movie frame showing Bamma, a sweet strict grandma with white hair in a neat bun, big expressive eyes, round glasses, and a bright blue and pink cotton saree, desperately gripping the bicycle handles while shouting with a funny exaggerated expression.",
+            "motion_prompt": "Bamma's mouth opens wide shouting, her glasses slide down her nose, slow camera push-in.",
+            "framing": "close up",
+            "camera_movement": "zoom_in",
+            "narration": "బ్రేకులు పనిచేయక కంగారుగా కేకలు వేసింది!"
+          },
+          {
+            "scene": 4,
+            "visual_description": "A bright colourful 3D animated movie frame showing Bamma, a sweet strict grandma with white hair in a neat bun, big expressive eyes, round glasses, and a bright blue and pink cotton saree, heading straight towards the village tea stall bench with eyes squeezed shut.",
+            "motion_prompt": "The bicycle zooms toward a wooden tea bench, chickens scatter, slow camera pan up.",
+            "framing": "medium shot",
+            "camera_movement": "pan_up",
+            "narration": "టీ కొట్టు వైపు దూసుకుపోతూ అందరినీ భయపెట్టింది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "A bright colourful 3D animated movie frame showing Bamma, a sweet strict grandma with white hair in a neat bun, big expressive eyes, round glasses, and a bright blue and pink cotton saree, sitting safely on the stopped bicycle holding a cup of tea handed by the shopkeeper.",
+            "motion_prompt": "Bamma takes a sip of tea and smiles calmly, steam rises from the cup, slow camera pull-back.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_out",
+            "narration": "చివరకు టీ కొట్టు బెంచ్‌ను గుద్ది, కూల్ గా టీ తాగిոది! మీరైతే ఇలా చేస్తారా?"
+          }
+        ],
+        "final_reveal": "Bamma crashes gently into the tea stall bench and calmly asks for a cup of tea.",
+        "format": "village_comedy",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), cute stylised cartoon characters with big expressive eyes and exaggerated funny expressions, soft global illumination, bright saturated sunny colours, detailed Telugu village set.",
+        "theme": "Bamma (grandma) and the naughty kids"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-18T12:30:00+05:30",
+      "label": "afternoon",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/02_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/02_short/short.mp4",
+      "duration": 16.53,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/02_short/thumbnail.jpg",
+      "video_clips": "1/5",
+      "video_id": "a70Ub2Pj5ys",
+      "url": "https://youtube.com/shorts/a70Ub2Pj5ys",
+      "publish_at": "2026-12-18T12:55:46.447766+05:30",
+      "uploaded_at": "2026-12-18T11:35:48.035417+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Ganesha and Kartikeya's Mango Race",
+        "youtube_title": "గణేశుడు కార్తికేయుల మధ్య వింత పరుగు పందెం! 🥭",
+        "description": "అన్నదమ్ములైన గణేశుడు, కార్తికేయుల మధ్య సరదా పోటీ. Little Ganesha and Kartikeya compete in a fun race.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#bhakti",
+          "#3danimation",
+          "#ganesha",
+          "#kartikeya",
+          "#telugustories",
+          "#balaganesha",
+          "#cute",
+          "#animation",
+          "#telugukathalu",
+          "#devotional",
+          "#brothers",
+          "#viral"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "little ganesha",
+          "kartikeya",
+          "ganesha brothers",
+          "telugu shorts",
+          "animated stories",
+          "cute animation",
+          "pixar style",
+          "elephant god",
+          "telugu devotional",
+          "ganesh karthik"
+        ],
+        "cover_top": "అన్నదమ్ముల",
+        "cover_big": "పెద్ద పోటీ!",
+        "cover_tag": "THE MANGO RACE",
+        "on_screen_hook": "పెద్ద పోటీ!",
+        "thumbnail_prompt": "Close-up of little Ganesha with cute small elephant head, big shining dark eyes, smiling next to Kartikeya holding a golden mango in a temple courtyard, Pixar 3D style, top third dark plain sky for text",
+        "hook": "గణేశుడు కార్తికేయుల మధ్య ఎవరు గెలిచారంటే!",
+        "story": "Little Ganesha and Kartikeya race around temple pillars for a special prize, with an unexpected finish.",
+        "visual_style": "3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home, temple courtyard or Gokulam village. 3D animated movie style like Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, ancient temple courtyard",
+        "main_character": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a pot belly.",
+        "main_subject": "Little Ganesha is a chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, tiny gold bangles, and a pot belly.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "Little Ganesha, chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, pot belly, stands ready at a starting line in a grand temple courtyard.",
+            "motion_prompt": "Little Ganesha stretches his tiny arms and wobbles his pot belly, slow camera push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "అన్నదమ్ముల మధ్య ఒకే ఒక బంగారు పండు కోసం పోటీ!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Kartikeya, an eager young boy with a peacock feather crest and shining armor, sprints fast past carved stone pillars in the temple.",
+            "motion_prompt": "Kartikeya runs swiftly with his glowing spear, dust rising behind his feet, slow pan left.",
+            "framing": "wide shot",
+            "camera_movement": "pan_left",
+            "narration": "కార్తికేయుడు తన నెమలి వాహనంపై మెరుపులా దూసుకెళ్లాడు."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Little Ganesha, chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, pot belly, walks slowly with Mooshika the mouse near a lotus pond.",
+            "motion_prompt": "Little Ganesha strolls leisurely, swinging his arms and smiling calmly, subtle zoom out.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_out",
+            "narration": "కానీ గణేశుడు మాత్రం చాలా నెమ్మదిగా నడక మొదలుపెట్టాడు."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Little Ganesha, chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, pot belly, lovingly walks around his smiling parents sitting on a throne.",
+            "motion_prompt": "Little Ganesha gently circles around his parents in a respectful, slow bow, golden light glows around them.",
+            "framing": "close-up",
+            "camera_movement": "pan_right",
+            "narration": "అతను లోకాన్ని చుట్టే బదులు అమ్మానాన్నల చుట్టూ తిరిగాడు!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "Little Ganesha, chubby toddler with a cute small elephant head, tiny curled trunk, big shining dark eyes, small golden crown, red-and-yellow silk dhoti, pot belly, proudly holds the winner trophy while Kartikeya smiles.",
+            "motion_prompt": "Little Ganesha lifts the prize sweet happily, Kartikeya claps laughing, loop back start.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "బుద్ధి బలమే విజయాన్ని ఇస్తుందని నిరూపించాడు!"
+          }
+        ],
+        "final_reveal": "Little Ganesha wins the race by walking around his parents, proving wisdom matters more than speed.",
+        "format": "cute_devotional",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), adorable stylised characters with big expressive eyes, soft global illumination, bright saturated colours, subsurface skin, detailed set, shallow depth of field.",
+        "theme": "little Ganesha and brother Kartikeya competing at something new"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-18T18:30:00+05:30",
+      "label": "evening",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/03_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/03_short/short.mp4",
+      "duration": 16.93,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/03_short/thumbnail.jpg",
+      "video_clips": "1/5",
+      "video_id": "rL6XwPasROM",
+      "url": "https://youtube.com/shorts/rL6XwPasROM",
+      "publish_at": "2026-12-18T18:30:00+05:30",
+      "uploaded_at": "2026-12-18T11:37:22.441027+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Tea Stall Gossip by Animals",
+        "youtube_title": "కోడి పుంజు సీక్రెట్ లీక్! 🐔",
+        "description": "గ్రామంలోని జంతువులు టీ కొట్టు దగ్గర ఏం మాట్లాడుకుంటున్నాయో చూడండి. ఈ మజేదార కథ ఆకట్టుకుంటుంది.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugucomedy",
+          "#3danimation",
+          "#telugustories",
+          "#talkinganimals",
+          "#villagecomedy",
+          "#funnyanimals",
+          "#animation",
+          "#cute",
+          "#comedy",
+          "#wowwvisuals"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "telugu shorts",
+          "talking animals",
+          "animal comedy",
+          "animated stories",
+          "village tea stall",
+          "telugu funny shorts",
+          "cartoon comedy",
+          "woww visuals"
+        ],
+        "cover_top": "టీ కొట్టు దగ్గర",
+        "cover_big": "పెద్ద గొడవ!",
+        "cover_tag": "ANIMAL GOSSIP",
+        "on_screen_hook": "పెద్ద గొడవ!",
+        "thumbnail_prompt": "Close-up of a cute cartoon rooster with big expressive eyes whispering into a goat's ear at a village tea stall, bright sunny background, high contrast, vivid saturated colors, Pixar style 3D animation, simple top third for text",
+        "hook": "కోడిపుంజు చెప్పిన రహస్యం వింటే నవ్వుతారు!",
+        "story": "Kodi Rani the hen whispers gossip to Pandu the goat at the tea stall, causing all animals to gasp until Bujji the buffalo solves the mystery with a loud sneeze.",
+        "visual_style": "3D animated movie style like a Pixar film, cute cartoon animals and villagers with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village. Pixar style 3D animation, bright sunny colors, warm lighting, rustic village tea stall setting",
+        "main_character": "Kodi Rani, a proud golden-feathered hen with big expressive eyes, a bright red comb, and tiny specs on her beak",
+        "main_subject": "Kodi Rani talking to other animals",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A bright colourful 3D animated movie frame showing Kodi Rani, a proud golden-feathered hen with big expressive eyes, a bright red comb, and tiny specs on her beak, whispering excitedly to Pandu the goat at the village tea stall.",
+            "motion_prompt": "Kodi Rani moves her beak rapidly whispering, Pandu tilts his head, slow camera push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "కోడిపుంజు చెప్పిన రహస్యం వింటే నవ్వుతారు!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "A bright colourful 3D animated movie frame showing Kodi Rani, a proud golden-feathered hen with big expressive eyes, a bright red comb, and tiny specs on her beak, gesturing with her wing while Lakshmi the white cow listens with wide shocked eyes.",
+            "motion_prompt": "Kodi Rani waves her wing dramatically, Lakshmi blinks in shock, slow pan left.",
+            "framing": "medium shot",
+            "camera_movement": "pan_left",
+            "narration": "ఈ ఉదయం రైతు మొబైల్ లో ఏం చూశాడో తెలుసా?"
+          },
+          {
+            "scene": 3,
+            "visual_description": "A bright colourful 3D animated movie frame showing Kodi Rani, a proud golden-feathered hen with big expressive eyes, a bright red comb, and tiny specs on her beak, standing on a wooden bench while Bujji the lazy black buffalo listens closely with a towel on her head.",
+            "motion_prompt": "Bujji shifts her weight on the bench, her towel slips slightly, slow camera push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "అందరి గురించీ ఏదో పెద్ద మంత్రాంగమే నడుస్తోంది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "A bright colourful 3D animated movie frame showing Kodi Rani, a proud golden-feathered hen with big expressive eyes, a bright red comb, and tiny specs on her beak, pointing a feather towards the farmer's house with a mischievous grin.",
+            "motion_prompt": "Kodi Rani points sharply, other animals lean in eagerly, slow camera pan right.",
+            "framing": "close up",
+            "camera_movement": "pan_right",
+            "narration": "అసలు విషయం ఏమిటంటే రైతు దొంగచూపులు చూస్తున్నాడు!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "A bright colourful 3D animated movie frame showing Kodi Rani, a proud golden-feathered hen with big expressive eyes, a bright red comb, and tiny specs on her beak, laughing as Bujji the buffalo sneezes out a hidden snack from her mouth.",
+            "motion_prompt": "Bujji sneezes, a hidden banana pops out, animals laugh, slow camera pull-back.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_out",
+            "narration": "అది చూసి బుజ్జి దున్నపోతు గట్టిగా తుమ్మేసింది! మీరైతే ఏం ఊహించారు?"
+          }
+        ],
+        "final_reveal": "Bujji sneezes out a stolen banana, revealing the real secret.",
+        "format": "village_comedy",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), cute stylised cartoon characters with big expressive eyes and exaggerated funny expressions, soft global illumination, bright saturated sunny colours, detailed Telugu village set.",
+        "theme": "the village tea stall gossip, told by the animals"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-18T21:00:00+05:30",
+      "label": "night",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/04_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/04_short/short.mp4",
+      "duration": 17.34,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-18/04_short/thumbnail.jpg",
+      "video_clips": "1/5",
+      "video_id": "HgdA5rvFc4I",
+      "url": "https://youtube.com/shorts/HgdA5rvFc4I",
+      "publish_at": "2026-12-18T21:00:00+05:30",
+      "uploaded_at": "2026-12-18T11:39:07.987722+05:30",
+      "thumbnail_set": true
+    }
+  ],
+  "kaggle": {
+    "jobs": 20,
+    "made": 0,
+    "status": "ERROR",
+    "log_tail": "[{\"stream_name\":\"stderr\",\"time\":1.396677983,\"data\":\"Traceback (most recent call last):\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":1.397017326,\"data\":\"  File \\\"/kaggle/src/script.py\\\", line 29, in \\u003cmodule\\u003e\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":1.397032486,\"data\":\"    DATA = sorted(glob.glob(\\\"/kaggle/input/**/jobs.json\\\", recursive=True))[0]\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":1.397036651,\"data\":\"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":1.397040285,\"data\":\"IndexError: list index out of range\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":3.847003207,\"data\":\"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\\\|'\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":3.847028043,\"data\":\"  cells[i][c] = re.sub('\\\\\\\\\\\\\\\\\\\\|', '|', cell)\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":4.162514559,\"data\":\"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\\\_'\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":4.162541638,\"data\":\"  text = re.sub(r'_', '\\\\_', text) # Escape underscores in display text\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":6.072478671,\"data\":\"[NbConvertApp] Converting notebook __script__.ipynb to html\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":7.10829395,\"data\":\"[NbConvertApp] Writing 328853 bytes to __results__.html\\n\"}\n]",
+    "gpu_seconds": null,
+    "failed": {}
+  }
+}
