@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-28",
+  "slots": [
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Hanuman's Tail Kite",
+        "youtube_title": "హనుమంతుడి తోకకు తగిలిన గాలిపటం! 🪁",
+        "description": "చిన్ని హనుమంతుడి తోకతో ఆకాశంలో జరిగిన అల్లరి అందరినీ నవ్విస్తుంది. ఈ బుజ్జి కథ మీ అందరికీ నచ్చుతుంది. Little Hanuman's tail causes a cute surprise.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#bhakti",
+          "#3danimation",
+          "#telugustories",
+          "#hanuman",
+          "#animatedstories",
+          "#cuteanimation",
+          "#kidsstories",
+          "#paxaranimation"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "little hanuman",
+          "hanuman stories",
+          "telugu cartoons",
+          "animation shorts",
+          "telugu devotional",
+          "kids animated stories",
+          "bal hanuman",
+          "funny shorts"
+        ],
+        "cover_top": "హనుమంతుడి తోకకు",
+        "cover_big": "గాలిపటం!",
+        "cover_tag": "THE FLYING TAIL",
+        "on_screen_hook": "గాలిపటం!",
+        "thumbnail_prompt": "Close-up of cute little Hanuman looking back in total shock at a colorful kite stuck to his long tail, bright blue sky background, Pixar style, vivid saturated colors",
+        "hook": "తోకకు తగిలిన గాలిపటంతో హనుమంతుడు షాక్!",
+        "story": "Little Hanuman's long tail accidentally catches a stray festival kite, turning him into a flying glider over the village.",
+        "visual_style": "3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home, temple courtyard or Gokulam village. Pixar style 3D animation, bright warm colors, soft golden sunlight, vibrant village background",
+        "main_character": "Little Hanuman as an adorable chubby toddler with soft orange fur, a tiny smiling monkey face, big shining dark eyes, a small golden crown, a red-and-yellow silk dhoti, tiny gold bangles, and a long flexible tail",
+        "main_subject": "Little Hanuman with his long tail",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A bright sunny village courtyard where little Hanuman is sleeping peacefully, his long tail resting on the grass, Pixar style 3D animation",
+            "motion_prompt": "Little Hanuman softly breathes while sleeping, his tail twitches slightly, slow camera push-in",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "అల్లరి హనుమంతుడు హాయిగా నిద్రపోతుంటే ఏం జరిగిందో చూడండి!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "A colourful paper kite drifts down from the sky and accidentally gets tangled firmly around little Hanuman's long monkey tail in the bright sunlight",
+            "motion_prompt": "The kite flutters down and wraps around the tail, gentle breeze blows, slow pan left",
+            "framing": "close up",
+            "camera_movement": "pan_left",
+            "narration": "ఆకాశం నుంచి ఊడిపడ్డ గాలిపటం నేరుగా అతని తోకకు చుట్టుకుంది!"
+          },
+          {
+            "scene": 3,
+            "visual_description": "Little Hanuman suddenly wakes up and jumps into the air in surprise, feeling something pulling his tail in the warm temple courtyard",
+            "motion_prompt": "Hanuman leaps up in shock, eyes wide open, the kite pulls him up, slow camera tilt up",
+            "framing": "low angle",
+            "camera_movement": "pan_up",
+            "narration": "ఉలిక్కిపడి లేచిన హనుమను గాలిపటం పైకి లాక్కెళ్లడం మొదలుపెట్టింది!"
+          },
+          {
+            "scene": 4,
+            "visual_description": "Little Hanuman floats gently in the bright blue sky, holding onto his tail with both hands while laughing happily above the clouds",
+            "motion_prompt": "Hanuman floats up and down with the kite, giggling, clouds drift by, slow zoom out",
+            "framing": "wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "తోకతో పాటు పైకి లేచిన మన బుజ్జి హనుమ ఆకాశంలో చక్కర్లు కొట్టాడు!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "Little Hanuman lands safely right back in front of his amused mother Anjana, holding the folded kite with a sheepish, cute smile",
+            "motion_prompt": "Hanuman lands softly, hands the kite to Anjana, smiles sheepishly, slow camera push-in",
+            "framing": "medium close up",
+            "camera_movement": "zoom_in",
+            "narration": "చివరికి అమ్మ ముందు కింద పడి అమాయకంగా నవ్వేశాడు! మీరైతే ఏం చేసేవారు?"
+          }
+        ],
+        "final_reveal": "The kite acts as a parachute, landing him safely right in front of his mother.",
+        "format": "cute_devotional",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), adorable stylised characters with big expressive eyes, soft global illumination, bright saturated colours, subsurface skin, detailed set, shallow depth of field.",
+        "theme": "little Hanuman's tail causing a cute surprise"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-28T07:30:00+05:30",
+      "label": "morning",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/01_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/01_short/short.mp4",
+      "duration": 21.45,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/01_short/thumbnail.jpg",
+      "video_clips": "5/5",
+      "video_id": "OFZBRJSS9BA",
+      "url": "https://youtube.com/shorts/OFZBRJSS9BA",
+      "publish_at": "2026-12-28T08:10:25.112359+05:30",
+      "uploaded_at": "2026-12-28T07:50:27.776830+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Animal Yoga Class",
+        "youtube_title": "జంతువులు నేర్చుకున్న వింత యోగా! 🧘‍♀️",
+        "description": "గ్రామంలో జంతువులన్నీ కలిసి ఉదయాన్నే యోగాసనాలు వేస్తే ఎలా ఉంటుంది? ఈ ఫన్నీ యోగా క్లాస్ చూసి నవ్వుకోండి.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugucomedy",
+          "#3danimation",
+          "#telugustories",
+          "#yoga",
+          "#animals",
+          "#comedy",
+          "#funny",
+          "#animation",
+          "#cartoon"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "telugu shorts",
+          "animal comedy",
+          "yoga comedy",
+          "animated stories",
+          "telugu funny",
+          "funny animals",
+          "telugu cartoon",
+          "animated shorts",
+          "telugu village",
+          "cartoon animals"
+        ],
+        "cover_top": "ఆవు వేసిన",
+        "cover_big": "యోగాసనం!",
+        "cover_tag": "ANIMAL YOGA CLASS",
+        "on_screen_hook": "యోగాసనం!",
+        "thumbnail_prompt": "Close-up of Lakshmi the white cow sitting in a funny lotus pose with eyes closed in meditation and a red tilak on her forehead; bright sunny village background; high contrast, vivid saturated colours in Pixar style; simple sky in the top third.",
+        "hook": "ఆవు వేస్తున్న ఈ వింత యోగాసనం చూశారా?",
+        "story": "The village animals try to copy a yogi doing exercises in the courtyard, but end up doing hilarious poses that make the whole village laugh.",
+        "visual_style": "3D animated movie style like a Pixar film, cute cartoon animals and villagers with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village. 3D animated movie style like a Pixar film, cute cartoon animals with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village",
+        "main_character": "Lakshmi, a friendly white cow with big expressive cartoon eyes, a neat red tilak on her forehead, and a bright red rope with a brass bell around her neck.",
+        "main_subject": "Lakshmi, a friendly white cow with big expressive cartoon eyes, a neat red tilak on her forehead, and a bright red rope with a brass bell around her neck.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A colourful 3D Pixar-style village courtyard where a visitor is sitting on a mat doing a deep meditation pose, surrounded by curious farm animals.",
+            "motion_prompt": "The visitor slowly raises his hands in the air, the camera gently pushes in on the animals watching.",
+            "framing": "Wide shot",
+            "camera_movement": "zoom_in",
+            "narration": "గ్రామానికి వచ్చిన యోగా గురువును చూసి జంతువులకు కొత్త సరదా పుట్టింది."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Lakshmi the white cow sitting on the grass trying to cross her front legs into a lotus pose, with a very concentrated, funny expression.",
+            "motion_prompt": "Lakshmi tries hard to bend her leg, her big eyes squint in concentration, slow pan right.",
+            "framing": "Medium shot",
+            "camera_movement": "pan_right",
+            "narration": "మన లక్ష్మి ఆవు ముందుగా పద్మాసనం వేయడానికి పెద్ద ప్రయత్నం చేసింది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Bujji the lazy black buffalo lying on her back with all four legs stretched straight up into the air, holding a blue towel on her head like a headband.",
+            "motion_prompt": "Bujji's legs twitch slightly in the air, her tail wiggles, subtle orbit camera.",
+            "framing": "Medium close-up",
+            "camera_movement": "zoom_in",
+            "narration": "ఇక దున్నపోతు బుజ్జి అయితే కాళ్లను గాల్లోకి ఎత్తి వింత ఆసనం వేసింది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Kodi Rani the proud red hen standing on one leg on top of a water pot, balancing with wings wide open and eyes wide shut.",
+            "motion_prompt": "Kodi Rani wobbles slightly on one leg, her feathers ruffle, slow push-in.",
+            "framing": "Medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "కోడిపుంజు కూడా ఒకే కాత్తో నిలబడి బ్యాలెన్స్ చేయడానికి చూసింది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "All the animals losing their balance together and tumbling into a comical heap of fur and horns on the grass, laughing with big cartoon mouths.",
+            "motion_prompt": "The animals roll over each other in a funny slow-motion tumble, dust puffs up, zoom out.",
+            "framing": "Wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "చివరికి అందరూ ఒకరి మీద ఒకరు పడిపోయి నవ్వులు పూయించారు! మీరూ ట్రై చేస్తారా?"
+          }
+        ],
+        "final_reveal": "All the animals lost their balance and fell into a hilarious pile together while trying to meditate.",
+        "format": "village_comedy",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), cute stylised cartoon characters with big expressive eyes and exaggerated funny expressions, soft global illumination, bright saturated sunny colours, detailed Telugu village set.",
+        "theme": "the animals copying a human habit (yoga, gym, mobile reels, gossip, TV serials)"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-28T12:30:00+05:30",
+      "label": "afternoon",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/02_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/02_short/short.mp4",
+      "duration": 22.05,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/02_short/thumbnail.jpg",
+      "video_clips": "5/5",
+      "video_id": "XEBra4GGFGw",
+      "url": "https://youtube.com/shorts/XEBra4GGFGw",
+      "publish_at": "2026-12-28T12:30:00+05:30",
+      "uploaded_at": "2026-12-28T07:52:58.920700+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Baby Krishna and the Calf",
+        "youtube_title": "కృష్ణుడితో ఆడుకున్న బుజ్జి దూడ అల్లరి! 🐄",
+        "description": "గోకులంలో చిన్ని కృష్ణుడితో ఒక బుజ్జి దూడ చేసిన సరదా అల్లరి చూడండి. Baby Krishna with a cute calf in Gokulam.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#bhakti",
+          "#3danimation",
+          "#telugustories",
+          "#krishna",
+          "#gokulam",
+          "#animatedstories",
+          "#cuteanimation",
+          "#krishnaleela"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "bal krishna",
+          "krishna leela",
+          "telugu cartoons",
+          "animation shorts",
+          "telugu devotional",
+          "kids animated stories",
+          "gokulam stories",
+          "cute calf"
+        ],
+        "cover_top": "బుజ్జి దూడ",
+        "cover_big": "అల్లరి!",
+        "cover_tag": "THE PLAYFUL CALF",
+        "on_screen_hook": "అల్లరి!",
+        "thumbnail_prompt": "Close-up of adorable baby Krishna laughing with butter on his cheeks while a cute white calf licks his nose, Pixar style, vivid saturated colors",
+        "hook": "కృష్ణుడిని ముద్దుచేసిన ఆ బుజ్జి దూడ ఎవరు?",
+        "story": "Baby Krishna tries to share his fresh butter with a playful white calf in Gokulam, leading to a sweet chase.",
+        "visual_style": "3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home, temple courtyard or Gokulam village. Pixar style 3D animation, warm golden hour lighting, cosy Gokulam village setting",
+        "main_character": "Baby Krishna as an adorable chubby toddler with blue skin, big shining eyes, peacock feather in a small golden crown, yellow silk dhoti, little flute, and butter on his cheeks",
+        "main_subject": "Baby Krishna and a cute white calf",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A sunny Gokulam courtyard where baby Krishna sits on the soft mud floor with a pot of fresh white butter, Pixar style 3D animation",
+            "motion_prompt": "Krishna scoops butter with his tiny fingers, giggling, slow camera push-in",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "గోకులంలో చిన్ని కృష్ణుడు వెన్న తింటుంటే వెనుక నుంచి ఒక దూడ వచ్చింది!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "A fluffy white calf with big round eyes stretches its neck forward, sniffing the sweet butter in baby Krishna's little hand",
+            "motion_prompt": "Calf wiggles its ears, sniffs the air, slowly steps closer, slow pan right",
+            "framing": "close up",
+            "camera_movement": "pan_right",
+            "narration": "వెన్న వాసన చూసిన బుజ్జి దూడ నోరూరి కృష్ణుడి దగ్గరకు పరిగెత్తుకుంటూ వచ్చింది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Baby Krishna turns around in surprise, holding his butter-filled hands high up in the air with wide innocent eyes",
+            "motion_prompt": "Krishna pulls his hands back playfully, giggling out loud, slow zoom in",
+            "framing": "medium close up",
+            "camera_movement": "zoom_in",
+            "narration": "దూడ తనను ముద్దాడుతుందనుకుని కృష్ణుడు నవ్వుతూ వెన్నను దాచుకున్నాడు!"
+          },
+          {
+            "scene": 4,
+            "visual_description": "The cute calf playfully nudges baby Krishna's shoulder with its soft forehead, making him burst into cheerful laughter",
+            "motion_prompt": "Calf gently bumps Krishna, Krishna laughs and hugs its neck, slow pan left",
+            "framing": "medium shot",
+            "camera_movement": "pan_left",
+            "narration": "కానీ ఆ దూడ వెన్న తినకుండా కృష్ణుడి బుగ్గను ప్రేమగా నాకేసింది!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "Baby Krishna and the white calf sit side by side happily in the warm golden sunlight, both sharing a sweet moment",
+            "motion_prompt": "Krishna pats the calf's head, calf wags its tail happily, slow camera zoom out",
+            "framing": "wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "వెన్న కంటే తియ్యని ఈ స్నేహం చూస్తే మనసు నిండిపోతుంది కదూ!"
+          }
+        ],
+        "final_reveal": "The calf ignores the butter and affectionately licks Krishna's cheek instead.",
+        "format": "cute_devotional",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), adorable stylised characters with big expressive eyes, soft global illumination, bright saturated colours, subsurface skin, detailed set, shallow depth of field.",
+        "theme": "baby Krishna with a calf, a peacock or a parrot"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-28T18:30:00+05:30",
+      "label": "evening",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/03_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/03_short/short.mp4",
+      "duration": 21.13,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/03_short/thumbnail.jpg",
+      "video_clips": "5/5",
+      "video_id": "DJLMTkg1ZVg",
+      "url": "https://youtube.com/shorts/DJLMTkg1ZVg",
+      "publish_at": "2026-12-28T18:30:00+05:30",
+      "uploaded_at": "2026-12-28T07:55:24.197362+05:30",
+      "thumbnail_set": true
+    },
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Tea Stall Gossip",
+        "youtube_title": "టీ కొట్టు వద్ద జంతువుల వింత గాసిప్! ☕",
+        "description": "గ్రామం టీ కొట్టు దగ్గర జంతువులు చేసే ముచ్చట్లు ఎలా ఉంటాయో చూడండి. ఈ ఫన్నీ కామెడీ అందరినీ నవ్విస్తుంది.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugucomedy",
+          "#3danimation",
+          "#telugustories",
+          "#teastall",
+          "#gossip",
+          "#comedy",
+          "#funny",
+          "#animation",
+          "#cartoon"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "telugu shorts",
+          "teastall comedy",
+          "animal gossip",
+          "animated stories",
+          "telugu funny",
+          "village tea stall",
+          "telugu cartoon",
+          "animated shorts",
+          "telugu village",
+          "funny animals"
+        ],
+        "cover_top": "టీ కొట్టు దగ్గర",
+        "cover_big": "పెద్ద పంచాయితీ!",
+        "cover_tag": "TEA STALL GOSSIP",
+        "on_screen_hook": "పెద్ద పంచాయితీ!",
+        "thumbnail_prompt": "Close-up of Kodi Rani the red hen standing on a wooden tea stall bench with wings crossed and a very dramatic gossiping expression; bright sunny Telugu village background; high contrast, vivid saturated colours in Pixar style; simple sky in the top third.",
+        "hook": "టీ కొట్టు దగ్గర ఈ జంతువులు ఏం మాట్లాడుకుంటున్నాయి?",
+        "story": "The village animals gather at the local tea stall early in the morning and gossip about the villagers using hilarious animal gestures.",
+        "visual_style": "3D animated movie style like a Pixar film, cute cartoon animals and villagers with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village. 3D animated movie style like a Pixar film, cute cartoon animals with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village",
+        "main_character": "Kodi Rani, a proud and talkative red hen with bright glossy feathers, big curious cartoon eyes, and a perky comb on her head.",
+        "main_subject": "Kodi Rani, a proud and talkative red hen with bright glossy feathers, big curious cartoon eyes, and a perky comb on her head.",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A colourful 3D Pixar-style village tea stall with a smoking kettle on a small stove, and animals gathered around the wooden benches.",
+            "motion_prompt": "Steam rises from the tea kettle, a sparrow chirps on the roof, gentle camera push-in.",
+            "framing": "Wide shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఉదయం పూట గ్రామ టీ కొట్టు దగ్గర జంతువుల అసెంబ్లీ మొదలైంది."
+          },
+          {
+            "scene": 2,
+            "visual_description": "Kodi Rani standing on the tea bench flapping one wing dramatically as if telling a very juicy secret to the other animals.",
+            "motion_prompt": "Kodi Rani gestures excitedly with her wing, her beak opens wide, slow pan left.",
+            "framing": "Medium shot",
+            "camera_movement": "pan_left",
+            "narration": "నిన్న రాత్రి జరిగిన పెద్ద విషయం గురించి కోడిపుంజు అందరికీ చెబుతోంది."
+          },
+          {
+            "scene": 3,
+            "visual_description": "Lakshmi the white cow leaning in close with wide astonished eyes, listening intently to the gossip with her ear tilted forward.",
+            "motion_prompt": "Lakshmi's ears wiggle as she listens, her bell jingles softly, subtle orbit camera.",
+            "framing": "Medium close-up",
+            "camera_movement": "zoom_in",
+            "narration": "అది విన్న మన లక్ష్మి ఆవు ఆశ్చర్యంతో కళ్ళు పెద్దవి చేసింది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "Bujji the black buffalo nodding her head slowly with a funny knowing smile, holding her blue towel securely on her head.",
+            "motion_prompt": "Bujji slowly nods up and down, chewing imaginary cud, slow push-in.",
+            "framing": "Medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "దున్నపోతు బుజ్జి అయితే అవునన్నట్లు తలాడించి తన అభిప్రాయం చెప్పింది."
+          },
+          {
+            "scene": 5,
+            "visual_description": "The tea stall owner suddenly turning around with a hot glass of tea in his hand, causing all the animals to scatter away in funny panic.",
+            "motion_prompt": "The tea master turns sharply, animals scatter in different directions in a blur, zoom out.",
+            "framing": "Wide shot",
+            "camera_movement": "zoom_out",
+            "narration": "టీ మాస్టర్ తిరిగేసరికి అందరూ ఒక్కసారిగా పరారయ్యారు! మీరూ ఇలాగే కబుర్లు చెబుతారా?"
+          }
+        ],
+        "final_reveal": "The animals scattered instantly in all directions the moment the tea stall owner turned around with hot tea.",
+        "format": "village_comedy",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), cute stylised cartoon characters with big expressive eyes and exaggerated funny expressions, soft global illumination, bright saturated sunny colours, detailed Telugu village set.",
+        "theme": "the village tea stall gossip, told by the animals"
+      },
+      "attempts": 0,
+      "slot_time": "2026-12-28T21:00:00+05:30",
+      "label": "night",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/04_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/04_short/short.mp4",
+      "duration": 21.37,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2026-12-28/04_short/thumbnail.jpg",
+      "video_clips": "5/5",
+      "video_id": "N1qsxt4Ajz4",
+      "url": "https://youtube.com/shorts/N1qsxt4Ajz4",
+      "publish_at": "2026-12-28T21:00:00+05:30",
+      "uploaded_at": "2026-12-28T07:57:45.064159+05:30",
+      "thumbnail_set": true
+    }
+  ],
+  "kaggle": {
+    "jobs": 20,
+    "made": 20,
+    "status": "COMPLETE",
+    "log_tail": "'size': '480x832', 'diff': 0.016, 'seconds': 51}, 's02_03': {'ok': True, 'size': '480x832', 'diff': 0.016, 'seconds': 51}, 's02_04': {'ok': True, 'size': '480x832', 'diff': 0.016, 'seconds': 50}, 's02_05': {'ok': True, 'size': '480x832', 'diff': 0.017, 'seconds': 50}, 's03_01': {'ok': True, 'size': '480x832', 'diff': 0.02, 'seconds': 53}, 's03_02': {'ok': True, 'size': '480x832', 'diff': 0.015, 'seconds': 51}, 's03_03': {'ok': True, 'size': '480x832', 'diff': 0.016, 'seconds': 50}, 's03_04': {'ok': True, 'size': '480x832', 'diff': 0.015, 'seconds': 50}, 's03_05': {'ok': True, 'size': '480x832', 'diff': 0.019, 'seconds': 49}}, 'groups': 4, 'gpus': 2, 'total_seconds': 1654}\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":1657.448746596,\"data\":\"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\\\|'\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":1657.44878718,\"data\":\"  cells[i][c] = re.sub('\\\\\\\\\\\\\\\\\\\\|', '|', cell)\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":1657.733025069,\"data\":\"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\\\_'\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":1657.733064872,\"data\":\"  text = re.sub(r'_', '\\\\_', text) # Escape underscores in display text\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":1658.623066973,\"data\":\"[NbConvertApp] Converting notebook __script__.ipynb to html\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":1659.459826191,\"data\":\"[NbConvertApp] Writing 330809 bytes to __results__.html\\n\"}\n]",
+    "gpu_seconds": 1654,
+    "failed": {}
+  }
+}
