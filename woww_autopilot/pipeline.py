@@ -374,7 +374,7 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
     starts = scene_starts(scenes, spec)
 
     # 4. Music, sound effects, captions
-    music = build_music(duration, audio_dir / "music.wav", seed=rng.randint(0, 10**9))
+    music = build_music(duration, audio_dir / "music.wav", seed=rng.randint(0, 10**9), mood=concept.get("format"))
     sfx = None
     if production.get("sound_effects", True):
         sfx = build_sfx(duration, [max(s - 0.2, 0) for s in starts[1:]], [starts[last]], audio_dir / "sfx.wav")

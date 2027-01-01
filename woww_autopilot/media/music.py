@@ -19,17 +19,61 @@ CHORDS = [
 ]
 
 
-def _library_tracks() -> list[Path]:
-    if not MUSIC_DIR.exists():
-        return []
-    return [p for p in MUSIC_DIR.iterdir() if p.suffix.lower() in {".mp3", ".wav", ".m4a", ".ogg", ".flac"}]
+AUDIO = {".mp3", ".wav", ".m4a", ".ogg", ".flac"}
+
+# Happy major-key progressions (I-V-vi-IV style), 4 notes per chord: (root Hz, arpeggio notes).
+PLAYFUL_KEYS = [
+    [(130.81, [261.63, 329.63, 392.00, 523.25]), (98.00, [196.00, 246.94, 293.66, 392.00]),
+     (110.00, [220.00, 261.63, 329.63, 440.00]), (87.31, [174.61, 220.00, 261.63, 349.23])],   # C G Am F
+    [(146.83, [293.66, 369.99, 440.00, 587.33]), (110.00, [220.00, 277.18, 329.63, 440.00]),
+     (123.47, [246.94, 293.66, 369.99, 493.88]), (98.00, [196.00, 246.94, 293.66, 392.00])],   # D A Bm G
+    [(98.00, [196.00, 246.94, 293.66, 392.00]), (146.83, [293.66, 369.99, 440.00, 587.33]),
+     (130.81, [261.63, 329.63, 392.00, 523.25]), (146.83, [293.66, 369.99, 440.00, 587.33])],  # G D C D
+]
 
 
-def build_music(duration: float, output: Path, seed: int | None = None) -> Path:
+def _library_tracks(mood: str | None = None) -> list[Path]:
+    """Royalty-free tracks: assets/music/<mood>/ (e.g. village_comedy/) first, then assets/music/."""
+    for folder in ([MUSIC_DIR / mood] if mood else []) + [MUSIC_DIR]:
+        if folder.is_dir():
+            tracks = [p for p in folder.iterdir() if p.suffix.lower() in AUDIO]
+            if tracks:
+                return tracks
+    return []
+
+
+def _playful(duration: float, output: Path, rng: random.Random) -> Path:
+    """A light, bouncy plucked arpeggio with a soft bass: cheerful bed for cute / comedy Shorts."""
+    key = rng.choice(PLAYFUL_KEYS)
+    rate = rng.choice([3.5, 4.0])            # notes per second
+    bar = 4 / rate                           # one chord = 4 notes
+    chord = f"mod(floor(t/{bar:.4f}),4)"
+    step = f"mod(floor(t*{rate}),4)"
+    freq = "+".join(f"eq({chord},{c})*eq({step},{n})*{f:.2f}"
+                    for c, (_, notes) in enumerate(key) for n, f in enumerate(notes))
+    bass = "+".join(f"eq({chord},{c})*{root:.2f}" for c, (root, _) in enumerate(key))
+    m = f"mod(t,{1 / rate:.4f})"
+    pluck = f"exp(-9*{m})*(1-exp(-300*{m}))*(sin(2*PI*({freq})*t)+0.3*sin(4*PI*({freq})*t))"
+    mb = f"mod(t,{bar:.4f})"
+    low = f"0.7*exp(-1.5*{mb})*(1-exp(-80*{mb}))*sin(2*PI*({bass})*t)"
+    expr = f"0.55*({pluck})+0.45*({low})"
+    run_ffmpeg([
+        "-f", "lavfi", "-i", f"aevalsrc=exprs='{expr}|{expr}':s=44100:d={duration:.3f}",
+        "-af", f"lowpass=f=5000,aecho=0.8:0.5:90:0.25,"
+               f"afade=t=in:d=0.3,afade=t=out:st={max(duration - 1.2, 0):.3f}:d=1.2",
+        "-ac", "2", str(output),
+    ])
+    return output
+
+
+def build_music(duration: float, output: Path, seed: int | None = None, mood: str | None = None) -> Path:
+    """mood = the concept's format id: cute / comedy formats get a cheerful tune, the rest a soft pad."""
     rng = random.Random(seed)
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    tracks = _library_tracks()
+    tracks = _library_tracks(mood)
+    if not tracks and mood in ("cute_devotional", "village_comedy"):
+        return _playful(duration, output, rng)
     if tracks:
         track = rng.choice(tracks)
         run_ffmpeg([

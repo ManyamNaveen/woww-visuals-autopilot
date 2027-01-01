@@ -252,7 +252,7 @@ def daily(
     slot_list = slots_for(target)
     state = load_state(target)
 
-    print(f"[bold cyan]WOWW VISUALS daily run — {target} — mode={mode}[/bold cyan]")
+    print(f"[bold cyan]{cfg['channel'].get('name', 'Shorts')} daily run — {target} — mode={mode}[/bold cyan]")
 
     if not no_upload:
         from woww_autopilot.youtube.auth import my_channel
