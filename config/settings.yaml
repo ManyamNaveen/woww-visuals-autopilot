@@ -1,17 +1,14 @@
 channel:
-  name: "WOWW VISUALS"
-  handle: "@woww-visuals"
+  name: "Bujji Kathalu"
+  handle: "@bujjikathalu_official"   # new channel from Jan 1 2027 (old: @woww-visuals, Woww Visuals AI)
   language: "te"           # YouTube video/audio language (te = Telugu, en = English)
   timezone: "Asia/Kolkata"
 
-# 4 Shorts per day (Dec 13 2026): 2 cute devotional cartoons (A) + 2 village comedies (B),
-# interleaved A, B, A, B in this slot order (morning = devotional time, night = comedy).
+# 1 Short a day on the new channel (Jan 1 2027): 4 similar AI Shorts a day got ~0 views on the old
+# channel. The format alternates daily (cute devotional / village comedy). 19:00 IST = Telugu evening peak.
 schedule:
   slots:
-    - { time: "07:30", label: "morning" }
-    - { time: "12:30", label: "afternoon" }
-    - { time: "18:30", label: "evening" }
-    - { time: "21:00", label: "night" }
+    - { time: "19:00", label: "evening" }
   min_lead_minutes: 20     # a slot closer than this is pushed later
   late_gap_minutes: 60     # spacing between pushed (late) uploads
 
@@ -28,7 +25,7 @@ long_video:
   hashtags: ["#telugu", "#surreal", "#aiart", "#imagination"]
 
 production:
-  daily_target: 4
+  daily_target: 1
   aspect_ratio: "9:16"
   resolution: "1080x1920"
   image_width: 720         # Cloudflare FLUX output, upscaled to 1080x1920
@@ -87,10 +84,10 @@ youtube:
   contains_synthetic_media: true   # AI-generated realistic visuals disclosure
   description_footer_series: |   # used for epic / series parts instead (they are not fiction)
     మన పురాణ గాథలను AI దృశ్యాలతో, భక్తి శ్రద్ధలతో చెప్పే ప్రయత్నం — ప్రతిరోజూ కొత్త భాగం!
-    Traditional stories retold with respect, with AI-generated visuals, by WOWW VISUALS. A new part every day.
+    Traditional stories retold with respect, with AI-generated visuals, by Bujji Kathalu. A new part every day.
   description_footer: |
     మన పురాణ గాథలు, దేవుళ్ళ కథలు, ఆలయ రహస్యాలు — AI దృశ్యాలతో, భక్తి శ్రద్ధలతో.
-    Traditional devotional stories and temple legends with AI-generated visuals, by WOWW VISUALS.
+    Traditional devotional stories and temple legends with AI-generated visuals, by Bujji Kathalu.
 
 content:
   # telugu_bilingual = Telugu narration + captions, "Telugu | English" titles
@@ -104,7 +101,7 @@ content:
   # woww_autopilot/prompts/shorts_concepts.py (FORMAT_RULES).
   formats:
     - id: cute_devotional
-      per_day: 2
+      per_day: 1
       rules: cute_devotional
       niche: "cute, funny and heart-warming 3D cartoon moments of little Bal Ganesha and baby Krishna"
       style: "3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home, temple courtyard or Gokulam village"
@@ -135,9 +132,9 @@ content:
         - "caste or communal themes"
       description_footer: |
         చిన్ని గణేశుడు, చిన్ని కృష్ణుడి ముద్దు ముద్దు కథలు — ప్రతిరోజూ! మీ కుటుంబంతో షేర్ చేయండి 🙏
-        Cute 3D AI animated moments of little Ganesha and baby Krishna, by WOWW VISUALS.
+        Cute 3D AI animated moments of little Ganesha and baby Krishna, by Bujji Kathalu.
     - id: village_comedy
-      per_day: 2
+      per_day: 1
       rules: village_comedy
       niche: "funny 3D cartoon Telugu village comedy with talking animals and a village family"
       style: "3D animated movie style like a Pixar film, cute cartoon animals and villagers with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village"
@@ -167,7 +164,7 @@ content:
         - "copyrighted characters and music"
       description_footer: |
         మన పల్లెటూరి సరదా కథలు — మాట్లాడే జంతువులతో! నవ్వొస్తే షేర్ చేయండి 😂
-        Funny 3D AI animated Telugu village comedy, by WOWW VISUALS.
+        Funny 3D AI animated Telugu village comedy, by Bujji Kathalu.
   # The channel's audience came from devotional / epic content (Ramayana Short = 55.8k views);
   # generic AI stories got 0 views. Stay in this niche.
   niche: "short devotional and mythological Telugu stories (epics, gods, temples, great devotees)"

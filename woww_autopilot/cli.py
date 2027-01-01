@@ -107,7 +107,7 @@ def make(
     """Produce finished Shorts locally (no upload) into outputs/test/."""
     from woww_autopilot.ai.concept_generator import generate_daily_concepts
     from woww_autopilot.pipeline import produce_short, slugify
-    from woww_autopilot.scheduler import recent_titles
+    from woww_autopilot.scheduler import recent_ideas, recent_titles
 
     if concept_file:
         data = json.loads(concept_file.read_text(encoding="utf-8"))
@@ -116,7 +116,7 @@ def make(
         concepts = data[:count]
     else:
         print("[cyan]Generating concepts with Gemini...[/cyan]")
-        concepts = generate_daily_concepts(count, avoid_titles=recent_titles())
+        concepts = generate_daily_concepts(count, avoid_titles=recent_titles(), avoid_ideas=recent_ideas())
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     for index, concept in enumerate(concepts, start=1):
@@ -242,7 +242,7 @@ def daily(
     from woww_autopilot.pipeline import produce_short, slugify
     from woww_autopilot.scheduler import (
         add_history, channel_tz, cleanup_old_runs, day_dir, load_state,
-        plan_publish_times, recent_titles, save_state, slots_for, today,
+        plan_publish_times, recent_ideas, recent_titles, save_state, slots_for, today,
     )
     from woww_autopilot.youtube.uploader import QuotaExceededError
 
@@ -269,7 +269,8 @@ def daily(
         n_series = max(min(series.per_day() - planned_series, needed), 0)
         n_single = needed - n_series
         print(f"Generating {n_single} stories + {n_series} series parts...")
-        concepts = generate_daily_concepts(n_single, avoid_titles=recent_titles()) if n_single else []
+        concepts = generate_daily_concepts(n_single, avoid_titles=recent_titles(), avoid_ideas=recent_ideas(),
+                                           day=target) if n_single else []
         if n_series:
             # Series parts go last = evening / night prime-time slots.
             concepts += generate_series_concepts(series.next_episodes(n_series))
@@ -340,7 +341,7 @@ def daily(
                     try:
                         fmt = format_by_id(entry["concept"].get("format"))
                         entry["concept"] = generate_concepts(1, themes=pick_themes(1, fmt), avoid_titles=recent_titles(),
-                                                             fmt=fmt)[0]
+                                                             fmt=fmt, avoid_ideas=recent_ideas())[0]
                         entry["status"] = "planned"
                         print("[yellow]Replaced the concept; it will be retried on the next run.[/yellow]")
                     except Exception as concept_error:

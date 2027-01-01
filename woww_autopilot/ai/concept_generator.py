@@ -120,6 +120,7 @@ def _normalise(concept: dict, fmt: dict | None = None) -> dict:
     concept["cover_tag"] = "".join(c for c in (concept.get("cover_tag") or "") if ord(c) < 128).strip().upper()[:32]
     if concept.get("main_character") and not concept.get("main_subject"):
         concept["main_subject"] = concept["main_character"]
+    concept["idea_key"] = "".join(c for c in str(concept.get("idea_key") or "").lower() if ord(c) < 128).strip()[:60]
     if fmt:
         concept["format"] = fmt.get("id")
         concept["render_style"] = fmt.get("render_style", "")
@@ -255,13 +256,45 @@ def _similar_title(title: str, others: list[str], threshold: float = 0.6) -> str
     return None
 
 
+_FILLER = {"a", "an", "the", "of", "to", "and", "in", "on", "at", "for", "with", "his", "her", "its",
+            "goes", "gets", "tries", "trying", "little", "baby", "funny", "cute", "village"}
+
+
+def _idea_words(text: str) -> set[str]:
+    import re
+
+    words = set(re.findall(r"[a-z]+", (text or "").lower())) - _FILLER
+    return {w[:-1] if w.endswith("s") and len(w) > 4 else w for w in words}   # kites -> kite
+
+
+def _similar_idea(idea: str, others: list[str]) -> str | None:
+    """An earlier idea key this one repeats: most of the same content words (e.g. "rooster goes on
+    a diet" vs "rooster dieting troubles"). Long story sentences from old runs are compared
+    against the short key only by the key's own words."""
+    mine = _idea_words(idea)
+    if len(mine) < 2:
+        return None
+    my_stems = {w[:4] for w in mine}            # "diet" / "dieting" share a stem
+    for other in others:
+        theirs = _idea_words(other)
+        shared = len(my_stems & {w[:4] for w in theirs})
+        if len(theirs) <= 6:                    # another short idea key
+            if shared >= max(2, round(0.6 * len(my_stems))):
+                return other
+        elif shared >= max(3, len(my_stems)):   # an old full story sentence: every key word in it
+            return other
+    return None
+
+
 def generate_concepts(
     count: int = 3,
     themes: list[str] | None = None,
     avoid_titles: list[str] | None = None,
     fmt: dict | None = None,
+    avoid_ideas: list[str] | None = None,
 ) -> list[dict]:
-    """Generate and validate original WOWW VISUALS concepts (all in one format, if given)."""
+    """Generate and validate original concepts (all in one format, if given). Gemini writes a few
+    spare stories ordered strongest first; the first ones that repeat no title or idea are kept."""
 
     if count < 1:
         raise ValueError("Concept count must be at least 1")
@@ -280,12 +313,15 @@ def generate_concepts(
         count + spare,
         themes=themes,
         avoid_titles=avoid_titles,
+        avoid_ideas=avoid_ideas,
+        channel=settings()["channel"].get("name", "WOWW VISUALS"),
         niche=source.get("niche", ""),
         style=source.get("style", ""),
         avoid=source.get("avoid"),
         language_mode=content.get("language_mode", "english"),
         scenes=int(settings()["production"].get("scenes_per_short", 7)),
         rules=source.get("rules", "devotional"),
+        extra="Order the stories from the funniest / most lovable to the weakest.",
     )
 
     client = get_gemini_client()
@@ -298,7 +334,7 @@ def generate_concepts(
             items = data.get("concepts") if isinstance(data, dict) else data
             if not isinstance(items, list) or not items:
                 raise ValueError("No concepts in Gemini response")
-            fresh, seen = [], list(avoid_titles or [])
+            fresh, seen, seen_ideas = [], list(avoid_titles or []), list(avoid_ideas or [])
             for item, theme in zip(items, (themes or []) + [None] * len(items)):
                 try:
                     concept = _normalise(item, fmt)
@@ -307,12 +343,15 @@ def generate_concepts(
                     continue
                 if theme:
                     concept["theme"] = theme
-                clash = _similar_title(concept["youtube_title"], seen)
+                clash = _similar_title(concept["youtube_title"], seen) or _similar_idea(
+                    concept.get("idea_key", ""), seen_ideas)
                 if clash:
-                    print(f"Concept skipped: '{concept['youtube_title']}' repeats '{clash}'")
+                    print(f"Concept skipped: '{concept['youtube_title']}' ({concept.get('idea_key')}) repeats '{clash}'")
                     repeats.append(concept)
                     continue
                 seen.append(concept["youtube_title"])
+                if concept.get("idea_key"):
+                    seen_ideas.append(concept["idea_key"])
                 fresh.append(concept)
                 if len(fresh) == count:
                     return fresh
@@ -327,15 +366,23 @@ def generate_concepts(
     raise RuntimeError(f"Could not get valid concepts from Gemini: {last_error}")
 
 
-def generate_daily_concepts(count: int, avoid_titles: list[str] | None = None) -> list[dict]:
-    """The day's standalone Shorts, format by format, in interleaved slot order (A, B, A, B)."""
-    plan = daily_formats(count)
+def generate_daily_concepts(count: int, avoid_titles: list[str] | None = None,
+                            avoid_ideas: list[str] | None = None, day=None) -> list[dict]:
+    """The day's standalone Shorts, format by format, in interleaved slot order (A, B, A, B).
+    The starting format rotates by date, so with 1 Short a day the formats alternate daily."""
+    from datetime import date as _date
+
+    plan = daily_formats(max(count, len(content_formats()) or 1))
+    shift = (day or _date.today()).toordinal() % len(plan)
+    plan = (plan[shift:] + plan[:shift])[:count]
     seen = list(avoid_titles or [])
+    ideas = list(avoid_ideas or [])
     by_format: dict = {}
     for fmt in plan:
         key = (fmt or {}).get("id")
         if key not in by_format:
             wanted = sum(1 for f in plan if (f or {}).get("id") == key)
-            by_format[key] = generate_concepts(wanted, avoid_titles=seen, fmt=fmt)
+            by_format[key] = generate_concepts(wanted, avoid_titles=seen, fmt=fmt, avoid_ideas=ideas)
             seen += [c["youtube_title"] for c in by_format[key]]
+            ideas += [c["idea_key"] for c in by_format[key] if c.get("idea_key")]
     return [by_format[(fmt or {}).get("id")].pop(0) for fmt in plan]

@@ -86,6 +86,8 @@ def build_concept_prompt(
     count: int = 3,
     themes: list[str] | None = None,
     avoid_titles: list[str] | None = None,
+    avoid_ideas: list[str] | None = None,
+    channel: str = "WOWW VISUALS",
     niche: str = "short cinematic stories",
     style: str = "cinematic, photorealistic, emotional, high contrast",
     avoid: list[str] | None = None,
@@ -104,11 +106,15 @@ def build_concept_prompt(
     if avoid_titles:
         recent = "\n".join(f"- {title}" for title in avoid_titles)
         avoid_block = f"\nThese titles were already published. Do NOT repeat or imitate them:\n{recent}\n"
+    if avoid_ideas:
+        ideas = "\n".join(f"- {idea}" for idea in avoid_ideas[-60:])
+        avoid_block += ("\nThese story IDEAS were already told. Do NOT tell any of them again, not even with a new "
+                        f"title, new characters or a new setting. Every new story needs a different core gag:\n{ideas}\n")
 
     avoid_rules = "\n".join(f"- No {item}." for item in (avoid or []))
 
     return f"""
-You are the head storyteller of WOWW VISUALS, a Telugu YouTube Shorts channel of {niche}.
+You are the head storyteller of {channel}, a Telugu YouTube Shorts channel of {niche}.
 Visual style: {style}. Each Short is ONE tiny, complete story told in about 20 seconds, shown as
 {scenes} short AI video clips (about 4 seconds each) with a narrator's voice. There are NO subtitles,
 so the narration and the pictures must carry the whole story.
@@ -195,6 +201,7 @@ Return ONLY valid JSON:
       "thumbnail_prompt": "Close-up of ... with ...; simple dark top third for text",
       "hook": "Opening moment that grabs attention",
       "story": "One-sentence summary of the whole story, including the twist",
+      "idea_key": "2-4 lowercase English words naming the core gag, e.g. rooster goes on a diet",
       "visual_style": "Consistent lighting, palette and lens",
       "main_character": "Precise reusable description of the main character",
       "main_subject": "Same as main_character, or the key creature/object",

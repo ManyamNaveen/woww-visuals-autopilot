@@ -91,6 +91,23 @@ def recent_titles(limit: int = 60) -> list[str]:
     return [item["title"] for item in items[-limit:]]
 
 
+def recent_ideas(days: int = 45) -> list[str]:
+    """One-line story summaries (English) of the Shorts planned in the last `days` daily runs,
+    so the same idea is not told again under a new title (e.g. "rooster dieting" twice)."""
+    ideas = []
+    for path in sorted((ROOT / "data" / "runs").glob("*.json"))[-days:]:
+        try:
+            state = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for slot in state.get("slots", []):
+            concept = slot.get("concept") or {}
+            idea = concept.get("idea_key") or concept.get("story")
+            if idea:
+                ideas.append(idea)
+    return ideas
+
+
 def add_history(title: str, video_id: str | None, day: date) -> None:
     path = history_path()
     items = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
