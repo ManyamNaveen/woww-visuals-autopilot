@@ -8,7 +8,7 @@ on:
     - cron: "47 21 * * *"   # 03:17 IST
     - cron: "23 1 * * *"    # 06:53 IST (backup)
     - cron: "41 4 * * *"    # 10:11 IST (backup)
-    - cron: "19 7 * * *"    # 12:49 IST (last backup, still before the 18:30 slot)
+    - cron: "19 7 * * *"    # 12:49 IST (last backup; a missed 12:30 slot is pushed later)
   workflow_dispatch:
     inputs:
       no_upload:

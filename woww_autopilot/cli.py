@@ -288,8 +288,8 @@ def daily(
 
         pending = []
         for index, (slot, entry) in enumerate(zip(slot_list, state["slots"]), start=1):
-            if entry["status"] in ("uploaded", "rendered"):
-                continue
+            if entry["status"] in ("uploaded", "rendered") or entry["concept"].get("kind") == "explainer":
+                continue   # explainers are animated stills + overlays: no AI video clips needed
             folder = day_dir(target) / f"{index:02d}_{slugify(entry['concept']['youtube_title'])}"
             pending.append((entry["concept"], folder))
         # A backup run with nothing left to make keeps the first run's Kaggle result in the state.

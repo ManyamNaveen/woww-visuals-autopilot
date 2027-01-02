@@ -4,10 +4,10 @@ channel:
   language: "te"           # YouTube video/audio language (te = Telugu, en = English)
   timezone: "Asia/Kolkata"
 
-# 1 Short a day on the new channel (Jan 1 2027): 4 similar AI Shorts a day got ~0 views on the old
-# channel. The format alternates daily (cute devotional / village comedy). 19:00 IST = Telugu evening peak.
+# 2 facts-explainer Shorts a day (Jan 2 2027): lunch break + Telugu evening peak (IST).
 schedule:
   slots:
+    - { time: "12:30", label: "afternoon" }
     - { time: "19:00", label: "evening" }
   min_lead_minutes: 20     # a slot closer than this is pushed later
   late_gap_minutes: 60     # spacing between pushed (late) uploads
@@ -25,7 +25,9 @@ long_video:
   hashtags: ["#telugu", "#surreal", "#aiart", "#imagination"]
 
 production:
-  daily_target: 1
+  daily_target: 2
+  explainer_max_seconds: 58   # facts explainers run ~30-45 s
+  explainer_music_volume: 0.35
   aspect_ratio: "9:16"
   resolution: "1080x1920"
   image_width: 720         # Cloudflare FLUX output, upscaled to 1080x1920
@@ -100,8 +102,47 @@ content:
   # Each format overrides niche/style/themes/avoid/hashtags/footer below; rules = story rules in
   # woww_autopilot/prompts/shorts_concepts.py (FORMAT_RULES).
   formats:
+    # Facts explainer (Jan 2 2027), modelled on Telugu facts Shorts getting 1-3k views each within days
+    # of a new channel starting: one how/why fact, clean 3D stills with camera moves, glowing ring,
+    # pop-in labels, 2-word Tenglish captions, male voice. Every Short is a different fact.
+    - id: facts_explainer
+      kind: explainer
+      per_day: 2
+      scenes: 8
+      voice: "te-IN-MohanNeural"
+      voice_rate: "+10%"
+      niche: "amazing how/why facts explained in Telugu with clean 3D visuals"
+      style: "clean stylised 3D render like a high-quality educational explainer animation, soft global illumination, bright sunny daylight, smooth simple shapes, vivid colours"
+      render_style: "Clean stylised 3D render like a high-quality educational explainer animation (Blender/Pixar-like CGI), soft global illumination, bright sunny daylight, smooth simple shapes, vivid saturated colours, sharp clean detail."
+      required_hashtags: ["#shorts", "#telugu", "#telugufacts", "#amazingfacts", "#facts"]
+      themes:
+        - "trains and railways (wheels, tracks, signals, engines, bridges)"
+        - "aeroplanes and airports"
+        - "ships, boats, ports and the sea"
+        - "cars, buses, bikes and roads"
+        - "everyday home things (pressure cooker, fridge, ceiling fan, mirror, tube light, zipper)"
+        - "mobile phones, internet, satellites and electricity"
+        - "the human body (eyes, heart, sleep, hiccups, goosebumps)"
+        - "animals' amazing abilities"
+        - "nature and weather (rain, lightning, rainbows, tides, wind)"
+        - "space, the Sun, the Moon and the planets"
+        - "big engineering (dams, tall buildings, tunnels, bridges, cranes)"
+        - "food and kitchen science (onions, coconut, rice, milk, ice)"
+        - "how big structures were built (documented engineering: cranes, stone lifting, foundations)"
+        - "plants and trees (coconut trees, mango, banyan, lotus)"
+        - "money, factories and how everyday things are made"
+        - "sports science (cricket ball swing, bicycle balance, kites)"
+      avoid:
+        - "myths, rumours, conspiracies or unverified claims"
+        - "medical advice"
+        - "politics, religion debates, caste"
+        - "real brands, logos or copyrighted characters"
+        - "gore or scary accidents shown graphically"
+      description_footer: |
+        ప్రతిరోజూ ఒక కొత్త ఆసక్తికరమైన విషయం — తెలుగులో, 3D దృశ్యాలతో! నచ్చితే ఫ్రెండ్స్ కి షేర్ చేయండి 🤯
+        Amazing facts explained in Telugu with 3D AI visuals, by Bujji Kathalu. A new fact every day.
     - id: cute_devotional
-      per_day: 1
+      per_day: 0           # paused Jan 2 2027 for the facts explainers
       rules: cute_devotional
       niche: "cute, funny and heart-warming 3D cartoon moments of little Bal Ganesha and baby Krishna"
       style: "3D animated movie style like a Pixar film, adorable chubby characters with big shining eyes, bright warm colours, soft golden light, cosy Indian home, temple courtyard or Gokulam village"
@@ -134,7 +175,7 @@ content:
         చిన్ని గణేశుడు, చిన్ని కృష్ణుడి ముద్దు ముద్దు కథలు — ప్రతిరోజూ! మీ కుటుంబంతో షేర్ చేయండి 🙏
         Cute 3D AI animated moments of little Ganesha and baby Krishna, by Bujji Kathalu.
     - id: village_comedy
-      per_day: 1
+      per_day: 0           # paused Jan 2 2027 for the facts explainers
       rules: village_comedy
       niche: "funny 3D cartoon Telugu village comedy with talking animals and a village family"
       style: "3D animated movie style like a Pixar film, cute cartoon animals and villagers with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village"

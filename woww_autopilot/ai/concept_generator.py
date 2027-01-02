@@ -86,6 +86,7 @@ def _normalise(concept: dict, fmt: dict | None = None) -> dict:
     for scene in concept.get("scenes") or []:
         if isinstance(scene, dict) and isinstance(scene.get("narration"), str):
             scene["narration"] = to_telugu_script(scene["narration"])
+    explainer = (fmt or {}).get("kind") == "explainer"
     title = (concept.get("youtube_title") or concept.get("title") or "").strip()
     title = title.replace("<", "").replace(">", "")
     if not title:
@@ -126,15 +127,25 @@ def _normalise(concept: dict, fmt: dict | None = None) -> dict:
         concept["render_style"] = fmt.get("render_style", "")
         # The format's look always wins over whatever style wording Gemini wrote.
         concept["visual_style"] = f"{fmt.get('style', '')}. {concept.get('visual_style', '')}".strip(" .")
+        concept["kind"] = fmt.get("kind", "story")
+        if fmt.get("voice"):
+            concept["voice"] = fmt["voice"]
+        if fmt.get("voice_rate"):
+            concept["voice_rate"] = fmt["voice_rate"]
+    if explainer:
+        concept["subject"] = str(concept.get("subject") or concept.get("main_subject") or "").strip()
+        concept.setdefault("main_subject", concept["subject"])
+        if not concept["subject"]:
+            raise ValueError(f"Explainer '{title}' has no subject")
 
-    wanted = int(settings()["production"].get("scenes_per_short", 7))
+    wanted = int((fmt or {}).get("scenes") or settings()["production"].get("scenes_per_short", 7))
     scenes = concept.get("scenes")
     if not isinstance(scenes, list) or len(scenes) < min(5, wanted):
         raise ValueError(f"Concept '{title}' must contain {wanted} scenes")
     scenes = concept["scenes"] = scenes[:wanted]
 
     words = sum(len((s.get("narration") or "").split()) for s in scenes if isinstance(s, dict))
-    if words < 6 * len(scenes):   # ~14 s thin stories with vague lines; aim is 8-12 words a line
+    if words < (5 if explainer else 6) * len(scenes):   # thin scripts with vague lines
         raise ValueError(f"Concept '{title}' narration too thin ({words} words)")
 
     for index, scene in enumerate(scenes, start=1):
@@ -147,6 +158,17 @@ def _normalise(concept: dict, fmt: dict | None = None) -> dict:
         scene["motion_prompt"] = (scene.get("motion_prompt") or "").strip() or (
             "subtle natural movement, slow cinematic camera push-in"
         )
+        if explainer:
+            highlight = scene.get("highlight") or []
+            scene["highlight"] = [to_telugu_script(str(w)).strip(" ,.!?") for w in
+                                  (highlight if isinstance(highlight, list) else [highlight]) if str(w).strip()][:3]
+            english = scene.get("english") if isinstance(scene.get("english"), dict) else {}
+            scene["english"] = {to_telugu_script(str(k)).strip(" ,.!?"): "".join(
+                c for c in str(v) if ord(c) < 128).strip() for k, v in english.items() if str(v).strip()}
+            scene["label"] = "".join(c for c in str(scene.get("label") or "") if ord(c) < 128).strip().upper()[:18]
+            info = "".join(c for c in str(scene.get("info") or "") if ord(c) < 128).strip()[:22]
+            scene["info"] = info if any(c.isdigit() for c in info) else ""   # number/date cards only
+            scene["ring"] = bool(scene.get("ring"))
 
     return concept
 
@@ -309,20 +331,29 @@ def generate_concepts(
     spare = 2
     if themes:
         themes = list(themes) + pick_themes(spare, fmt)
-    prompt = build_concept_prompt(
-        count + spare,
-        themes=themes,
-        avoid_titles=avoid_titles,
-        avoid_ideas=avoid_ideas,
-        channel=settings()["channel"].get("name", "WOWW VISUALS"),
-        niche=source.get("niche", ""),
-        style=source.get("style", ""),
-        avoid=source.get("avoid"),
-        language_mode=content.get("language_mode", "english"),
-        scenes=int(settings()["production"].get("scenes_per_short", 7)),
-        rules=source.get("rules", "devotional"),
-        extra="Order the stories from the funniest / most lovable to the weakest.",
-    )
+    if (fmt or {}).get("kind") == "explainer":
+        from woww_autopilot.prompts.explainer_prompts import build_explainer_prompt
+
+        prompt = build_explainer_prompt(
+            count + spare, themes=themes, avoid_titles=avoid_titles, avoid_ideas=avoid_ideas,
+            channel=settings()["channel"].get("name", "Bujji Kathalu"), style=source.get("style", ""),
+            avoid=source.get("avoid"), scenes=int(fmt.get("scenes", 8)),
+        )
+    else:
+        prompt = build_concept_prompt(
+            count + spare,
+            themes=themes,
+            avoid_titles=avoid_titles,
+            avoid_ideas=avoid_ideas,
+            channel=settings()["channel"].get("name", "WOWW VISUALS"),
+            niche=source.get("niche", ""),
+            style=source.get("style", ""),
+            avoid=source.get("avoid"),
+            language_mode=content.get("language_mode", "english"),
+            scenes=int(settings()["production"].get("scenes_per_short", 7)),
+            rules=source.get("rules", "devotional"),
+            extra="Order the stories from the funniest / most lovable to the weakest.",
+        )
 
     client = get_gemini_client()
     last_error: Exception | None = None

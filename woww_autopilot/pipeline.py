@@ -216,7 +216,12 @@ def generate_scene_images(concept: dict, video_dir: Path) -> list[Path]:
         path = images_dir / f"scene_{scene['scene']:02d}.png"
         if not path.exists():
             print(f"  Generating image {scene['scene']}/{total} ...")
-            prompt = build_scene_image_prompt(concept, scene, previous_scene=previous_scene)
+            if concept.get("kind") == "explainer":
+                from woww_autopilot.prompts.explainer_prompts import build_explainer_image_prompt
+
+                prompt = build_explainer_image_prompt(concept, scene)
+            else:
+                prompt = build_scene_image_prompt(concept, scene, previous_scene=previous_scene)
             try:
                 image_client.generate_image(prompt, path, width, height)
             except RuntimeError as error:
@@ -284,6 +289,9 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
     if final_path.exists() and final_path.stat().st_size > 100_000:
         print(f"  [dim]Video already rendered: {final_path.name}[/dim]")
         return {"video_path": str(final_path), "metadata": metadata}
+
+    if concept.get("kind") == "explainer":
+        return produce_explainer(concept, video_dir, metadata, rng)
 
     # 1. Images
     image_client = get_cloudflare_image_client()
@@ -407,6 +415,110 @@ def produce_short(concept: dict, video_dir: Path, seed: int | None = None) -> di
 
     result = {"video_path": str(final_path), "metadata": metadata, "duration": round(duration, 2),
               "video_clips": sum(1 for v in video_paths if v), "scenes": total}
+    if thumb_path.exists():
+        result["thumbnail_path"] = str(thumb_path)
+    return result
+
+
+def explainer_words(scenes: list[dict], lines: list[str], boundaries: list[dict], starts: list[float],
+                    seconds: float, offset: float) -> list[dict]:
+    """Caption words in Tenglish, timed to the narration: Edge's word timings when they line up with
+    the script, else each line's words spread evenly over its time."""
+    from woww_autopilot.media.translit import tenglish
+
+    english = {"ఫాలో": "Follow"}
+    for scene in scenes:
+        english.update(scene.get("english") or {})
+    punct = " ,.!?\"'“”‘’"
+
+    def spell(word: str) -> str:
+        core = word.strip(punct)
+        tail = word[len(word.rstrip(",.!?")):] if word.rstrip(",.!?") != word else ""
+        return (english.get(core) or tenglish(core)) + tail[:1]
+
+    def is_key(word: str, line: int) -> bool:
+        core = word.strip(punct)
+        return any(core and (core == h or core.startswith(h) or h.startswith(core) and len(core) > 2)
+                   for phrase in scenes[line].get("highlight") or [] for h in phrase.split())
+
+    script = [[w for w in line.split() if re.search(r"\w", w)] for line in lines]
+    words = []
+    if boundaries and sum(len(s) for s in script) == len(boundaries):
+        k = 0
+        for i, line_words in enumerate(script):
+            for w in line_words:
+                b = boundaries[k]
+                k += 1
+                words.append({"text": spell(w), "start": b["start"] + offset, "end": b["end"] + offset,
+                              "hl": is_key(w, i), "line": i})
+    else:
+        ends = starts[1:] + [seconds + offset]
+        for i, line_words in enumerate(script):
+            step = (ends[i] - starts[i]) / max(len(line_words), 1)
+            for j, w in enumerate(line_words):
+                words.append({"text": spell(w), "start": starts[i] + j * step, "end": starts[i] + (j + 1) * step,
+                              "hl": is_key(w, i), "line": i})
+    return words
+
+
+def produce_explainer(concept: dict, video_dir: Path, metadata: dict, rng: random.Random) -> dict:
+    """Facts explainer Short: camera moves + glowing ring + pop-in labels + Tenglish word captions
+    over 3D-rendered stills, one continuous male Telugu voice, light music."""
+    from woww_autopilot.media.explainer import render_explainer
+
+    cfg = settings()
+    production = cfg["production"]
+    audio_dir, work_dir = video_dir / "audio", video_dir / "work"
+    final_path = video_dir / "short.mp4"
+    image_paths = generate_scene_images(concept, video_dir)
+
+    # Thumbnail (big Telugu question on a dramatic 3D render)
+    thumb_path = video_dir / "thumbnail.jpg"
+    if production.get("cover_text", True) and (concept.get("cover_big") or concept.get("cover_top")):
+        hero = video_dir / "images" / "thumbnail_hero.png"
+        if not hero.exists():
+            try:
+                print("  Generating thumbnail image ...")
+                get_cloudflare_image_client().generate_image(
+                    build_short_thumbnail_prompt(concept), hero,
+                    production.get("image_width", 720), production.get("image_height", 1280))
+            except Exception as error:
+                print(f"  [yellow]Thumbnail image failed, using scene 1: {error}[/yellow]")
+        build_short_thumbnail(hero if hero.exists() else image_paths[0], concept.get("cover_top", ""),
+                              concept.get("cover_big", ""), thumb_path, tag=concept.get("cover_tag", ""))
+
+    # One continuous narration take; line timings from Edge's word boundaries
+    lines = [_speakable(scene.get("narration", "")) for scene in concept["scenes"]]
+    voice = concept.get("voice") or _voice_name(rng)
+    narration, seconds, boundaries = _narrate(
+        ", ".join(line for line in lines if line).replace("?,", "?"), audio_dir / "narration_full.mp3",
+        voice, concept.get("voice_rate") or cfg.get("voice", {}).get("rate", "+10%"))
+    if not narration:
+        raise RuntimeError("Narration failed: an explainer needs its voice")
+    offset = 0.3
+    starts = [s + offset for s in _line_starts(lines, boundaries, seconds)]
+    total = seconds + offset + 1.4
+    max_seconds = float(concept.get("max_seconds") or production.get("explainer_max_seconds", 58))
+    if total > max_seconds:
+        raise RuntimeError(f"Explainer would be {total:.1f}s, above the {max_seconds:.0f}s limit")
+
+    words = explainer_words(concept["scenes"], lines, boundaries, starts, seconds, offset)
+
+    print(f"  Rendering {total:.1f}s explainer ...")
+    silent = render_explainer(concept["scenes"], image_paths, starts, total, work_dir / "video.mp4",
+                              words, watermark=cfg["channel"].get("name", ""))
+    music = build_music(total, audio_dir / "music.wav", seed=rng.randint(0, 10**9), mood="village_comedy")
+    delay = int(offset * 1000)
+    music_volume = float(production.get("explainer_music_volume", 0.35))
+    run_ffmpeg(["-i", str(silent), "-i", str(narration), "-i", str(music), "-filter_complex",
+                f"[1]adelay={delay}|{delay},volume=1.6[v];[2]volume={music_volume}[m];"
+                "[v][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]",
+                "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                "-t", f"{total:.2f}", str(final_path)])
+    shutil.rmtree(work_dir, ignore_errors=True)
+
+    result = {"video_path": str(final_path), "metadata": metadata, "duration": round(total, 2),
+              "video_clips": 0, "scenes": len(concept["scenes"])}
     if thumb_path.exists():
         result["thumbnail_path"] = str(thumb_path)
     return result
