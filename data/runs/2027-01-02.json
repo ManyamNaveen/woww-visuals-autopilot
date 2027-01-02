@@ -1,0 +1,129 @@
+{
+  "date": "2027-01-02",
+  "slots": [
+    {
+      "status": "uploaded",
+      "concept": {
+        "title": "Smart Washing Machine Mishap",
+        "youtube_title": "వాషింగ్ మెషీన్ లో బట్టలు కాదు!",
+        "description": "రైతు తెచ్చిన కొత్త వాషింగ్ మెషీన్ లో జంతువులు చేసిన వింత అల్లరి. ఈ వీడియో చూసి నవ్వుకోండి.",
+        "hashtags": [
+          "#shorts",
+          "#telugu",
+          "#telugushorts",
+          "#telugucomedy",
+          "#3danimation",
+          "#telugustories",
+          "#telugukathalu",
+          "#bujjikathalu",
+          "#villagecomedy",
+          "#funnyanimals",
+          "#cartoonshorts",
+          "#farmerlife",
+          "#teluguvideos"
+        ],
+        "tags": [
+          "telugu stories",
+          "telugu kathalu",
+          "bujji kathalu",
+          "telugu comedy shorts",
+          "village comedy telugu",
+          "talking animals telugu",
+          "ramu farmer",
+          "bamma comedy",
+          "washing machine funny",
+          "animated telugu stories",
+          "telugu cartoons",
+          "funny cartoon comedy",
+          "cute animal stories",
+          "telugu funny videos",
+          "village cartoon",
+          "bujji buffalo",
+          "kodi rani",
+          "lakshmi cow",
+          "pixar style cartoon",
+          "telugu comedy reels",
+          "trending telugu shorts",
+          "family comedy telugu",
+          "kids cartoon telugu"
+        ],
+        "cover_top": "కొత్త మెషీన్ లో",
+        "cover_big": "బట్టలా కావు?!",
+        "cover_tag": "THE WASHING MACHINE",
+        "on_screen_hook": "బట్టలా కావు?!",
+        "thumbnail_prompt": "Close-up of Ramu the farmer looking shocked with big eyes at a modern washing machine spinning with colourful clothes and animal tails popping out, bright sunny colors, 3D Pixar style, high contrast, simple top third for text",
+        "hook": "రైతు తెచ్చిన కొత్త మెషీన్ లో వింత శబ్దం!",
+        "story": "Ramu the farmer buys a modern washing machine, but the village animals secretly use it to wash their colourful painted items instead of clothes, leading to a bubbly surprise.",
+        "idea_key": "smart washing machine",
+        "visual_style": "3D animated movie style like a Pixar film, cute cartoon animals and villagers with big eyes and exaggerated funny expressions, bright sunny colours, colourful Telugu village. Bright sunny 3D animated Pixar style, vibrant Telugu village colours, cute cartoon characters with big expressive eyes and comedic expressions",
+        "main_character": "Ramu, a middle-aged farmer with a thick handlebar mustache, big expressive brown eyes, wearing a white cotton lungi and a white banian with a checkered towel on his shoulder",
+        "main_subject": "Ramu, a middle-aged farmer with a thick handlebar mustache, big expressive brown eyes, wearing a white cotton lungi and a white banian with a checkered towel on his shoulder",
+        "scenes": [
+          {
+            "scene": 1,
+            "visual_description": "A 3D animated Pixar style village courtyard in bright sunlight where Ramu, a middle-aged farmer with a thick handlebar mustache, big expressive brown eyes, wearing a white cotton lungi and a white banian with a checkered towel on his shoulder, excitedly unpacks a sparkling red washing machine with big eyes.",
+            "motion_prompt": "Ramu excitedly pulls the plastic cover off the red washing machine, dust sparkles fly, slow camera push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "ఇంట్లోకి కొత్త వాషింగ్ మెషీన్ తెచ్చాడు మన రైతు!"
+          },
+          {
+            "scene": 2,
+            "visual_description": "Inside the colourful Telugu courtyard, Ramu, a middle-aged farmer with a thick handlebar mustache, big expressive brown eyes, wearing a white cotton lungi and a white banian with a checkered towel on his shoulder, happily dumps a big basket of muddy farm clothes into the open washing machine tub.",
+            "motion_prompt": "Ramu tosses muddy clothes into the spinning drum, dust puffs up, slow pan right.",
+            "framing": "medium close-up",
+            "camera_movement": "pan_right",
+            "narration": "మరకలైన బట్టలన్నీ ఒకేసారి లోపల పడేశాడు."
+          },
+          {
+            "scene": 3,
+            "visual_description": "In the bright village courtyard, Ramu, a middle-aged farmer with a thick handlebar mustache, big expressive brown eyes, wearing a white cotton lungi and a white banian with a checkered towel on his shoulder, presses the big glowing start button on the shiny washing machine panel with a proud smile.",
+            "motion_prompt": "Ramu's finger presses the glowing blue button, lights flash on the machine, subtle zoom in.",
+            "framing": "close-up",
+            "camera_movement": "zoom_in",
+            "narration": "బటన్ నొక్కగానే మెషీన్ గిర్రున తిరగడం మొదలైంది."
+          },
+          {
+            "scene": 4,
+            "visual_description": "In the sunny courtyard, Ramu, a middle-aged farmer with a thick handlebar mustache, big expressive brown eyes, wearing a white cotton lungi and a white banian with a checkered towel on his shoulder, stands frozen with wide shocked eyes as funny animal sounds and heavy thumps come from inside the machine.",
+            "motion_prompt": "The washing machine shakes violently, Ramu steps back in shock, slow pan left.",
+            "framing": "medium shot",
+            "camera_movement": "pan_left",
+            "narration": "అకస్మాత్తుగా లోపలి నుండి వింతగా కోడి కూత వినిపించింది!"
+          },
+          {
+            "scene": 5,
+            "visual_description": "In the bright village courtyard, the washing machine lid pops wide open with a huge burst of white soap bubbles, and Kodi Rani the hen pops out dripping wet with a dizzy smile, while Ramu stares in total disbelief. మీ ఇంట్లో కూడా ఇలాగే జరుగుతుందా?",
+            "motion_prompt": "Bubbles overflow rapidly, Kodi Rani spins out shaking her feathers, Ramu drops his jaw, slow push-in.",
+            "framing": "medium shot",
+            "camera_movement": "zoom_in",
+            "narration": "బట్టలతో పాటు కోడిపుంజు కూడా తలస్నానం చేసి బయటకొచ్చింది! మీ ఇంట్లో కూడా ఇలాగే జరుగుతుందా?"
+          }
+        ],
+        "final_reveal": "Kodi Rani the hen pops out of the washing machine fully soaked with soap bubbles instead of clothes.",
+        "format": "village_comedy",
+        "render_style": "High-quality 3D animated movie frame (Pixar-like CGI), cute stylised cartoon characters with big expressive eyes and exaggerated funny expressions, soft global illumination, bright saturated sunny colours, detailed Telugu village set.",
+        "theme": "the animals copying a human habit (yoga, gym, mobile reels, gossip, TV serials)"
+      },
+      "attempts": 0,
+      "slot_time": "2027-01-02T19:00:00+05:30",
+      "label": "evening",
+      "folder": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2027-01-02/01_short",
+      "video_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2027-01-02/01_short/short.mp4",
+      "duration": 19.12,
+      "thumbnail_path": "/home/runner/work/woww-visuals-autopilot/woww-visuals-autopilot/outputs/runs/2027-01-02/01_short/thumbnail.jpg",
+      "video_clips": "1/5",
+      "video_id": "3_RopWHsNvk",
+      "url": "https://youtube.com/shorts/3_RopWHsNvk",
+      "publish_at": "2027-01-02T19:00:00+05:30",
+      "uploaded_at": "2027-01-02T08:07:12.341266+05:30",
+      "thumbnail_set": true
+    }
+  ],
+  "kaggle": {
+    "jobs": 5,
+    "made": 0,
+    "status": "not started",
+    "error": "Kaggle GPU queue did not start"
+  }
+}
